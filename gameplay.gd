@@ -4,6 +4,7 @@ var heat_points = 0
 var deck_size = 20
 var hand = []
 var deck = []
+var saved_hand = []
 var min_one_main = true
 var new_card = null
 var original_position = Vector2.ZERO
@@ -17,12 +18,14 @@ func _ready() -> void:
 	hand_container = find_child("HandContainer", true, false)
 	print(hand_container)
 	deck = CompleteDeck.saved_array.duplicate()
+	
 	print(deck)
 	deck.shuffle()
 	for i in range(6):
 		hand.append(deck.pop_back())
 		print(hand)
 		print(hand_container)
+	Gameplay.saved_hand = hand.duplicate()
 	display_your_hand()
 	pass
 	 # Replace with function body.
@@ -37,12 +40,16 @@ func _process(delta: float) -> void:
 	pass
 
 func display_your_hand():
+	if card_scene == null:
+		print("error")
+		return
+		
 	for i in range(hand.size()):
 		var new_card = card_scene.instantiate()
+		new_card.i = i
 		get_tree().current_scene.add_child(new_card)
 		new_card.position = Vector2(400 + float(i) * 160, 800)
 		current_card = null
-		new_card.set_value(hand[i])
 		
 		
 	#var new_card = card_scene.instantiate()

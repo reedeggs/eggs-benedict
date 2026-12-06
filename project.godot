@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 CompleteDeck="*uid://cbrqaedkar3xb"
+Gameplay="*uid://bn2p7tgfywyk8"
 
 [display]
 

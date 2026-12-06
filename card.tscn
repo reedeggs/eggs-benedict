@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4fgdykrrqngf"]
 
-[ext_resource type="Script" uid="uid://dyld0vku4gl0g" path="res://card.gd" id="2_rjlel"]
+[ext_resource type="Script" uid="uid://bghvo33uo5t7t" path="res://card.gd" id="2_rjlel"]
 
 [node name="Card" type="Control" unique_id=972803485]
 layout_mode = 3
