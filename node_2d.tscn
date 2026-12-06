@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://biv88avvcrt78"]
+
+[ext_resource type="Script" uid="uid://cbrqaedkar3xb" path="res://compledeck.gd" id="1_wtcfe"]
+
+[node name="Node2D" type="Node2D" unique_id=808181733]
+script = ExtResource("1_wtcfe")
+
+[node name="Confirmation Button" type="Button" parent="." unique_id=584469527]
+offset_left = 25.0
+offset_top = 16.0
+offset_right = 371.0
+offset_bottom = 133.0
+
+[node name="Pantry" type="Control" parent="." unique_id=1716755649]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -7.0
+offset_top = 137.0
+offset_right = 1138.0
+offset_bottom = 627.0
+
+[node name="Bread" type="Button" parent="Pantry" unique_id=1100040762]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 37.0
+offset_right = 140.0
+offset_bottom = 187.0
+
+[node name="Ketchup" type="Button" parent="Pantry" unique_id=458354551]
+layout_mode = 0
+offset_left = 723.0
+offset_top = 34.0
+offset_right = 826.0
+offset_bottom = 184.0
+
+[node name="Sausages" type="Button" parent="Pantry" unique_id=2072466258]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 33.0
+offset_right = 689.0
+offset_bottom = 183.0
+
+[node name="Cereal" type="Button" parent="Pantry" unique_id=930615976]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 37.0
+offset_right = 549.0
+offset_bottom = 187.0
+
+[node name="Jam" type="Button" parent="Pantry" unique_id=1331419841]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 36.0
+offset_right = 410.0
+offset_bottom = 186.0
+
+[node name="Milk" type="Button" parent="Pantry" unique_id=280287206]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 36.0
+offset_right = 276.0
+offset_bottom = 186.0
+
+[node name="Pancakes" type="Button" parent="Pantry" unique_id=2008354732]
+layout_mode = 0
+offset_left = 853.0
+offset_top = 37.0
+offset_right = 956.0
+offset_bottom = 187.0
+
+[connection signal="pressed" from="Confirmation Button" to="." method="_deck_verification"]
+[connection signal="pressed" from="Pantry/Bread" to="." method="_add_to_deck" binds= ["bred"]]
+[connection signal="pressed" from="Pantry/Ketchup" to="." method="_add_to_deck" binds= ["Milk"]]
+[connection signal="pressed" from="Pantry/Sausages" to="." method="_add_to_deck" binds= ["jam"]]
+[connection signal="pressed" from="Pantry/Cereal" to="." method="_add_to_deck" binds= ["cereal"]]
+[connection signal="pressed" from="Pantry/Jam" to="." method="_add_to_deck" binds= ["sausages"]]
+[connection signal="pressed" from="Pantry/Milk" to="." method="_add_to_deck" binds= ["ketchup"]]
+[connection signal="pressed" from="Pantry/Pancakes" to="." method="_add_to_deck" binds= ["pancakes"]]
