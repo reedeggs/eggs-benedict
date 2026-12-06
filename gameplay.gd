@@ -5,6 +5,12 @@ var deck_size = 20
 var hand = []
 var deck = []
 var min_one_main = true
+var new_card = null
+var original_position = Vector2.ZERO
+var main_val = ""
+var comp_val = ""
+var misc_val = ""
+static var current_card: Variant = null
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,6 +23,7 @@ func _ready() -> void:
 		hand.append(deck.pop_back())
 		print(hand)
 		print(hand_container)
+	display_your_hand()
 	pass
 	 # Replace with function body.
 
@@ -30,9 +37,14 @@ func _process(delta: float) -> void:
 	pass
 
 func display_your_hand():
-	for card in hand:
+	for i in range(hand.size()):
 		var new_card = card_scene.instantiate()
 		get_tree().current_scene.add_child(new_card)
+		new_card.position = Vector2(400 + float(i) * 160, 800)
+		current_card = null
+		new_card.set_value(hand[i])
+		
+		
 	#var new_card = card_scene.instantiate()
 	#hand_container.add_child(new_card)
 	#new_card.set_card_value(card) 
@@ -40,7 +52,25 @@ func display_your_hand():
 
 func _play_cards() -> void:
 	if min_one_main == true:
-		print("egg")
-		display_your_hand()
+		print("egg") 
 	else:
 		print("not work")
+		
+var raised_card = null
+func raise_card():
+	if raised_card != null and is_instance_valid(raised_card):
+		raised_card.lower_card()
+	raised_card = new_card
+	new_card.position.y = original_position.y - 200
+
+func lower_card():
+	if raised_card == new_card:
+		raised_card = null
+	new_card.position.y = new_card.original_position
+	new_card.is_up = false
+
+
+func _on_empty_space_main_pressed() -> void:
+	if current_card != null and is_instance_valid(current_card):
+		main_val = current_card.value
+		print(main_val)

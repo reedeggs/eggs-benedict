@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4fgdykrrqngf"]
 
-[ext_resource type="Script" uid="uid://d4fusxqcgjtxf" path="res://card.gd" id="2_rjlel"]
+[ext_resource type="Script" uid="uid://dyld0vku4gl0g" path="res://card.gd" id="2_rjlel"]
 
 [node name="Card" type="Control" unique_id=972803485]
 layout_mode = 3
@@ -16,5 +16,11 @@ script = ExtResource("2_rjlel")
 
 [node name="Button" type="Button" parent="." unique_id=196077859]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 347.0
+offset_bottom = 544.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

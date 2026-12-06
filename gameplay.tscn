@@ -17,10 +17,10 @@ offset_bottom = 636.0
 layout_mode = 2
 
 [node name="Button" type="Button" parent="." unique_id=1095929139]
-offset_left = 140.0
-offset_top = 569.0
-offset_right = 514.0
-offset_bottom = 717.0
+offset_left = 1658.0
+offset_top = 880.0
+offset_right = 1826.0
+offset_bottom = 1028.0
 
 [node name="HandContainer" type="HBoxContainer" parent="." unique_id=2027058405]
 offset_left = 276.0
@@ -28,4 +28,23 @@ offset_top = 767.0
 offset_right = 1654.0
 offset_bottom = 1076.0
 
+[node name="EmptySpaceMain" type="Button" parent="." unique_id=723508862]
+offset_left = 395.0
+offset_top = 187.0
+offset_right = 745.0
+offset_bottom = 737.0
+
+[node name="EmptySpaceComp" type="Button" parent="." unique_id=1511322293]
+offset_left = 794.0
+offset_top = 190.0
+offset_right = 1144.0
+offset_bottom = 740.0
+
+[node name="EmptySpaceMisc" type="Button" parent="." unique_id=320188865]
+offset_left = 1193.0
+offset_top = 193.0
+offset_right = 1543.0
+offset_bottom = 743.0
+
 [connection signal="pressed" from="Button" to="." method="_play_cards"]
+[connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
