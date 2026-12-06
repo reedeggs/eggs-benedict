@@ -1,7 +1,9 @@
 extends Node2D
 # This variable documents the current size of the deck at all times (used for validation and for randomization)
 var deck_size = 0
+# Array containing all cards present in the deck
 var deck = []
+# Saved version of above deck used for scene saving
 var saved_array = []
 # Called when the node enters the scene tree for the first time.
 func _ready():

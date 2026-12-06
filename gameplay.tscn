@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c1qet64mq3jyl"]
 
 [ext_resource type="Script" uid="uid://bn2p7tgfywyk8" path="res://gameplay.gd" id="1_n4psk"]
+[ext_resource type="PackedScene" uid="uid://b4fgdykrrqngf" path="res://card.tscn" id="2_ej4tk"]
 
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
+card_scene = ExtResource("2_ej4tk")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
 offset_left = 31.0
@@ -13,3 +15,17 @@ offset_bottom = 636.0
 
 [node name="TextureRect" type="TextureRect" parent="BoxContainer" unique_id=1723771578]
 layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1095929139]
+offset_left = 140.0
+offset_top = 569.0
+offset_right = 514.0
+offset_bottom = 717.0
+
+[node name="HandContainer" type="HBoxContainer" parent="." unique_id=2027058405]
+offset_left = 276.0
+offset_top = 767.0
+offset_right = 1654.0
+offset_bottom = 1076.0
+
+[connection signal="pressed" from="Button" to="." method="_play_cards"]
