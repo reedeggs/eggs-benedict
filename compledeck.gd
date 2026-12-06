@@ -2,7 +2,7 @@ extends Node2D
 # This variable documents the current size of the deck at all times (used for validation and for randomization)
 var deck_size = 0
 var deck = []
-
+var saved_array = []
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	pass
@@ -32,5 +32,6 @@ func _deck_verification():
 			print ("Your deck is too small")
 	else:
 		print ("Your deck is the perfect size, please continue!")
+		CompleteDeck.saved_array = deck.duplicate()
 		get_tree().change_scene_to_file("res://gameplay.tscn")
 	pass 

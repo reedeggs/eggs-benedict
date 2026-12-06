@@ -1,3 +1,15 @@
 [gd_scene format=3 uid="uid://c1qet64mq3jyl"]
 
+[ext_resource type="Script" uid="uid://bn2p7tgfywyk8" path="res://gameplay.gd" id="1_n4psk"]
+
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
+script = ExtResource("1_n4psk")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
+offset_left = 31.0
+offset_top = 26.0
+offset_right = 96.0
+offset_bottom = 636.0
+
+[node name="TextureRect" type="TextureRect" parent="BoxContainer" unique_id=1723771578]
+layout_mode = 2

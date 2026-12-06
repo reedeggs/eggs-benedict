@@ -15,6 +15,10 @@ run/main_scene="uid://biv88avvcrt78"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+CompleteDeck="*uid://cbrqaedkar3xb"
+
 [display]
 
 window/stretch/mode="canvas_items"
