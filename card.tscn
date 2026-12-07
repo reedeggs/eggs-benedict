@@ -14,7 +14,18 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_rjlel")
 
+[node name="Label" type="Label" parent="." unique_id=1149314580]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1181207016]
+layout_mode = 0
+offset_right = 342.0
+offset_bottom = 547.0
+
 [node name="Button" type="Button" parent="." unique_id=196077859]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_right = 347.0
 offset_bottom = 544.0

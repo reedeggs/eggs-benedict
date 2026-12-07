@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://el3ur1kx7cic"]
+
+[ext_resource type="Texture2D" uid="uid://bjg7fipb8bky5" path="res://Sausage.png" id="1_somr2"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="2_hgqn8"]
+
+[resource]
+script = ExtResource("2_hgqn8")
+Card_Name = "Sausage"
+Card_Type = "Main"
+Card_SubType = "Savoury"
+Card_Sprite = ExtResource("1_somr2")
+Card_Base = 5
+Card_Desc = "nomnomnom"
+metadata/_custom_type_script = "uid://bws16pa54n12r"

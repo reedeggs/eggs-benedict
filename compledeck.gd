@@ -11,10 +11,16 @@ func _ready():
 		
 # When a card (button) is pressed, it ensures it can fit into deck and appends it to the deck if possible
 func _add_to_deck(button_name):
+	var card_resource = load("res://cards/" + button_name + ".tres")
+	print("Loading: ", button_name)
+	print("Loaded resource: ", card_resource)
+	if card_resource == null:
+		print("couldnt find card", button_name)
+		return
 	if deck_size < 20:
-		if deck.count(button_name) < 3:
+		if deck.count(card_resource) < 20:
 			deck_size += 1
-			deck.append(button_name)
+			deck.append(card_resource)
 		else:
 			print("Too many instances of one card")
 	else:

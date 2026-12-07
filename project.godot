@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 CompleteDeck="*uid://cbrqaedkar3xb"
-Gameplay="*uid://bn2p7tgfywyk8"
+GameManager="*uid://bn2p7tgfywyk8"
 
 [display]
 
@@ -33,4 +33,5 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

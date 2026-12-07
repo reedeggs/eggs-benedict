@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://dxibodnir2cd1"]
+
+[ext_resource type="Texture2D" uid="uid://o0kcn5f6pm7i" path="res://Ketchup.png" id="1_ldxti"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_q5er1"]
+
+[resource]
+script = ExtResource("1_q5er1")
+Card_Name = "Ketchup"
+Card_Type = "Comp"
+Card_SubType = "Spread, Side"
+Card_Sprite = ExtResource("1_ldxti")
+Card_Base = -5
+Card_Bonus = 2
+Card_Desc = "bloood vampire"
+metadata/_custom_type_script = "uid://bws16pa54n12r"

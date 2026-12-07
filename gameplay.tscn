@@ -34,11 +34,23 @@ offset_top = 187.0
 offset_right = 745.0
 offset_bottom = 737.0
 
+[node name="TextureRect" type="TextureRect" parent="EmptySpaceMain" unique_id=1681171118]
+layout_mode = 0
+offset_right = 354.0
+offset_bottom = 516.0
+
 [node name="EmptySpaceComp" type="Button" parent="." unique_id=1511322293]
 offset_left = 794.0
 offset_top = 190.0
 offset_right = 1144.0
 offset_bottom = 740.0
+
+[node name="TextureRent" type="TextureRect" parent="EmptySpaceComp" unique_id=995115357]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 6.0
+offset_right = 349.0
+offset_bottom = 522.0
 
 [node name="EmptySpaceMisc" type="Button" parent="." unique_id=320188865]
 offset_left = 1193.0
@@ -46,5 +58,14 @@ offset_top = 193.0
 offset_right = 1543.0
 offset_bottom = 743.0
 
+[node name="TextureRext" type="TextureRect" parent="EmptySpaceMisc" unique_id=916372567]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 6.0
+offset_right = 349.0
+offset_bottom = 522.0
+
 [connection signal="pressed" from="Button" to="." method="_play_cards"]
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
+[connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]
+[connection signal="pressed" from="EmptySpaceMisc" to="." method="_on_empty_space_misc_pressed"]
