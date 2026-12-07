@@ -19,6 +19,7 @@ var misc_card_data = null
 var main_slot_filled = false
 var comp_slot_filled = false
 var misc_slot_filled = false
+var this_main = false
 var turns = 0
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
@@ -197,11 +198,15 @@ func _on_empty_space_misc_pressed() -> void:
 			$EmptySpaceMisc/TextureRext.texture = misc_card_data.Card_Sprite
 			if selected.data.Card_Type == "Main":
 				min_one_main += 1
+				this_main = true
+			else:
+				this_main = false
 			remove_card(selected)
 	elif $EmptySpaceMisc/TextureRext.texture != null:
-		if selected.data.Card_Type == "Main":
+		if this_main == true:
 			min_one_main -= 1
 		reforge_card()
 		$EmptySpaceMisc/TextureRext.texture = null
 		misc_card_data = null
 		misc_val = ""
+		this_main = false	

@@ -14,7 +14,7 @@ func _ready():
 	original_position = position
 	true_hand = GameManager.saved_hand.duplicate()
 	
-	size = Vector2(150,220)
+	size = Vector2(104,144)
 	position = Vector2(400 + float(i) * 160, 800)
 	x = i
 	

@@ -21,14 +21,14 @@ offset_bottom = 23.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1181207016]
 layout_mode = 0
-offset_right = 342.0
-offset_bottom = 547.0
+offset_right = 312.0
+offset_bottom = 432.0
 
 [node name="Button" type="Button" parent="." unique_id=196077859]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_right = 347.0
-offset_bottom = 544.0
+offset_right = 312.0
+offset_bottom = 432.0
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
