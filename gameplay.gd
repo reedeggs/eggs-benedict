@@ -29,7 +29,7 @@ var turn_heat_points = 0
 var main_bonus = 1
 var comp_bonus = 1
 var misc_bonus = 1
-var cooling_rate = 2
+var cooling_rate = 1
 var amount_of_played_cards = 6
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
@@ -179,6 +179,11 @@ func _play_cards() -> void:
 	if min_one_main > 0:
 		print("egg")
 		print("gg " , misc_base)
+		$Bell.stop()
+		$Bell.frame = 0
+		$Bell.play()
+		await get_tree().create_timer(0.75).timeout
+		$Bell.stop()
 		turn_heat_points = main_base + comp_base + misc_base
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
@@ -305,7 +310,8 @@ func _on_empty_space_misc_pressed() -> void:
 				this_main = true
 
 func main_clear():
-	min_one_main -= 1
+	if main_card_data != null:
+		min_one_main -= 1
 	amount_of_played_cards -= 1
 	$EmptySpaceMain/TextureRect.texture = null
 	main_card_data = null
