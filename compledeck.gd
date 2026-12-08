@@ -1,4 +1,5 @@
 extends Node2D
+@export var heat_sprites: Array[Texture2D]
 # This variable documents the current size of the deck at all times (used for validation and for randomization)
 var deck_size = 0
 # Array containing all cards present in the deck

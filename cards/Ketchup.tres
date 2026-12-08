@@ -10,6 +10,6 @@ Card_Type = "Comp"
 Card_SubType = "Spread, Side"
 Card_Sprite = ExtResource("1_ldxti")
 Card_Base = -5
-Card_Bonus = 2
+Card_Bonus = 1
 Card_Desc = "bloood vampire"
 metadata/_custom_type_script = "uid://bws16pa54n12r"

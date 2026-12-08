@@ -12,6 +12,6 @@ Card_Type = "Main"
 Card_SubType = "Savoury"
 Card_Sprite = SubResource("CompressedTexture2D_xlyb1")
 Card_Base = 4
-Card_Bonus = 5
+Card_Bonus = 1
 Card_Desc = "staple"
 metadata/_custom_type_script = "uid://bws16pa54n12r"

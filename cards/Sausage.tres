@@ -10,5 +10,6 @@ Card_Type = "Main"
 Card_SubType = "Savoury"
 Card_Sprite = ExtResource("1_somr2")
 Card_Base = 5
+Card_Bonus = 1
 Card_Desc = "nomnomnom"
 metadata/_custom_type_script = "uid://bws16pa54n12r"

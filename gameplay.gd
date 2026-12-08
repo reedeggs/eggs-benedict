@@ -1,4 +1,5 @@
 extends Node2D
+@export var heat_sprites: Array[Texture2D]
 var hand_container: Node
 var heat_points = 0
 var deck_size = 20
@@ -12,6 +13,9 @@ var original_position = Vector2.ZERO
 var main_val = ""
 var comp_val = ""
 var misc_val = ""
+var main_base = 0
+var comp_base = 0
+var misc_base = 0
 var current_card = null
 var main_card_data = null
 var comp_card_data = null
@@ -21,9 +25,44 @@ var comp_slot_filled = false
 var misc_slot_filled = false
 var this_main = false
 var turns = 0
+var turn_heat_points = 0
+var main_bonus = 1
+var comp_bonus = 1
+var misc_bonus = 1
+var cooling_rate = 2
+var amount_of_played_cards = 6
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
+func update_heat():
+	print("Heat sprites size: ", heat_sprites.size())
+	if heat_points < 2:
+		$HeatSprites.texture = heat_sprites[10]
+	elif heat_points < 10:
+		$HeatSprites.texture = heat_sprites[0]
+	elif heat_points < 20:
+		$HeatSprites.texture = heat_sprites[1]
+	elif heat_points < 30:
+		$HeatSprites.texture = heat_sprites[2]
+	elif heat_points < 40:
+		$HeatSprites.texture = heat_sprites[3]
+	elif heat_points < 50:
+		$HeatSprites.texture = heat_sprites[4]
+	elif heat_points < 60:
+		$HeatSprites.texture = heat_sprites[5]
+	elif heat_points < 70:
+		$HeatSprites.texture = heat_sprites[6]
+	elif heat_points < 80:
+		$HeatSprites.texture = heat_sprites[7]
+	elif heat_points < 90:
+		$HeatSprites.texture = heat_sprites[8]
+	elif heat_points < 100:
+		$HeatSprites.texture = heat_sprites[9]
+		
 func _ready() -> void:
+	print("Gameplay loaded")
+	print("Heat sprites size: ", heat_sprites.size())
+	print("Heat sprite 0: ", heat_sprites[0] if heat_sprites.size() > 0 else "EMPTY")
+	heat_points = 0
 	hand_container = find_child("HandContainer", true, false)
 	print(hand_container)
 	deck = CompleteDeck.saved_array.duplicate()
@@ -34,12 +73,13 @@ func _ready() -> void:
 	form_hand()
 	
 func form_hand():
-	for i in range(6):
+	for i in range(6 - hand.size()):
 		hand.append(deck.pop_front())
 		print(hand)
 		print(hand_container)
 	saved_hand = hand.duplicate()
 	display_your_hand()
+	amount_of_played_cards = 0
 	pass
 	 # Replace with function body.
 
@@ -47,15 +87,20 @@ func _start_level():
 	if heat_points == 101:
 		print ("NEXT COOK-OFF")
 		heat_points = 0
-		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+
+func _process(delta):
+	if heat_points  > 0:
+		heat_points = max(heat_points - cooling_rate * delta, 0)
+		update_heat()
 	pass
 
 func display_your_hand():
 	if card_scene == null:
 		print("no scene")
 		return
+	for c in dup_hand:
+		if is_instance_valid(c):
+			c.queue_free()
 	dup_hand.clear()
 	for i in range(hand.size()):
 		new_card = card_scene.instantiate()
@@ -92,7 +137,7 @@ func readd_card():
 	hand.append(main_card_data)
 	new_card = card_scene.instantiate()
 	new_card.gameplay = self
-	new_card.i = 0
+	new_card.i = dup_hand.size()
 	new_card.data = hand[hand.size()-1]
 	dup_hand.append(new_card)
 	get_tree().current_scene.add_child(new_card)
@@ -106,7 +151,7 @@ func redo_card():
 	hand.append(comp_card_data)
 	new_card = card_scene.instantiate()
 	new_card.gameplay = self
-	new_card.i = 0
+	new_card.i = dup_hand.size()
 	new_card.data = hand[hand.size()-1]
 	dup_hand.append(new_card)
 	get_tree().current_scene.add_child(new_card)
@@ -120,7 +165,7 @@ func reforge_card():
 	hand.append(misc_card_data)
 	new_card = card_scene.instantiate()
 	new_card.gameplay = self
-	new_card.i = 0
+	new_card.i = dup_hand.size()
 	new_card.data = hand[hand.size()-1]
 	dup_hand.append(new_card)
 	get_tree().current_scene.add_child(new_card)
@@ -133,6 +178,21 @@ func reforge_card():
 func _play_cards() -> void:
 	if min_one_main > 0:
 		print("egg")
+		print("gg " , misc_base)
+		turn_heat_points = main_base + comp_base + misc_base
+		print("EAAAAT:", turn_heat_points)
+		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
+		heat_points += turn_heat_points
+		print("HEEEEEEAAAAT:", turn_heat_points)
+		deck.append(main_card_data)
+		deck.append(comp_card_data)
+		deck.append(misc_card_data)
+		main_clear()
+		comp_clear()
+		misc_clear()
+		turn_heat_points = 0
+		turns += 1
+		form_hand()
 	else:
 		print("not work")
 		
@@ -156,8 +216,12 @@ func _on_empty_space_main_pressed() -> void:
 		if selected.data.Card_Type == "Main":
 			main_card_data = selected.data
 			main_val = selected.value
+			main_base = main_card_data.Card_Base
+			main_bonus = main_card_data.Card_Bonus
 			print("Main val =", main_val)
+			print(typeof(main_bonus), "zzz")
 			print(main_card_data.Card_Name)
+			amount_of_played_cards += 1
 			min_one_main += 1
 			$EmptySpaceMain/TextureRect.texture = main_card_data.Card_Sprite
 			remove_card(selected)
@@ -165,10 +229,19 @@ func _on_empty_space_main_pressed() -> void:
 			return #ADD SOUND EFFECT ERROR HERE
 	elif $EmptySpaceMain/TextureRect.texture != null:
 		readd_card()
-		min_one_main -= 1
-		$EmptySpaceMain/TextureRect.texture = null
-		main_card_data = null
-		main_val = ""
+		main_clear()
+		if selected != null and is_instance_valid(selected):
+			if selected.data.Card_Type == "Main":
+				main_card_data = selected.data
+				main_base = main_card_data.Card_Base
+				main_val = selected.value
+				amount_of_played_cards += 1
+				main_bonus = main_card_data.Card_Bonus
+				print("Main val =", main_val)
+				print(main_card_data.Card_Name)
+				min_one_main += 1
+				$EmptySpaceMain/TextureRect.texture = main_card_data.Card_Sprite
+				remove_card(selected)
 
 
 func _on_empty_space_comp_pressed() -> void:
@@ -176,7 +249,11 @@ func _on_empty_space_comp_pressed() -> void:
 	if selected != null and is_instance_valid(selected) and $EmptySpaceComp/TextureRent.texture == null:
 		if selected.data.Card_Type == "Comp":
 			comp_card_data = selected.data
+			comp_base = comp_card_data.Card_Base
 			comp_val = selected.value
+			comp_bonus = comp_card_data.Card_Bonus
+			amount_of_played_cards += 1
+			print(typeof(comp_bonus), "ooo")
 			print("Cval =", main_val)
 			$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
 			remove_card(selected)
@@ -184,17 +261,28 @@ func _on_empty_space_comp_pressed() -> void:
 			return #ADD SOUND EFFECT ERROR HERE
 	elif $EmptySpaceComp/TextureRent.texture != null:
 		redo_card()
-		$EmptySpaceComp/TextureRent.texture = null
-		comp_card_data = null
-		comp_val = ""
+		comp_clear()
+		if selected != null and is_instance_valid(selected):
+			if selected.data.Card_Type == "Comp":
+				comp_card_data = selected.data
+				comp_base = comp_card_data.Card_Base
+				comp_val = selected.value
+				comp_bonus = comp_card_data.Card_Bonus
+				print("Cval =", main_val)
+				$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
+				remove_card(selected)
 
 
 func _on_empty_space_misc_pressed() -> void:
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMisc/TextureRext.texture == null:
 			misc_card_data = selected.data
+			misc_base = misc_card_data.Card_Base
 			misc_val = selected.value
-			print("mval =", misc_val)
+			misc_bonus = misc_card_data.Card_Bonus
+			print(typeof(misc_bonus))
+			print("mval =", misc_val, "ppp")
+			amount_of_played_cards += 1
 			$EmptySpaceMisc/TextureRext.texture = misc_card_data.Card_Sprite
 			if selected.data.Card_Type == "Main":
 				min_one_main += 1
@@ -203,10 +291,45 @@ func _on_empty_space_misc_pressed() -> void:
 				this_main = false
 			remove_card(selected)
 	elif $EmptySpaceMisc/TextureRext.texture != null:
-		if this_main == true:
-			min_one_main -= 1
+		misc_clear(true)
+		if selected != null and is_instance_valid(selected):
+			misc_card_data = selected.data
+			misc_base = misc_card_data.Card_Base
+			misc_val = selected.value
+			misc_bonus = misc_card_data.Card_Bonus
+			amount_of_played_cards += 1
+			print("mval =", misc_val)
+			$EmptySpaceMisc/TextureRext.texture = misc_card_data.Card_Sprite
+			if selected.data.Card_Type == "Main":
+				min_one_main += 1
+				this_main = true
+
+func main_clear():
+	min_one_main -= 1
+	amount_of_played_cards -= 1
+	$EmptySpaceMain/TextureRect.texture = null
+	main_card_data = null
+	main_val = ""
+	main_base = 0
+	main_bonus = 1
+	
+func comp_clear():
+	$EmptySpaceComp/TextureRent.texture = null
+	comp_card_data = null
+	comp_val = ""
+	comp_base = 0
+	amount_of_played_cards -= 1
+	comp_bonus = 1
+	
+func misc_clear(return_to_hand: bool = false):
+	amount_of_played_cards -= 1
+	if this_main == true:
+		min_one_main -= 1
+	if return_to_hand:
 		reforge_card()
-		$EmptySpaceMisc/TextureRext.texture = null
-		misc_card_data = null
-		misc_val = ""
-		this_main = false	
+	$EmptySpaceMisc/TextureRext.texture = null
+	misc_card_data = null
+	misc_val = ""
+	misc_base = 0
+	misc_bonus = 1
+	this_main = false
