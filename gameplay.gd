@@ -202,6 +202,8 @@ func _play_cards() -> void:
 		check_for_cslot()
 		check_for_mainslot()
 		check_for_mslot()
+		apply_round_rules()
+		print("Round: ", round, " | Main base after checks: ", main_base, " | SubType: ", main_card_data.Card_SubType)
 		turn_heat_points = main_base + comp_base + misc_base
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
@@ -424,8 +426,9 @@ func check_for_mslot():
 			if main_card_data.Card_SubType == "Savoury":
 				misc_val = 0.5
 	if misc_card_data.Card_Name == "Cereal":
-		if comp_card_data.Card_Name == "Milk":
-			misc_base = 20
+		if comp_card_data != null:
+			if comp_card_data.Card_Name == "Milk":
+				misc_base = 20
 	if round == 1 and main_card_data == null and heat_points < 50:
 		misc_bonus = misc_bonus * 2
 	if round == 1 and main_card_data == null and heat_points > 60:
@@ -450,8 +453,12 @@ func check_for_mainslot():
 				if misc_card_data.Card_Type == "Comp":
 					main_base = 0
 		if main_card_data.Card_Name == "Cereal":
-			if comp_card_data.Card_Name == "Milk" or misc_card_data.Card_Name == "Milk":
-				main_base = 20
+			if comp_card_data != null:
+				if comp_card_data.Card_Name == "Milk":
+					main_base = 20
+			elif misc_card_data != null:
+					if misc_card_data.Card_Name == "Milk":
+						main_base = 20
 	if round == 1 and main_card_data != null and heat_points < 50:
 		main_bonus = main_bonus * 2
 	if round == 1 and main_card_data != null and heat_points > 60:
@@ -460,3 +467,15 @@ func check_for_mainslot():
 		main_bonus = main_bonus * 0.5
 	if round == 2 and main_card_data != null and heat_points > 60:
 		main_bonus = main_bonus * 2
+		
+func apply_round_rules():
+	if round == 4 and main_card_data != null and main_card_data.Card_SubType != "Savoury":
+		main_base = 2
+	if round == 4 and misc_card_data != null and misc_card_data.Card_SubType != "Savoury":
+		misc_base = 2
+	if round == 4 and main_card_data != null:
+		if main_card_data.Card_SubType == "Savoury":
+			main_base += 4
+	if round == 4 and misc_card_data != null:
+		if  misc_card_data.Card_SubType == "Savoury":
+			misc_base += 4
