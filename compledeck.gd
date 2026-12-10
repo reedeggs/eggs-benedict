@@ -8,8 +8,14 @@ var deck = []
 var saved_array = []
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
-		
+	var pantry = find_child("Pantry", true, false)
+	if pantry == null:
+		return
+	var slot_index = 0
+	for child in pantry.get_children():
+		if child is BaseButton:
+			child.pressed.connect(_remove_card.bind(slot_index))
+			slot_index += 1
 # When a card (button) is pressed, it ensures it can fit into deck and appends it to the deck if possible
 func _add_to_deck(button_name):
 	if deck_size < 27:

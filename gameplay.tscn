@@ -26,6 +26,14 @@
 [ext_resource type="Texture2D" uid="uid://chxp0hfflpjf4" path="res://cards/Bell6.png" id="18_ip4p6"]
 [ext_resource type="Texture2D" uid="uid://c8ygudsj4f848" path="res://cards/Bell5.png" id="19_xfxku"]
 [ext_resource type="Texture2D" uid="uid://xspbq4qd0sjy" path="res://Egg.png" id="24_eyn1h"]
+[ext_resource type="Texture2D" uid="uid://dlpb1756wve73" path="res://Heat Bar1 (1).png" id="27_xvjhw"]
+[ext_resource type="Texture2D" uid="uid://c4cqhcwsls2kb" path="res://Heat Bar2 (1).png" id="28_d3t05"]
+[ext_resource type="Texture2D" uid="uid://ccog2r2b51j5h" path="res://Heat Bar3 (1).png" id="29_j6kuv"]
+[ext_resource type="Texture2D" uid="uid://dbx2eb25enkfg" path="res://Heat Bar4 (1).png" id="30_s35uu"]
+[ext_resource type="Texture2D" uid="uid://dxg7ij0wws4a5" path="res://Heat Bar5 (1).png" id="31_5a717"]
+[ext_resource type="Texture2D" uid="uid://b1eomm4dlbwcr" path="res://Heat Bar6 (1).png" id="32_dsr22"]
+[ext_resource type="Texture2D" uid="uid://cp1pyt6olljm5" path="res://Heat Bar7 (1).png" id="33_d8yap"]
+[ext_resource type="Texture2D" uid="uid://djfg0yltac6qq" path="res://Heat Bar8 (1).png" id="34_nm2fk"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wrh5r"]
 animations = [{
@@ -58,9 +66,41 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_n2mjt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_xvjhw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_d3t05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_j6kuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_s35uu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_5a717")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_dsr22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_d8yap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_nm2fk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
-heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), ExtResource("11_eyn1h"), ExtResource("12_ip4p6")])
+heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), ExtResource("11_eyn1h"), ExtResource("12_ip4p6"), null])
 egg_sprites = Array[Texture2D]([ExtResource("13_ip4p6"), ExtResource("14_xfxku")])
 card_scene = ExtResource("2_ej4tk")
 
@@ -203,6 +243,13 @@ offset_left = 6.0
 offset_top = 10.0
 offset_right = 214.0
 offset_bottom = 298.0
+
+[node name="HeatBarAnimated" type="AnimatedSprite2D" parent="." unique_id=334102472]
+visible = false
+position = Vector2(95, 510.27496)
+scale = Vector2(4, 4.0127773)
+sprite_frames = SubResource("SpriteFrames_n2mjt")
+frame_progress = 0.19339906
 
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]

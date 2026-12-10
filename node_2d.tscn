@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://bbllhjk60f0vf" path="res://Plus (1).png" id="2_0e48y"]
 
 [node name="Node2D" type="Node2D" unique_id=808181733]
-position = Vector2(-1, 0)
 script = ExtResource("1_wtcfe")
 
 [node name="Button Holders" type="Control" parent="." unique_id=229526865]
@@ -15,7 +14,7 @@ offset_top = 137.0
 offset_right = 1842.0
 offset_bottom = 1070.0
 
-[node name="Cereal" type="Button" parent="Button Holders" unique_id=930615976]
+[node name="Smoothie" type="Button" parent="Button Holders" unique_id=930615976]
 layout_mode = 0
 offset_left = 481.0
 offset_top = 659.0
@@ -877,4 +876,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 metadata/_edit_use_anchors_ = true
 
+[connection signal="pressed" from="Button Holders/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
+[connection signal="pressed" from="Button Holders/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
+[connection signal="pressed" from="Button Holders/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
+[connection signal="pressed" from="Button Holders/Sausages" to="." method="_add_to_deck" binds= ["Sausage"]]
+[connection signal="pressed" from="Button Holders/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
+[connection signal="pressed" from="Button Holders/Pancakes" to="." method="_add_to_deck" binds= ["Pancakes"]]
+[connection signal="pressed" from="Button Holders/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
 [connection signal="pressed" from="Confirmation Button" to="." method="_deck_verification"]

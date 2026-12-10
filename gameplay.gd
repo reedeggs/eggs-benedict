@@ -87,10 +87,17 @@ func form_hand():
 	 # Replace with function body.
 
 func _start_level():
-	if heat_points == 101 or round == 1:
+	if heat_points >= 101 or round == 1:
 		print ("NEXT COOK-OFF")
 		$EggSlot/TextureRedt.texture = egg_sprites[round - 1]
 		heat_points = 0
+		if heat_points >= 101:
+			$HeatSprites.texture = heat_sprites[11]
+			$HeatBarAnimated.visible = true
+			$HeatBarAnimated.play()
+			await get_tree().create_timer(2).timeout
+			$HeatBarAnimated.visible = false
+			update_heat()
 		round += 1
 
 func _process(delta):
@@ -200,9 +207,12 @@ func _play_cards() -> void:
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
 		heat_points += turn_heat_points
 		print("HEEEEEEAAAAT:", turn_heat_points)
-		deck.append(main_card_data)
-		deck.append(comp_card_data)
-		deck.append(misc_card_data)
+		if main_card_data != null:
+			deck.append(main_card_data)
+		if comp_card_data != null:
+			deck.append(comp_card_data)
+		if misc_card_data != null:
+			deck.append(misc_card_data)
 		main_clear()
 		comp_clear()
 		misc_clear()
@@ -280,35 +290,36 @@ func _on_empty_space_main_pressed() -> void:
 				remove_card(selected)
 
 func _on_empty_space_comp_pressed() -> void:
-	var selected = current_card
-	if selected == null or not is_instance_valid(selected):
-		return
-	if selected.data == null:
-		print("Selected card has no data!")
-		return
-	if $EmptySpaceComp/TextureRent.texture == null:
-		if selected.data.Card_Type == "Comp":
-			comp_card_data = selected.data
-			comp_base = comp_card_data.Card_Base
-			comp_val = selected.value
-			comp_bonus = comp_card_data.Card_Bonus
-			amount_of_played_cards += 1
-			print(typeof(comp_bonus), "ooo")
-			print("Cval =", main_val)
-			$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
-			remove_card(selected)
-	else:
-		redo_card()
-		comp_clear()
-		if selected.data.Card_Type == "Comp":
-			comp_card_data = selected.data
-			comp_base = comp_card_data.Card_Base
-			comp_val = selected.value
-			comp_bonus = comp_card_data.Card_Bonus
-			amount_of_played_cards += 1
-			print("Cval =", main_val)
-			$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
-			remove_card(selected)
+		var selected = current_card
+		if $EmptySpaceComp/TextureRent.texture == null:
+			if selected == null or not is_instance_valid(selected):
+				return
+			if selected.data == null:
+				print("Selected card has no data!")
+				return
+			if selected.data.Card_Type == "Comp":
+				comp_card_data = selected.data
+				comp_base = comp_card_data.Card_Base
+				comp_val = selected.value
+				comp_bonus = comp_card_data.Card_Bonus
+				amount_of_played_cards += 1
+				print(typeof(comp_bonus), "ooo")
+				print("Cval =", main_val)
+				$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
+				remove_card(selected)
+		else:
+			redo_card()
+			comp_clear()
+			if selected != null and is_instance_valid(selected) and selected.data != null:
+				if selected.data.Card_Type == "Comp":
+					comp_card_data = selected.data
+					comp_base = comp_card_data.Card_Base
+					comp_val = selected.value
+					comp_bonus = comp_card_data.Card_Bonus
+					amount_of_played_cards += 1
+					print("Cval =", comp_val)
+					$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
+					remove_card(selected)
 
 func _on_empty_space_misc_pressed() -> void:
 	var selected = current_card
