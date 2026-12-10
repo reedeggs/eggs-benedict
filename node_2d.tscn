@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://c0fg1j4apr6oi" path="res://cards/Fruit.png" id="6_0h7mo"]
 [ext_resource type="Texture2D" uid="uid://rsv0m3vsdk7" path="res://cards/Cereal.png" id="7_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://cqfoerw0oxglc" path="res://cards/Milk.png" id="8_d2bti"]
-[ext_resource type="Texture2D" uid="uid://0yypliqv4t7h" path="res://cards/Soft Boiled Egg (1).png" id="9_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://312f57ingueq" path="res://Locked.png" id="9_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://cn4jhdt87gxsc" path="res://Arrow.png" id="11_hqns4"]
 
 [node name="Node2D" type="Node2D" unique_id=808181733]
 script = ExtResource("1_wtcfe")
@@ -170,7 +171,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("3_ir8iy")
+texture = ExtResource("9_ir8iy")
 
 [node name="Ketchup" type="Button" parent="ButtonHolders2" unique_id=598150025]
 self_modulate = Color(1, 1, 1, 0)
@@ -186,7 +187,7 @@ custom_minimum_size = Vector2(104, 144)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("4_hqns4")
+texture = ExtResource("9_ir8iy")
 
 [node name="Sausages" type="Button" parent="ButtonHolders2" unique_id=1054067659]
 self_modulate = Color(1, 1, 1, 0)
@@ -201,7 +202,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("5_x0ka3")
+texture = ExtResource("9_ir8iy")
 
 [node name="Fruit" type="Button" parent="ButtonHolders2" unique_id=419197044]
 self_modulate = Color(1, 1, 1, 0)
@@ -216,7 +217,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("6_0h7mo")
+texture = ExtResource("9_ir8iy")
 
 [node name="Cereal" type="Button" parent="ButtonHolders2" unique_id=1068284237]
 self_modulate = Color(1, 1, 1, 0)
@@ -231,7 +232,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("7_nr8wp")
+texture = ExtResource("9_ir8iy")
 
 [node name="Milk" type="Button" parent="ButtonHolders2" unique_id=912867338]
 self_modulate = Color(1, 1, 1, 0)
@@ -246,7 +247,361 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("8_d2bti")
+texture = ExtResource("9_ir8iy")
+
+[node name="ButtonHolders3" type="Control" parent="." unique_id=1838277076]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 379.0
+offset_top = 137.0
+offset_right = 1842.0
+offset_bottom = 1070.0
+
+[node name="Smoothie" type="Button" parent="ButtonHolders3" unique_id=1063322213]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.003215434
+anchor_bottom = -0.003215434
+offset_left = 481.0
+offset_top = 659.0
+offset_right = 584.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Smoothie" unique_id=431832141]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Bread" type="Button" parent="ButtonHolders3" unique_id=1705144071]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 659.0
+offset_right = 175.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Bread" unique_id=780093526]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Ketchup" type="Button" parent="ButtonHolders3" unique_id=1661077094]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 758.0
+offset_top = 656.0
+offset_right = 861.0
+offset_bottom = 806.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Ketchup" unique_id=461429785]
+custom_minimum_size = Vector2(104, 144)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Sausages" type="Button" parent="ButtonHolders3" unique_id=1319813416]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 621.0
+offset_top = 655.0
+offset_right = 724.0
+offset_bottom = 805.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Sausages" unique_id=575751090]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Fruit" type="Button" parent="ButtonHolders3" unique_id=909315841]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 342.0
+offset_top = 658.0
+offset_right = 445.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Fruit" unique_id=2117333854]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Cereal" type="Button" parent="ButtonHolders3" unique_id=546005885]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 888.0
+offset_top = 659.0
+offset_right = 991.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Cereal" unique_id=1702117142]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Milk" type="Button" parent="ButtonHolders3" unique_id=950874225]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 208.0
+offset_top = 658.0
+offset_right = 311.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Milk" unique_id=530141270]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="ButtonHolders4" type="Control" parent="." unique_id=371945959]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 379.0
+offset_top = 137.0
+offset_right = 1842.0
+offset_bottom = 1070.0
+
+[node name="Smoothie" type="Button" parent="ButtonHolders4" unique_id=1759433547]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.003215434
+anchor_bottom = -0.003215434
+offset_left = 481.0
+offset_top = 659.0
+offset_right = 584.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Smoothie" unique_id=1324805547]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Bread" type="Button" parent="ButtonHolders4" unique_id=75373299]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 659.0
+offset_right = 175.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Bread" unique_id=621339363]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Ketchup" type="Button" parent="ButtonHolders4" unique_id=1086268236]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 758.0
+offset_top = 656.0
+offset_right = 861.0
+offset_bottom = 806.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Ketchup" unique_id=1011917153]
+custom_minimum_size = Vector2(104, 144)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Sausages" type="Button" parent="ButtonHolders4" unique_id=191490898]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 621.0
+offset_top = 655.0
+offset_right = 724.0
+offset_bottom = 805.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Sausages" unique_id=1368799237]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Fruit" type="Button" parent="ButtonHolders4" unique_id=76724242]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 342.0
+offset_top = 658.0
+offset_right = 445.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Fruit" unique_id=612236698]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Cereal" type="Button" parent="ButtonHolders4" unique_id=1983199828]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 888.0
+offset_top = 659.0
+offset_right = 991.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Cereal" unique_id=1209141763]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Milk" type="Button" parent="ButtonHolders4" unique_id=1286602483]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 208.0
+offset_top = 658.0
+offset_right = 311.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders4/Milk" unique_id=1873086549]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="ButtonHolders5" type="Control" parent="." unique_id=1210927864]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 379.0
+offset_top = 137.0
+offset_right = 1842.0
+offset_bottom = 1070.0
+
+[node name="Smoothie" type="Button" parent="ButtonHolders5" unique_id=1714058707]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.003215434
+anchor_bottom = -0.003215434
+offset_left = 481.0
+offset_top = 659.0
+offset_right = 584.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Smoothie" unique_id=956415814]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Bread" type="Button" parent="ButtonHolders5" unique_id=916539160]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 659.0
+offset_right = 175.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Bread" unique_id=475106742]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Ketchup" type="Button" parent="ButtonHolders5" unique_id=1182557569]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 758.0
+offset_top = 656.0
+offset_right = 861.0
+offset_bottom = 806.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Ketchup" unique_id=528626592]
+custom_minimum_size = Vector2(104, 144)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Sausages" type="Button" parent="ButtonHolders5" unique_id=1699183229]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 621.0
+offset_top = 655.0
+offset_right = 724.0
+offset_bottom = 805.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Sausages" unique_id=482946130]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Fruit" type="Button" parent="ButtonHolders5" unique_id=1562819577]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 342.0
+offset_top = 658.0
+offset_right = 445.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Fruit" unique_id=1017297208]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Cereal" type="Button" parent="ButtonHolders5" unique_id=932526858]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 888.0
+offset_top = 659.0
+offset_right = 991.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Cereal" unique_id=2110981514]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
+
+[node name="Milk" type="Button" parent="ButtonHolders5" unique_id=784821280]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 208.0
+offset_top = 658.0
+offset_right = 311.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders5/Milk" unique_id=587218079]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 144.0
+texture = ExtResource("9_ir8iy")
 
 [node name="Pantry" type="Control" parent="." unique_id=1716755649]
 layout_mode = 3
@@ -1048,16 +1403,35 @@ offset_bottom = 40.0
 metadata/_edit_use_anchors_ = true
 
 [node name="RiteButton" type="Button" parent="." unique_id=1775393945]
-offset_left = 1415.0
-offset_top = 809.0
-offset_right = 1524.0
-offset_bottom = 924.0
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 300.0
+offset_top = 805.0
+offset_right = 431.0
+offset_bottom = 933.0
+
+[node name="TextureRect" type="TextureRect" parent="RiteButton" unique_id=1457546913]
+layout_mode = 0
+offset_left = 1100.0
+offset_top = 5.0
+offset_right = 1228.0
+offset_bottom = 133.0
+texture = ExtResource("11_hqns4")
 
 [node name="LeftButton" type="Button" parent="." unique_id=836372675]
-offset_left = 298.0
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 300.0
 offset_top = 810.0
-offset_right = 407.0
+offset_right = 409.0
 offset_bottom = 925.0
+
+[node name="TextureRect" type="TextureRect" parent="LeftButton" unique_id=843268278]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 127.0
+offset_right = 238.0
+offset_bottom = 255.0
+rotation = 3.1415927
+texture = ExtResource("11_hqns4")
 
 [node name="Confirmation Button" type="Button" parent="." unique_id=584469527]
 anchors_preset = -1
@@ -1080,6 +1454,27 @@ offset_bottom = 1018.0
 [connection signal="pressed" from="ButtonHolders2/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
 [connection signal="pressed" from="ButtonHolders2/Cereal" to="." method="_add_to_deck" binds= ["Cereal"]]
 [connection signal="pressed" from="ButtonHolders2/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
+[connection signal="pressed" from="ButtonHolders3/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
+[connection signal="pressed" from="ButtonHolders3/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
+[connection signal="pressed" from="ButtonHolders3/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
+[connection signal="pressed" from="ButtonHolders3/Sausages" to="." method="_add_to_deck" binds= ["Sausage"]]
+[connection signal="pressed" from="ButtonHolders3/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
+[connection signal="pressed" from="ButtonHolders3/Cereal" to="." method="_add_to_deck" binds= ["Cereal"]]
+[connection signal="pressed" from="ButtonHolders3/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
+[connection signal="pressed" from="ButtonHolders4/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
+[connection signal="pressed" from="ButtonHolders4/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
+[connection signal="pressed" from="ButtonHolders4/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
+[connection signal="pressed" from="ButtonHolders4/Sausages" to="." method="_add_to_deck" binds= ["Sausage"]]
+[connection signal="pressed" from="ButtonHolders4/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
+[connection signal="pressed" from="ButtonHolders4/Cereal" to="." method="_add_to_deck" binds= ["Cereal"]]
+[connection signal="pressed" from="ButtonHolders4/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
+[connection signal="pressed" from="ButtonHolders5/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
+[connection signal="pressed" from="ButtonHolders5/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
+[connection signal="pressed" from="ButtonHolders5/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
+[connection signal="pressed" from="ButtonHolders5/Sausages" to="." method="_add_to_deck" binds= ["Sausage"]]
+[connection signal="pressed" from="ButtonHolders5/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
+[connection signal="pressed" from="ButtonHolders5/Cereal" to="." method="_add_to_deck" binds= ["Cereal"]]
+[connection signal="pressed" from="ButtonHolders5/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
 [connection signal="pressed" from="RiteButton" to="." method="shift_cards_right"]
 [connection signal="pressed" from="LeftButton" to="." method="shift_cards_left"]
 [connection signal="pressed" from="Confirmation Button" to="." method="_deck_verification"]

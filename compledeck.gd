@@ -69,11 +69,12 @@ func _deck_verification():
 	pass 
 	
 func shift_cards_right():
-	current_page += 1
-	var page = get_node("ButtonHolders" + str(current_page))
-	page.hide()
-	page = get_node("ButtonHolders" + str(current_page + 1))
-	page.show()
+	if current_page < 5:
+		current_page += 1
+		var page = get_node("ButtonHolders" + str(current_page))
+		page.hide()
+		page = get_node("ButtonHolders" + str(current_page + 1))
+		page.show()
 
 func shift_cards_left():
 	if current_page != 0:
