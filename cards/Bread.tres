@@ -1,16 +1,14 @@
 [gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://b6oqhh5d1m6ms"]
 
+[ext_resource type="Texture2D" uid="uid://ckludks658roq" path="res://cards/Bread.png" id="1_44b1i"]
 [ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_xlyb1"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xlyb1"]
-load_path = "res://.godot/imported/Bread1.png-a808c2ea18f4120ea1fb3ce15c96fe53.ctex"
 
 [resource]
 script = ExtResource("1_xlyb1")
 Card_Name = "Bread"
 Card_Type = "Main"
 Card_SubType = "Savoury"
-Card_Sprite = SubResource("CompressedTexture2D_xlyb1")
+Card_Sprite = ExtResource("1_44b1i")
 Card_Base = 4
 Card_Bonus = 1
 Card_Desc = "staple"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://c7lj5k7m6scj2"]
+
+[ext_resource type="Texture2D" uid="uid://cqfoerw0oxglc" path="res://cards/Milk.png" id="1_wh5vv"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_y7mg3"]
+
+[resource]
+script = ExtResource("1_y7mg3")
+Card_Name = "Milk"
+Card_Type = "Comp"
+Card_SubType = "Side"
+Card_Sprite = ExtResource("1_wh5vv")
+Card_Base = 4
+Card_Bonus = 1
+Card_Desc = "good for bones"
+metadata/_custom_type_script = "uid://bws16pa54n12r"

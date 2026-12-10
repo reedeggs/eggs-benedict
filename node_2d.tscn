@@ -1,87 +1,880 @@
 [gd_scene format=3 uid="uid://biv88avvcrt78"]
 
 [ext_resource type="Script" uid="uid://cbrqaedkar3xb" path="res://compledeck.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://bbllhjk60f0vf" path="res://Plus (1).png" id="2_0e48y"]
 
 [node name="Node2D" type="Node2D" unique_id=808181733]
+position = Vector2(-1, 0)
 script = ExtResource("1_wtcfe")
 
+[node name="Button Holders" type="Control" parent="." unique_id=229526865]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 379.0
+offset_top = 137.0
+offset_right = 1842.0
+offset_bottom = 1070.0
+
+[node name="Cereal" type="Button" parent="Button Holders" unique_id=930615976]
+layout_mode = 0
+offset_left = 481.0
+offset_top = 659.0
+offset_right = 584.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Bread" type="Button" parent="Button Holders" unique_id=1100040762]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 659.0
+offset_right = 175.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Ketchup" type="Button" parent="Button Holders" unique_id=458354551]
+layout_mode = 0
+offset_left = 758.0
+offset_top = 656.0
+offset_right = 861.0
+offset_bottom = 806.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Sausages" type="Button" parent="Button Holders" unique_id=2072466258]
+layout_mode = 0
+offset_left = 621.0
+offset_top = 655.0
+offset_right = 724.0
+offset_bottom = 805.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Fruit" type="Button" parent="Button Holders" unique_id=1331419841]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 658.0
+offset_right = 445.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Pancakes" type="Button" parent="Button Holders" unique_id=2008354732]
+layout_mode = 0
+offset_left = 888.0
+offset_top = 659.0
+offset_right = 991.0
+offset_bottom = 809.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Milk" type="Button" parent="Button Holders" unique_id=280287206]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 658.0
+offset_right = 311.0
+offset_bottom = 808.0
+metadata/_edit_use_anchors_ = true
+
 [node name="Confirmation Button" type="Button" parent="." unique_id=584469527]
-offset_left = 25.0
-offset_top = 16.0
-offset_right = 371.0
-offset_bottom = 133.0
+offset_left = 1519.0
+offset_top = 930.0
+offset_right = 1865.0
+offset_bottom = 1047.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Pantry" type="Control" parent="." unique_id=1716755649]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -7.0
-offset_top = 137.0
-offset_right = 1138.0
-offset_bottom = 627.0
+offset_left = 26.0
+offset_top = -508.0
+offset_right = 1171.0
+offset_bottom = -18.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Bread" type="Button" parent="Pantry" unique_id=1100040762]
-layout_mode = 0
-offset_left = 37.0
-offset_top = 37.0
-offset_right = 140.0
-offset_bottom = 187.0
+[node name="Button0" type="Button" parent="Pantry" unique_id=2056412139]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.3163266
+anchor_right = 0.020087337
+anchor_bottom = 2.3163266
+offset_left = 14.999998
+offset_top = -600.0
+offset_right = 171.0
+offset_bottom = -384.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Ketchup" type="Button" parent="Pantry" unique_id=458354551]
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button0" unique_id=855787277]
 layout_mode = 0
-offset_left = 723.0
-offset_top = 34.0
-offset_right = 826.0
-offset_bottom = 184.0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
 metadata/_edit_use_anchors_ = true
 
-[node name="Sausages" type="Button" parent="Pantry" unique_id=2072466258]
+[node name="Card" type="TextureRect" parent="Pantry/Button0" unique_id=520549185]
 layout_mode = 0
-offset_left = 586.0
-offset_top = 33.0
-offset_right = 689.0
-offset_bottom = 183.0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Cereal" type="Button" parent="Pantry" unique_id=930615976]
-layout_mode = 0
-offset_left = 446.0
-offset_top = 37.0
-offset_right = 549.0
-offset_bottom = 187.0
+[node name="Button1" type="Button" parent="Pantry" unique_id=110172302]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 215.0
+offset_top = -572.0
+offset_right = 371.0
+offset_bottom = -356.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Jam" type="Button" parent="Pantry" unique_id=1331419841]
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button1" unique_id=1957855398]
 layout_mode = 0
-offset_left = 307.0
-offset_top = 36.0
-offset_right = 410.0
-offset_bottom = 186.0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
 metadata/_edit_use_anchors_ = true
 
-[node name="Milk" type="Button" parent="Pantry" unique_id=280287206]
+[node name="Card" type="TextureRect" parent="Pantry/Button1" unique_id=438829543]
 layout_mode = 0
-offset_left = 173.0
-offset_top = 36.0
-offset_right = 276.0
-offset_bottom = 186.0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
 metadata/_edit_use_anchors_ = true
 
-[node name="Pancakes" type="Button" parent="Pantry" unique_id=2008354732]
+[node name="Button2" type="Button" parent="Pantry" unique_id=1437475608]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 415.0
+offset_top = -572.0
+offset_right = 571.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button2" unique_id=1450570215]
 layout_mode = 0
-offset_left = 853.0
-offset_top = 37.0
-offset_right = 956.0
-offset_bottom = 187.0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button2" unique_id=78827237]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button3" type="Button" parent="Pantry" unique_id=443673794]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 615.0
+offset_top = -572.0
+offset_right = 771.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button3" unique_id=1601090858]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button3" unique_id=660344351]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button4" type="Button" parent="Pantry" unique_id=1180138138]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 815.0
+offset_top = -572.0
+offset_right = 971.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button4" unique_id=231398933]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button4" unique_id=289928521]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button5" type="Button" parent="Pantry" unique_id=690044968]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 1015.0
+offset_top = -572.0
+offset_right = 1171.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button5" unique_id=429771491]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button5" unique_id=955112680]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button6" type="Button" parent="Pantry" unique_id=102905435]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019213974
+anchor_top = 2.2591836
+anchor_right = 0.019213974
+anchor_bottom = 2.2591836
+offset_left = 1216.0
+offset_top = -572.0
+offset_right = 1372.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button6" unique_id=1756582447]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button6" unique_id=816651106]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button7" type="Button" parent="Pantry" unique_id=1161750881]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 1415.0
+offset_top = -572.0
+offset_right = 1571.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button7" unique_id=1025174795]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button7" unique_id=556886816]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button8" type="Button" parent="Pantry" unique_id=1386660761]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2591836
+anchor_right = 0.020087337
+anchor_bottom = 2.2591836
+offset_left = 1615.0
+offset_top = -572.0
+offset_right = 1771.0
+offset_bottom = -356.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button8" unique_id=1395596458]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button8" unique_id=1800030876]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button9" type="Button" parent="Pantry" unique_id=1606435524]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2469387
+anchor_right = 0.020087337
+anchor_bottom = 2.2469387
+offset_left = 14.999998
+offset_top = -316.0
+offset_right = 171.0
+offset_bottom = -100.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button9" unique_id=1317320786]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button9" unique_id=1400861822]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button10" type="Button" parent="Pantry" unique_id=1372342383]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 215.0
+offset_top = -300.0
+offset_right = 371.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button10" unique_id=944573696]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button10" unique_id=900058983]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button11" type="Button" parent="Pantry" unique_id=125685263]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 415.0
+offset_top = -300.0
+offset_right = 571.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button11" unique_id=352545258]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button11" unique_id=1144511851]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button12" type="Button" parent="Pantry" unique_id=2028103346]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 615.0
+offset_top = -300.0
+offset_right = 771.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button12" unique_id=1939566779]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button12" unique_id=1690428711]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button13" type="Button" parent="Pantry" unique_id=1640793774]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 815.0
+offset_top = -300.0
+offset_right = 971.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button13" unique_id=1091589310]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button13" unique_id=1671285532]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button14" type="Button" parent="Pantry" unique_id=1454053087]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 1015.0
+offset_top = -300.0
+offset_right = 1171.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button14" unique_id=1215487175]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button14" unique_id=2134578936]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button15" type="Button" parent="Pantry" unique_id=718496194]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019213974
+anchor_top = 2.2142856
+anchor_right = 0.019213974
+anchor_bottom = 2.2142856
+offset_left = 1216.0
+offset_top = -300.0
+offset_right = 1372.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button15" unique_id=2087179444]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button15" unique_id=1933268660]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button16" type="Button" parent="Pantry" unique_id=721938886]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 1415.0
+offset_top = -300.0
+offset_right = 1571.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button16" unique_id=300933616]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button16" unique_id=583166885]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button17" type="Button" parent="Pantry" unique_id=656409229]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.2142856
+anchor_right = 0.020087337
+anchor_bottom = 2.2142856
+offset_left = 1615.0
+offset_top = -300.0
+offset_right = 1771.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button17" unique_id=262495515]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button17" unique_id=909644096]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button18" type="Button" parent="Pantry" unique_id=1548793048]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7571428
+anchor_right = 0.020087337
+anchor_bottom = 2.7571428
+offset_left = 14.999998
+offset_top = -316.0
+offset_right = 171.0
+offset_bottom = -100.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button18" unique_id=350742212]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button18" unique_id=449102891]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button19" type="Button" parent="Pantry" unique_id=1720935796]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 215.0
+offset_top = -300.0
+offset_right = 371.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button19" unique_id=607859414]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button19" unique_id=1019943497]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button20" type="Button" parent="Pantry" unique_id=1699476015]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 415.0
+offset_top = -300.0
+offset_right = 571.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button20" unique_id=915792262]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button20" unique_id=408464676]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button21" type="Button" parent="Pantry" unique_id=1419979096]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 615.0
+offset_top = -300.0
+offset_right = 771.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button21" unique_id=2118693270]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button21" unique_id=1558639665]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button22" type="Button" parent="Pantry" unique_id=1784815335]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 815.0
+offset_top = -300.0
+offset_right = 971.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button22" unique_id=2106797524]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button22" unique_id=869023061]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button23" type="Button" parent="Pantry" unique_id=122602473]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 1015.0
+offset_top = -300.0
+offset_right = 1171.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button23" unique_id=1082477820]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button23" unique_id=1500735801]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button24" type="Button" parent="Pantry" unique_id=1567325995]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.019213974
+anchor_top = 2.7244897
+anchor_right = 0.019213974
+anchor_bottom = 2.7244897
+offset_left = 1216.0
+offset_top = -300.0
+offset_right = 1372.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button24" unique_id=1840988334]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button24" unique_id=616107824]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button25" type="Button" parent="Pantry" unique_id=1437607503]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 1415.0
+offset_top = -300.0
+offset_right = 1571.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button25" unique_id=2137913497]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button25" unique_id=191427185]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Button26" type="Button" parent="Pantry" unique_id=2053812610]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020087337
+anchor_top = 2.7244897
+anchor_right = 0.020087337
+anchor_bottom = 2.7244897
+offset_left = 1615.0
+offset_top = -300.0
+offset_right = 1771.0
+offset_bottom = -84.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PlusSlot" type="TextureRect" parent="Pantry/Button26" unique_id=1049371774]
+layout_mode = 0
+offset_right = 156.0
+offset_bottom = 216.0
+texture = ExtResource("2_0e48y")
+metadata/_edit_use_anchors_ = true
+
+[node name="Card" type="TextureRect" parent="Pantry/Button26" unique_id=1024743535]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 9.0
+offset_right = 150.0
+offset_bottom = 210.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="." unique_id=730685037]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Confirmation Button" to="." method="_deck_verification"]
-[connection signal="pressed" from="Pantry/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
-[connection signal="pressed" from="Pantry/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
-[connection signal="pressed" from="Pantry/Sausages" to="." method="_add_to_deck" binds= ["Sausage"]]
-[connection signal="pressed" from="Pantry/Cereal" to="." method="_add_to_deck" binds= ["cereal"]]
-[connection signal="pressed" from="Pantry/Jam" to="." method="_add_to_deck" binds= ["jam"]]
-[connection signal="pressed" from="Pantry/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
-[connection signal="pressed" from="Pantry/Pancakes" to="." method="_add_to_deck" binds= ["pancakes"]]

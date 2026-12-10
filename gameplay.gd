@@ -389,13 +389,13 @@ func check_for_mslot():
 		if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
 			misc_base = 0
 			misc_bonus = 2
-	if round == 1 and main_card_data == null and heat_points < 60:
+	if round == 1 and main_card_data == null and heat_points < 50:
 		misc_bonus = misc_bonus * 2
 	if round == 1 and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 0.5
 		
 func check_for_mainslot():
-	if round == 1 and main_card_data != null and heat_points < 60:
+	if round == 1 and main_card_data != null and heat_points < 50:
 		misc_bonus = misc_bonus * 2
 	if round == 1 and main_card_data != null and heat_points > 60:
 		misc_bonus = misc_bonus * 0.5

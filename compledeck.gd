@@ -12,14 +12,17 @@ func _ready():
 		
 # When a card (button) is pressed, it ensures it can fit into deck and appends it to the deck if possible
 func _add_to_deck(button_name):
-	var card_resource = load("res://cards/" + button_name + ".tres")
-	print("Loading: ", button_name)
-	print("Loaded resource: ", card_resource)
-	if card_resource == null:
-		print("couldnt find card", button_name)
-		return
-	if deck_size < 20:
-		if deck.count(card_resource) < 20:
+	if deck_size < 27:
+		var card_resource = load("res://cards/" + button_name + ".tres")
+		var plus_slot = str(deck_size)
+		var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
+		card_node.texture = card_resource.Card_Sprite
+		print("Loading: ", button_name)
+		print("Loaded resource: ", card_resource)
+		if card_resource == null:
+			print("couldnt find card", button_name)
+			return
+		if deck.count(card_resource) < 27:
 			deck_size += 1
 			deck.append(card_resource)
 		else:
@@ -32,12 +35,25 @@ func _add_to_deck(button_name):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
-
+func _remove_card(slot_number):
+	deck.remove_at(slot_number)
+	deck_size -= 1
+	for i in range(slot_number, 26):
+		var num = str(i)
+		var num_2 = str(i+1)
+		var changing_card = get_node("Pantry/Button" + num + "/Card")
+		var changed_card = get_node("Pantry/Button" + num_2 + "/Card")
+		if changed_card.texture == null:
+			changing_card.texture = null
+		else:
+			changing_card.texture = changed_card.texture
+	get_node("Pantry/Button26/Card").texture = null
+		
 # This function validates that the size of the deck is at least 20
 func _deck_verification():
-	if deck_size > 20:
+	if deck_size > 27:
 		print ("Your deck is too large")
-	elif deck_size < 20:
+	elif deck_size < 27:
 			print ("Your deck is too small")
 	else:
 		print ("Your deck is the perfect size, please continue!")

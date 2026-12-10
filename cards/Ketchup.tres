@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://dxibodnir2cd1"]
 
-[ext_resource type="Texture2D" uid="uid://o0kcn5f6pm7i" path="res://Ketchup.png" id="1_ldxti"]
+[ext_resource type="Texture2D" uid="uid://nhegmdd2og36" path="res://cards/Ketchup (1).png" id="1_ldxti"]
 [ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_q5er1"]
 
 [resource]
