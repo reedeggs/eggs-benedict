@@ -57,7 +57,7 @@ func update_heat():
 		$HeatSprites.texture = heat_sprites[7]
 	elif heat_points < 90:
 		$HeatSprites.texture = heat_sprites[8]
-	elif heat_points < 100:
+	else:
 		$HeatSprites.texture = heat_sprites[9]
 		
 func _ready() -> void:
@@ -90,8 +90,8 @@ func _start_level():
 	if heat_points >= 101 or round == 1:
 		print ("NEXT COOK-OFF")
 		$EggSlot/TextureRedt.texture = egg_sprites[round - 1]
-		heat_points = 0
 		if heat_points >= 101:
+			heat_points = 0
 			$HeatSprites.texture = heat_sprites[11]
 			$HeatBarAnimated.visible = true
 			$HeatBarAnimated.play()
@@ -231,9 +231,12 @@ func _play_cards() -> void:
 		heat_points += turn_heat_points
 		if heat_points < 0:
 			heat_points = 0
-		deck.append(main_card_data)
-		deck.append(comp_card_data)
-		deck.append(misc_card_data)
+		if main_card_data != null:
+			deck.append(main_card_data)
+		if comp_card_data != null:
+			deck.append(comp_card_data)
+		if misc_card_data != null:
+			deck.append(misc_card_data)
 		update_heat()
 		main_clear()
 		comp_clear()
@@ -393,6 +396,19 @@ func check_for_cslot():
 		elif misc_card_data.Card_Name == "Sausage" or misc_card_data.Card_Name == "Bread":
 			comp_base = 0
 			comp_bonus = 2
+	if comp_card_data.Card_Name == "Smoothie":
+		if main_card_data != null:
+			if main_card_data.Card_SubType == "Savoury":
+				comp_val = 0.5
+		if comp_card_data != null:
+			if misc_card_data.Card_SubType == "Savoury":
+				comp_val = 0.5
+	if round == 3 and comp_card_data.Card_SubType == "Spread":
+		comp_base += 6
+	elif round == 3:
+		comp_base -= 8
+	elif round == 3 and comp_card_data.Card_Name == "Ketchup":
+		comp_base -= 2
 func check_for_mslot():
 	if misc_card_data == null:
 		return
@@ -400,13 +416,47 @@ func check_for_mslot():
 		if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
 			misc_base = 0
 			misc_bonus = 2
+	if misc_card_data.Card_Name == "Fruit":
+		if comp_card_data != null:
+			misc_base = 0
+	if misc_card_data.Card_Name == "Smoothie":
+		if main_card_data != null:
+			if main_card_data.Card_SubType == "Savoury":
+				misc_val = 0.5
+	if misc_card_data.Card_Name == "Cereal":
+		if comp_card_data.Card_Name == "Milk":
+			misc_base = 20
 	if round == 1 and main_card_data == null and heat_points < 50:
 		misc_bonus = misc_bonus * 2
 	if round == 1 and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 0.5
-		
-func check_for_mainslot():
-	if round == 1 and main_card_data != null and heat_points < 50:
-		misc_bonus = misc_bonus * 2
-	if round == 1 and main_card_data != null and heat_points > 60:
+	if round == 2 and main_card_data == null and heat_points < 50:
 		misc_bonus = misc_bonus * 0.5
+	if round == 2 and main_card_data == null and heat_points > 60:
+		misc_bonus = misc_bonus * 2
+		comp_bonus = 2
+	if round == 3 and misc_card_data.Card_SubType == "Spread":
+		misc_base += 6
+	elif round == 3:
+		misc_base -= 8
+	elif round == 3 and misc_card_data.Card_Name == "Ketchup":
+		misc_base -= 2
+func check_for_mainslot():
+	if main_card_data != null:
+		if main_card_data.Card_Name == "Fruit":
+			if comp_card_data != null:
+				main_base = 0
+			elif misc_card_data != null:
+				if misc_card_data.Card_Type == "Comp":
+					main_base = 0
+		if main_card_data.Card_Name == "Cereal":
+			if comp_card_data.Card_Name == "Milk" or misc_card_data.Card_Name == "Milk":
+				main_base = 20
+	if round == 1 and main_card_data != null and heat_points < 50:
+		main_bonus = main_bonus * 2
+	if round == 1 and main_card_data != null and heat_points > 60:
+		main_bonus = main_bonus * 0.5
+	if round == 2 and main_card_data != null and heat_points < 50:
+		main_bonus = main_bonus * 0.5
+	if round == 2 and main_card_data != null and heat_points > 60:
+		main_bonus = main_bonus * 2

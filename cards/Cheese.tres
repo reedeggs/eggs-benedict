@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://6wptcoyodt1w"]
+
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_7isdv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7isdv"]
+load_path = "res://.godot/imported/Cheese.png-a22ae9967d0386f25701d28eb43d4b28.ctex"
+
+[resource]
+script = ExtResource("1_7isdv")
+Card_Name = "Cheese"
+Card_Type = "Comp"
+Card_SubType = "Side"
+Card_Sprite = SubResource("CompressedTexture2D_7isdv")
+Card_Base = -5
+Card_Bonus = 1
+Card_Desc = "chicken"
+metadata/_custom_type_script = "uid://bws16pa54n12r"

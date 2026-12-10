@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://1n6csrl2ko5k" path="res://cards/Soft Boiled Egg.png" id="13_yr68n"]
 [ext_resource type="Texture2D" uid="uid://c1fopu13s40g5" path="res://cards/Bell1.png" id="14_hwi80"]
 [ext_resource type="Texture2D" uid="uid://c1ivuldl7yllk" path="res://cards/Hard Boiled Egg.png" id="14_xfxku"]
+[ext_resource type="Texture2D" uid="uid://dpsx7iegtyq2y" path="res://cards/Sunny Side Up.png" id="15_d3t05"]
 [ext_resource type="Texture2D" uid="uid://ciignn8giwfve" path="res://cards/Bell2.png" id="15_td3eq"]
 [ext_resource type="Texture2D" uid="uid://bewsq1mmsuhfn" path="res://cards/Bell3.png" id="16_yr68n"]
 [ext_resource type="Texture2D" uid="uid://bpv22r7mh155k" path="res://Bell4.png" id="17_eyn1h"]
@@ -101,7 +102,7 @@ animations = [{
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
 heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), ExtResource("11_eyn1h"), ExtResource("12_ip4p6"), null])
-egg_sprites = Array[Texture2D]([ExtResource("13_ip4p6"), ExtResource("14_xfxku")])
+egg_sprites = Array[Texture2D]([ExtResource("13_ip4p6"), ExtResource("14_xfxku"), ExtResource("15_d3t05")])
 card_scene = ExtResource("2_ej4tk")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
