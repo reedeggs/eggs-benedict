@@ -2,6 +2,7 @@ extends Node2D
 @export var heat_sprites: Array[Texture2D]
 # This variable documents the current size of the deck at all times (used for validation and for randomization)
 var deck_size = 0
+var current_page = 0
 # Array containing all cards present in the deck
 var deck = []
 # Saved version of above deck used for scene saving
@@ -66,3 +67,19 @@ func _deck_verification():
 		CompleteDeck.saved_array = deck.duplicate()
 		get_tree().change_scene_to_file("res://gameplay.tscn")
 	pass 
+	
+func shift_cards_right():
+	current_page += 1
+	var page = get_node("ButtonHolders" + str(current_page))
+	page.hide()
+	page = get_node("ButtonHolders" + str(current_page + 1))
+	page.show()
+
+func shift_cards_left():
+	if current_page != 0:
+		var page = get_node("ButtonHolders" + str(current_page + 1))
+		page.hide()
+		page = get_node("ButtonHolders" + str(current_page))
+		page.show()
+		current_page -= 1
+	
