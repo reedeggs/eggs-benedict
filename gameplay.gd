@@ -34,7 +34,7 @@ var comp_bonus = 1.0
 var misc_bonus = 1.0
 var cooling_rate = 1
 var amount_of_played_cards = 6
-var round = 0
+var round = -1 
 var egg = 0
 var is_playing = false
 @export var card_scene: PackedScene
@@ -67,7 +67,6 @@ func update_heat():
 func _ready() -> void:
 	print("Gameplay loaded")
 	print("Heat sprites size: ", heat_sprites.size())
-	print("Heat sprite 0: ", heat_sprites[0] if heat_sprites.size() > 0 else "EMPTY")
 	heat_points = 0
 	hand_container = find_child("HandContainer", true, false)
 	print(hand_container)
@@ -91,29 +90,33 @@ func form_hand():
 	 # Replace with function body.
 
 func _start_level():
-	if heat_points >= 101 or round == 1:
+	if heat_points >= 101:
 		print ("NEXT COOK-OFF")
-		$EggSlot/TextureRedt.texture = egg_sprites[round-1]
-		if heat_points >= 101:
-			heat_points = 0
-			$HeatSprites.texture = heat_sprites[11]
-			$HeatBarAnimated.visible = true
-			$HeatBarAnimated.play()
-			await get_tree().create_timer(2).timeout
-			$HeatBarAnimated.visible = false
-			update_heat()
-			turns = 0
-			max_turns += 1
-			egg = 0
-			if round == 2:
-				CompleteDeck.unlock_card("Soft Boiled Eggs")
-			if round == 3:
-				CompleteDeck.unlock_card("Hard Boiled Eggs")
-			if round == 4:
-				CompleteDeck.unlock_card("Sunny Side Up")
-			if round == 5:
-				CompleteDeck.unlock_card("Omelette")
 		round += 1
+		if egg_sprites.size() >= round:
+			$EggSlot/TextureRedt.texture = egg_sprites[round-1]
+		heat_points = 0
+		$HeatSprites.texture = heat_sprites[11]
+		$HeatBarAnimated.visible = true
+		$HeatBarAnimated.play()
+		await get_tree().create_timer(2).timeout
+		$HeatBarAnimated.visible = false
+		update_heat()
+		turns = 0
+		max_turns += 1
+		egg = 0
+		if round == 2:
+			CompleteDeck.unlock_card("Soft Boiled Eggs")
+		if round == 3:
+			CompleteDeck.unlock_card("Hard Boiled Eggs")
+		if round == 4:
+			CompleteDeck.unlock_card("Sunny Side Up")
+		if round == 5:
+			CompleteDeck.unlock_card("Omelette")
+	elif round == 1:
+		if egg_sprites.size() > 0:
+			$EggSlot/TextureRedt.texture = egg_sprites[0]
+
 
 func _process(delta):
 	if heat_points  > 0:
@@ -214,7 +217,7 @@ func reforge_card():
 func _play_cards() -> void:
 	if is_playing == true:
 		return
-	is_playing == true
+	is_playing = true
 	if min_one_main > 0:
 		print("egg")
 		print("gg " , misc_base)
@@ -223,15 +226,15 @@ func _play_cards() -> void:
 		$Bell.play()
 		await get_tree().create_timer(0.75).timeout
 		$Bell.stop()
-		check_for_cslot()
 		check_for_mainslot()
+		check_for_cslot()
 		check_for_mslot()
 		apply_round_rules()
 		turn_heat_points = main_base + comp_base + misc_base
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
 		heat_points += turn_heat_points
-		print("HEEEEEEAAAAT:", turn_heat_points)
+		print("HEEEEEEAAAAT:", turn_heat_points, " ", round)
 		if main_card_data != null:
 			deck.append(main_card_data)
 		if comp_card_data != null:
@@ -391,7 +394,7 @@ func _on_empty_space_misc_pressed() -> void:
 				if selected.data.Card_Type == "Main":
 					min_one_main += 1
 					this_main = true
-
+				remove_card(selected)
 func main_clear():
 	if main_card_data != null:
 		min_one_main -= 1
@@ -441,22 +444,22 @@ func check_for_cslot():
 				comp_bonus = 0.5
 		if misc_card_data != null:
 			if misc_card_data.Card_SubType == "Savoury":
-				comp_val = 0.5
+				comp_bonus = 0.5
 	if comp_card_data.Card_Name == "Jam":
 		if main_card_data != null:
 			if main_base > 0 and main_base % 2 == 0:
 				comp_bonus = 1.5
 		if misc_card_data != null:
 			if misc_base > 0 and misc_base % 2 == 0:
-				comp_val = 1.5
+				comp_bonus = 1.5
 	if round == 3 or egg == 3:
-		if  comp_card_data.Card_SubType == "Spread":
+		if comp_card_data.Card_SubType == "Spread":
 			comp_base += 6
-	elif round == 3 or egg == 3:
-		comp_base -= 8
-	elif round == 3  or egg == 3:
-		if comp_card_data.Card_Name == "Ketchup":
+		elif comp_card_data.Card_Name == "Ketchup":
 			comp_base -= 2
+		else:
+			comp_base -= 8
+
 func check_for_mslot():
 	if misc_card_data == null:
 		return
