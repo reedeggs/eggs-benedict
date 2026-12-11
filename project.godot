@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-CompleteDeck="*uid://cbrqaedkar3xb"
+CompleteDeck="*uid://cysy66747ahv"
 GameManager="*uid://bn2p7tgfywyk8"
 
 [display]

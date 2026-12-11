@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://lrryj02qkir7"]
+
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_he04m"]
+[ext_resource type="Texture2D" uid="uid://djbijlx25o883" path="res://cards/Omelette (2).png" id="1_qtrig"]
+
+[resource]
+script = ExtResource("1_he04m")
+Card_Name = "Omelette"
+Card_Type = "Egg"
+Card_Sprite = ExtResource("1_qtrig")
+Card_Base = 4
+metadata/_custom_type_script = "uid://bws16pa54n12r"

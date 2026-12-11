@@ -20,12 +20,14 @@ var misc_base = 0
 var current_card = null
 var main_card_data = null
 var comp_card_data = null
+var egg_card_data = null
 var misc_card_data = null
 var main_slot_filled = false
 var comp_slot_filled = false
 var misc_slot_filled = false
 var this_main = false
 var turns = 0
+var max_turns = 4
 var turn_heat_points = 0
 var main_bonus = 1.0
 var comp_bonus = 1.0
@@ -33,6 +35,8 @@ var misc_bonus = 1.0
 var cooling_rate = 1
 var amount_of_played_cards = 6
 var round = 0
+var egg = 0
+var is_playing = false
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
 func update_heat():
@@ -98,6 +102,18 @@ func _start_level():
 			await get_tree().create_timer(2).timeout
 			$HeatBarAnimated.visible = false
 			update_heat()
+			turns = 0
+			max_turns += 1
+			egg = 0
+			egg
+			if round == 2:
+				CompleteDeck.unlock_card("Soft Boiled Eggs")
+			if round == 3:
+				CompleteDeck.unlock_card("Hard Boiled Eggs")
+			if round == 4:
+				CompleteDeck.unlock_card("Sunny Side Up")
+			if round == 5:
+				CompleteDeck.unlock_card("Omelette")
 		round += 1
 
 func _process(delta):
@@ -149,6 +165,8 @@ func remove_card(card):
 	current_card = null
 	
 func readd_card():
+	if main_card_data == null:
+		return
 	hand.append(main_card_data)
 	new_card = card_scene.instantiate()
 	new_card.gameplay = self
@@ -163,6 +181,8 @@ func readd_card():
 		c.position = c.original_position
 		
 func redo_card():
+	if comp_card_data == null:
+		return
 	hand.append(comp_card_data)
 	new_card = card_scene.instantiate()
 	new_card.gameplay = self
@@ -177,6 +197,8 @@ func redo_card():
 		c.position = c.original_position
 		
 func reforge_card():
+	if misc_card_data == null:
+		return
 	hand.append(misc_card_data)
 	new_card = card_scene.instantiate()
 	new_card.gameplay = self
@@ -191,6 +213,9 @@ func reforge_card():
 		c.position = c.original_position
 		
 func _play_cards() -> void:
+	if is_playing == true:
+		return
+	is_playing == true
 	if min_one_main > 0:
 		print("egg")
 		print("gg " , misc_base)
@@ -203,7 +228,6 @@ func _play_cards() -> void:
 		check_for_mainslot()
 		check_for_mslot()
 		apply_round_rules()
-		print("Round: ", round, " | Main base after checks: ", main_base, " | SubType: ", main_card_data.Card_SubType)
 		turn_heat_points = main_base + comp_base + misc_base
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
@@ -223,6 +247,7 @@ func _play_cards() -> void:
 		turns += 1
 		form_hand()
 		_start_level()
+		is_playing == false
 	else:
 		print("YUCKY!")
 		$Bell.frame = 0
@@ -246,7 +271,16 @@ func _play_cards() -> void:
 		turn_heat_points = 0
 		turns += 1
 		form_hand()
-		
+		is_playing == false
+	if turns > max_turns:
+		round = 0
+		print("You died")
+		deck.clear()
+		hand.clear()
+		$Blur.show()
+		$Blur.move_to_front()
+		$Replay.show()
+		$Replay.move_to_front()
 var raised_card = null
 func raise_card():
 	if raised_card != null and is_instance_valid(raised_card):
@@ -329,6 +363,7 @@ func _on_empty_space_comp_pressed() -> void:
 func _on_empty_space_misc_pressed() -> void:
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMisc/TextureRext.texture == null:
+		if selected.data.Card_Type != "Egg":
 			misc_card_data = selected.data
 			misc_base = misc_card_data.Card_Base
 			misc_val = selected.value
@@ -346,16 +381,17 @@ func _on_empty_space_misc_pressed() -> void:
 	elif $EmptySpaceMisc/TextureRext.texture != null:
 		misc_clear(true)
 		if selected != null and is_instance_valid(selected):
-			misc_card_data = selected.data
-			misc_base = misc_card_data.Card_Base
-			misc_val = selected.value
-			misc_bonus = misc_card_data.Card_Bonus
-			amount_of_played_cards += 1
-			print("mval =", misc_val)
-			$EmptySpaceMisc/TextureRext.texture = misc_card_data.Card_Sprite
-			if selected.data.Card_Type == "Main":
-				min_one_main += 1
-				this_main = true
+			if selected.data.Card_Type != "Egg":
+				misc_card_data = selected.data
+				misc_base = misc_card_data.Card_Base
+				misc_val = selected.value
+				misc_bonus = misc_card_data.Card_Bonus
+				amount_of_played_cards += 1
+				print("mval =", misc_val)
+				$EmptySpaceMisc/TextureRext.texture = misc_card_data.Card_Sprite
+				if selected.data.Card_Type == "Main":
+					min_one_main += 1
+					this_main = true
 
 func main_clear():
 	if main_card_data != null:
@@ -392,57 +428,77 @@ func check_for_cslot():
 	if comp_card_data == null:
 		return
 	if comp_card_data.Card_Name == "Ketchup":
-		if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
-			comp_base = 0
-			comp_bonus = 2
-		elif misc_card_data.Card_Name == "Sausage" or misc_card_data.Card_Name == "Bread":
-			comp_base = 0
-			comp_bonus = 2
+		if main_card_data != null:
+			if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
+				comp_base = 0
+				comp_bonus = 2
+		if misc_card_data != null:
+			if misc_card_data.Card_Name == "Sausage" or misc_card_data.Card_Name == "Bread":
+				comp_base = 0
+				comp_bonus = 2
 	if comp_card_data.Card_Name == "Smoothie":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
-				comp_val = 0.5
-		if comp_card_data != null:
+				comp_bonus = 0.5
+		if misc_card_data != null:
 			if misc_card_data.Card_SubType == "Savoury":
 				comp_val = 0.5
-	if round == 3 and comp_card_data.Card_SubType == "Spread":
-		comp_base += 6
-	elif round == 3:
+	if comp_card_data.Card_Name == "Jam":
+		if main_card_data != null:
+			if main_base > 0 and main_base % 2 == 0:
+				comp_bonus = 1.5
+		if misc_card_data != null:
+			if misc_base > 0 and misc_base % 2 == 0:
+				comp_val = 1.5
+	if round == 3 or egg == 3:
+		if  comp_card_data.Card_SubType == "Spread":
+			comp_base += 6
+	elif round == 3 or egg == 3:
 		comp_base -= 8
-	elif round == 3 and comp_card_data.Card_Name == "Ketchup":
-		comp_base -= 2
+	elif round == 3  or egg == 3:
+		if comp_card_data.Card_Name == "Ketchup":
+			comp_base -= 2
 func check_for_mslot():
 	if misc_card_data == null:
 		return
 	if misc_card_data.Card_Name == "Ketchup":
-		if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
-			misc_base = 0
-			misc_bonus = 2
+		if main_card_data != null:
+			if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
+				misc_base = 0
+				misc_bonus = 2
 	if misc_card_data.Card_Name == "Fruit":
 		if comp_card_data != null:
 			misc_base = 0
 	if misc_card_data.Card_Name == "Smoothie":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
-				misc_val = 0.5
+				misc_bonus = 0.5
+	if misc_card_data.Card_Name == "Jam":
+		if main_card_data != null:
+			if main_base > 0 and main_base % 2 == 0:
+				misc_bonus = 1.5
 	if misc_card_data.Card_Name == "Cereal":
 		if comp_card_data != null:
 			if comp_card_data.Card_Name == "Milk":
 				misc_base = 20
-	if round == 1 and main_card_data == null and heat_points < 50:
+	if misc_card_data.Card_Name == "Pancakes":
+		if comp_card_data != null:
+			if comp_card_data.Card_SubType == "Spread":
+				misc_base = 12
+	if(round == 1 or egg == 1)and main_card_data == null and heat_points < 50:
 		misc_bonus = misc_bonus * 2
-	if round == 1 and main_card_data == null and heat_points > 60:
+	if(round == 1 or egg == 1)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 0.5
-	if round == 2 and main_card_data == null and heat_points < 50:
+	if(round == 2 or egg == 2)and main_card_data == null and heat_points < 50:
 		misc_bonus = misc_bonus * 0.5
-	if round == 2 and main_card_data == null and heat_points > 60:
+	if(round == 2 or egg==2)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 2
 		comp_bonus = 2
-	if round == 3 and misc_card_data.Card_SubType == "Spread":
+	if(round == 3 or egg == 3)and misc_card_data.Card_SubType == "Spread":
 		misc_base += 6
-	elif round == 3:
+	elif round == 3  or egg == 3:
 		misc_base -= 8
-	elif round == 3 and misc_card_data.Card_Name == "Ketchup":
+	elif(round == 3  or egg == 3)and misc_card_data.Card_Name == "Ketchup":
 		misc_base -= 2
 func check_for_mainslot():
 	if main_card_data != null:
@@ -459,23 +515,47 @@ func check_for_mainslot():
 			elif misc_card_data != null:
 					if misc_card_data.Card_Name == "Milk":
 						main_base = 20
-	if round == 1 and main_card_data != null and heat_points < 50:
-		main_bonus = main_bonus * 2
-	if round == 1 and main_card_data != null and heat_points > 60:
+		if main_card_data.Card_Name == "Pancakes":
+			if comp_card_data != null:
+				if comp_card_data.Card_SubType == "Spread":
+					main_base = 12
+			elif misc_card_data != null:
+				if misc_card_data.Card_SubType == "Spread":
+					main_base = 12
+	if(round == 1  or egg == 1)and main_card_data != null and heat_points < 50:
 		main_bonus = main_bonus * 0.5
-	if round == 2 and main_card_data != null and heat_points < 50:
-		main_bonus = main_bonus * 0.5
-	if round == 2 and main_card_data != null and heat_points > 60:
+	if(round == 1 or egg == 1)and main_card_data != null and heat_points > 60:
 		main_bonus = main_bonus * 2
+	if(round == 2 or egg == 2)and main_card_data != null and heat_points < 50:
+		main_bonus = main_bonus * 2
+	if(round == 2 or egg==2) and main_card_data != null and heat_points > 60:
+		main_bonus = main_bonus * 0.5
 		
 func apply_round_rules():
-	if round == 4 and main_card_data != null and main_card_data.Card_SubType != "Savoury":
-		main_base = 2
-	if round == 4 and misc_card_data != null and misc_card_data.Card_SubType != "Savoury":
-		misc_base = 2
-	if round == 4 and main_card_data != null:
+	if(round == 4 or egg == 4)and main_card_data != null:
+		if main_card_data.Card_SubType != "Savoury":
+			main_base = 2
+	if (round == 4 or egg == 4) and misc_card_data != null:
+		if misc_card_data.Card_SubType != "Savoury":
+			misc_base = 2
+	if (round == 4 or egg == 4) and main_card_data != null:
 		if main_card_data.Card_SubType == "Savoury":
 			main_base += 4
-	if round == 4 and misc_card_data != null:
+	if(round == 4 or egg == 4)and misc_card_data != null:
 		if  misc_card_data.Card_SubType == "Savoury":
 			misc_base += 4
+
+
+func _on_replay_pressed() -> void:
+	get_tree().change_scene_to_file("res://node_2d.tscn")
+
+
+func _on_egg_slot_player_pressed() -> void:
+	var selected = current_card
+	if selected != null and is_instance_valid(selected) and $EggSlotPlayer/TextureRemt.texture == null:
+		if selected.data.Card_Type == "Egg":
+			egg = selected.data.Card_Base
+			egg_card_data = selected.data
+			$EggSlotPlayer/TextureRemt.texture = egg_card_data.Card_Sprite
+			remove_card(selected)
+		

@@ -16,14 +16,14 @@
 [ext_resource type="Texture2D" uid="uid://1x2m4rqb42tf" path="res://Heat Bar10.png" id="10_yr68n"]
 [ext_resource type="Texture2D" uid="uid://lla5uy5w6m0i" path="res://Heat Bar11.png" id="11_eyn1h"]
 [ext_resource type="Texture2D" uid="uid://11o47nkntshi" path="res://Heat Bar1.png" id="12_ip4p6"]
-[ext_resource type="Texture2D" uid="uid://0yypliqv4t7h" path="res://cards/Soft Boiled Egg (1).png" id="13_ip4p6"]
-[ext_resource type="Texture2D" uid="uid://1n6csrl2ko5k" path="res://cards/Soft Boiled Egg.png" id="13_yr68n"]
+[ext_resource type="Texture2D" uid="uid://b6v7aomrs0oj3" path="res://cards/Soft Boiled Egg (2).png" id="13_j6kuv"]
 [ext_resource type="Texture2D" uid="uid://c1fopu13s40g5" path="res://cards/Bell1.png" id="14_hwi80"]
-[ext_resource type="Texture2D" uid="uid://c1ivuldl7yllk" path="res://cards/Hard Boiled Egg.png" id="14_xfxku"]
-[ext_resource type="Texture2D" uid="uid://dpsx7iegtyq2y" path="res://cards/Sunny Side Up.png" id="15_d3t05"]
+[ext_resource type="Texture2D" uid="uid://buvhml5pevlfb" path="res://cards/Hard Boiled Egg (3).png" id="14_j6kuv"]
+[ext_resource type="Texture2D" uid="uid://bd8t0v6oa36bs" path="res://cards/Sunny Side Up (1).png" id="15_s35uu"]
 [ext_resource type="Texture2D" uid="uid://ciignn8giwfve" path="res://cards/Bell2.png" id="15_td3eq"]
-[ext_resource type="Texture2D" uid="uid://cy6jnw2xhhnrh" path="res://cards/Omelette (1).png" id="16_j6kuv"]
+[ext_resource type="Texture2D" uid="uid://djbijlx25o883" path="res://cards/Omelette (2).png" id="16_5a717"]
 [ext_resource type="Texture2D" uid="uid://bewsq1mmsuhfn" path="res://cards/Bell3.png" id="16_yr68n"]
+[ext_resource type="Texture2D" uid="uid://cpukkrr57n04n" path="res://cards/Scrambled Eggs (1).png" id="17_dsr22"]
 [ext_resource type="Texture2D" uid="uid://bpv22r7mh155k" path="res://Bell4.png" id="17_eyn1h"]
 [ext_resource type="Texture2D" uid="uid://chxp0hfflpjf4" path="res://cards/Bell6.png" id="18_ip4p6"]
 [ext_resource type="Texture2D" uid="uid://c8ygudsj4f848" path="res://cards/Bell5.png" id="19_xfxku"]
@@ -68,6 +68,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s35uu"]
+load_path = "res://.godot/imported/Soft Boiled Egg.png-8412da7e084a4d1cc88be03d0cbf08b8.ctex"
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_n2mjt"]
 animations = [{
 "frames": [{
@@ -100,10 +103,12 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="Texture2DRD" id="Texture2DRD_n2mjt"]
+
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
 heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), ExtResource("11_eyn1h"), ExtResource("12_ip4p6"), null])
-egg_sprites = Array[Texture2D]([ExtResource("13_ip4p6"), ExtResource("14_xfxku"), ExtResource("15_d3t05"), ExtResource("16_j6kuv")])
+egg_sprites = Array[Texture2D]([ExtResource("13_j6kuv"), ExtResource("14_j6kuv"), ExtResource("15_s35uu"), ExtResource("16_5a717"), ExtResource("17_dsr22")])
 card_scene = ExtResource("2_ej4tk")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
@@ -222,7 +227,7 @@ offset_left = 9.0
 offset_top = 13.0
 offset_right = 217.0
 offset_bottom = 301.0
-texture = ExtResource("13_yr68n")
+texture = SubResource("CompressedTexture2D_s35uu")
 
 [node name="EggSlotPlayer" type="Button" parent="." unique_id=1921981536]
 self_modulate = Color(1, 1, 1, 0)
@@ -253,8 +258,26 @@ scale = Vector2(4, 4.0127773)
 sprite_frames = SubResource("SpriteFrames_n2mjt")
 frame_progress = 0.19339906
 
+[node name="Blur" type="TextureRect" parent="." unique_id=1379834407]
+visible = false
+modulate = Color(1.2742168, 1.2742168, 1.2742168, 0.73333335)
+offset_left = -2261.0
+offset_top = -62.0
+offset_right = 6444.0
+offset_bottom = 4913.0
+texture = SubResource("Texture2DRD_n2mjt")
+
+[node name="Replay" type="Button" parent="." unique_id=1796979202]
+visible = false
+modulate = Color(0, 10.581538, 18.892157, 1)
+offset_left = 824.0
+offset_top = 745.0
+offset_right = 1029.0
+offset_bottom = 848.0
+
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]
 [connection signal="pressed" from="EmptySpaceMisc" to="." method="_on_empty_space_misc_pressed"]
 [connection signal="pressed" from="Bell/Button" to="." method="_play_cards"]
-[connection signal="pressed" from="EggSlotPlayer" to="." method="_on_empty_space_comp_pressed"]
+[connection signal="pressed" from="EggSlotPlayer" to="." method="_on_egg_slot_player_pressed"]
+[connection signal="pressed" from="Replay" to="." method="_on_replay_pressed"]

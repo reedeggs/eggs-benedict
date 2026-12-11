@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://gpwn83a7y7mu"]
+
+[ext_resource type="Texture2D" uid="uid://b1r7h564sdtcm" path="res://cards/Croissant.png" id="1_tucjo"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_xsmuo"]
+
+[resource]
+script = ExtResource("1_xsmuo")
+Card_Name = "Croissant"
+Card_Type = "Main"
+Card_SubType = "Savoury"
+Card_Sprite = ExtResource("1_tucjo")
+Card_Base = 6
+Card_Bonus = 1
+metadata/_custom_type_script = "uid://bws16pa54n12r"

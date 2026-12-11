@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://dc76p5swkcag4"]
+
+[ext_resource type="Texture2D" uid="uid://pxur1eiemure" path="res://cards/Jam.png" id="1_rn0nm"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_tfpqg"]
+
+[resource]
+script = ExtResource("1_tfpqg")
+Card_Name = "Jam"
+Card_Type = "Comp"
+Card_SubType = "Spread"
+Card_Sprite = ExtResource("1_rn0nm")
+Card_Bonus = 1
+metadata/_custom_type_script = "uid://bws16pa54n12r"

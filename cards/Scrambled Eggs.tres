@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://xy6sda7xkd1b"]
+
+[ext_resource type="Texture2D" uid="uid://cpukkrr57n04n" path="res://cards/Scrambled Eggs (1).png" id="1_78rvd"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_jits0"]
+
+[resource]
+script = ExtResource("1_jits0")
+Card_Name = "Scrambled Eggs"
+Card_Type = "Egg"
+Card_Sprite = ExtResource("1_78rvd")
+Card_Base = 5
+metadata/_custom_type_script = "uid://bws16pa54n12r"

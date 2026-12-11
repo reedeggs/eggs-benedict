@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0yypliqv4t7h"
-path="res://.godot/imported/Soft Boiled Egg (1).png-0b9f3174af05ad4f0922b17dd13305de.ctex"
+uid="uid://cpukkrr57n04n"
+path="res://.godot/imported/Scrambled Eggs (1).png-7335a406484c3bd5bab5757681dd676e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cards/Soft Boiled Egg (1).png"
-dest_files=["res://.godot/imported/Soft Boiled Egg (1).png-0b9f3174af05ad4f0922b17dd13305de.ctex"]
+source_file="res://cards/Scrambled Eggs (1).png"
+dest_files=["res://.godot/imported/Scrambled Eggs (1).png-7335a406484c3bd5bab5757681dd676e.ctex"]
 
 [params]
 

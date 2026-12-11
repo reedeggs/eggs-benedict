@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpsx7iegtyq2y"
-path="res://.godot/imported/Sunny Side Up.png-36c57f001a16f56f517c1859319c9261.ctex"
+uid="uid://dq1wyeuoqp7m1"
+path="res://.godot/imported/Pancakes.png-7598a5e8d2bc4033f11ee3a7155d9cb9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cards/Sunny Side Up.png"
-dest_files=["res://.godot/imported/Sunny Side Up.png-36c57f001a16f56f517c1859319c9261.ctex"]
+source_file="res://cards/Pancakes.png"
+dest_files=["res://.godot/imported/Pancakes.png-7598a5e8d2bc4033f11ee3a7155d9cb9.ctex"]
 
 [params]
 

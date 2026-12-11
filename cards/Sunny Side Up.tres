@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://b0wj341vopuai"]
+
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_5w8ih"]
+[ext_resource type="Texture2D" uid="uid://bd8t0v6oa36bs" path="res://cards/Sunny Side Up (1).png" id="1_6k5iu"]
+
+[resource]
+script = ExtResource("1_5w8ih")
+Card_Name = "Sunny Side Up"
+Card_Type = "Egg"
+Card_Sprite = ExtResource("1_6k5iu")
+Card_Base = 3
+metadata/_custom_type_script = "uid://bws16pa54n12r"

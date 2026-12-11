@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1ivuldl7yllk"
-path="res://.godot/imported/Hard Boiled Egg.png-477fa4305d0eecfcb66ef82c7c8c20f6.ctex"
+uid="uid://pxur1eiemure"
+path="res://.godot/imported/Jam.png-db6692f906178ebf24a4192f1c406193.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cards/Hard Boiled Egg.png"
-dest_files=["res://.godot/imported/Hard Boiled Egg.png-477fa4305d0eecfcb66ef82c7c8c20f6.ctex"]
+source_file="res://cards/Jam.png"
+dest_files=["res://.godot/imported/Jam.png-db6692f906178ebf24a4192f1c406193.ctex"]
 
 [params]
 

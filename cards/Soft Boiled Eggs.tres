@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://d20mbk1wjt61x"]
+
+[ext_resource type="Texture2D" uid="uid://b6v7aomrs0oj3" path="res://cards/Soft Boiled Egg (2).png" id="1_t46vn"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="2_lqlmk"]
+
+[resource]
+script = ExtResource("2_lqlmk")
+Card_Name = "Soft Boiled Eggs"
+Card_Type = "Egg"
+Card_Sprite = ExtResource("1_t46vn")
+Card_Base = 1
+metadata/_custom_type_script = "uid://bws16pa54n12r"

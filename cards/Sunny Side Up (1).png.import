@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy6jnw2xhhnrh"
-path="res://.godot/imported/Omelette (1).png-e06e7a69e17219cdf1e2d79ad970601f.ctex"
+uid="uid://bd8t0v6oa36bs"
+path="res://.godot/imported/Sunny Side Up (1).png-317cd8534e54d0d4bcef931d087f251a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cards/Omelette (1).png"
-dest_files=["res://.godot/imported/Omelette (1).png-e06e7a69e17219cdf1e2d79ad970601f.ctex"]
+source_file="res://cards/Sunny Side Up (1).png"
+dest_files=["res://.godot/imported/Sunny Side Up (1).png-317cd8534e54d0d4bcef931d087f251a.ctex"]
 
 [params]
 
