@@ -484,14 +484,14 @@ func check_for_mslot():
 		if comp_card_data != null:
 			if comp_card_data.Card_SubType == "Spread":
 				misc_base = 12
-	if(round == 1 or egg == 1)and main_card_data == null and heat_points < 50:
-		misc_bonus = misc_bonus * 2
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points > 60:
-		misc_bonus = misc_bonus * 0.5
-	if(round == 2 or egg == 2)and main_card_data == null and heat_points < 50:
-		misc_bonus = misc_bonus * 0.5
-	if(round == 2 or egg==2)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 2
+	if(round == 1 or egg == 1)and main_card_data == null and heat_points < 50:
+		misc_bonus = misc_bonus * 0.5
+	if(round == 2 or egg == 2)and main_card_data == null and heat_points < 60:
+		misc_bonus = misc_bonus * 2
+	if(round == 2 or egg==2)and main_card_data == null and heat_points > 50:
+		misc_bonus = misc_bonus * 0.5
 		comp_bonus = 2
 	if(round == 3 or egg == 3)and misc_card_data.Card_SubType == "Spread":
 		misc_base += 6
