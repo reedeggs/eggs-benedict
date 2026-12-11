@@ -81,7 +81,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("4_hqns4")
 
-[node name="Sausages" type="Button" parent="ButtonHolders1" unique_id=2072466258]
+[node name="Sausage" type="Button" parent="ButtonHolders1" unique_id=2072466258]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 621.0
@@ -90,7 +90,7 @@ offset_right = 724.0
 offset_bottom = 805.0
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="ButtonHolders1/Sausages" unique_id=788625631]
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders1/Sausage" unique_id=788625631]
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
@@ -214,7 +214,7 @@ offset_right = 104.0
 offset_bottom = 144.0
 texture = ExtResource("9_ir8iy")
 
-[node name="Croissant2" type="Button" parent="ButtonHolders2" unique_id=419197044]
+[node name="Croissant" type="Button" parent="ButtonHolders2" unique_id=419197044]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 342.0
@@ -223,7 +223,7 @@ offset_right = 445.0
 offset_bottom = 808.0
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="ButtonHolders2/Croissant2" unique_id=902902989]
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders2/Croissant" unique_id=902902989]
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
@@ -1453,14 +1453,13 @@ offset_bottom = 1018.0
 [connection signal="pressed" from="ButtonHolders1/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
 [connection signal="pressed" from="ButtonHolders1/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
 [connection signal="pressed" from="ButtonHolders1/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
-[connection signal="pressed" from="ButtonHolders1/Sausages" to="." method="_add_to_deck" binds= ["Sausage"]]
+[connection signal="pressed" from="ButtonHolders1/Sausage" to="." method="_add_to_deck" binds= ["Sausage"]]
 [connection signal="pressed" from="ButtonHolders1/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
 [connection signal="pressed" from="ButtonHolders1/Cereal" to="." method="_add_to_deck" binds= ["Cereal"]]
 [connection signal="pressed" from="ButtonHolders1/Milk" to="." method="_add_to_deck" binds= ["Milk"]]
 [connection signal="pressed" from="ButtonHolders2/Pancakes" to="." method="_add_to_deck" binds= ["Pancakes"]]
 [connection signal="pressed" from="ButtonHolders2/Button" to="." method="_add_to_deck" binds= ["Ketchup"]]
 [connection signal="pressed" from="ButtonHolders2/x4" to="." method="_add_to_deck" binds= ["Sausage"]]
-[connection signal="pressed" from="ButtonHolders2/Croissant2" to="." method="_add_to_deck" binds= ["Fruit"]]
 [connection signal="pressed" from="ButtonHolders2/x6" to="." method="_add_to_deck" binds= ["Cereal"]]
 [connection signal="pressed" from="ButtonHolders2/Jam" to="." method="_add_to_deck" binds= ["Jam"]]
 [connection signal="pressed" from="ButtonHolders3/x" to="." method="_add_to_deck" binds= ["Smoothie"]]

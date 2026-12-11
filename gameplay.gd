@@ -93,7 +93,7 @@ func form_hand():
 func _start_level():
 	if heat_points >= 101 or round == 1:
 		print ("NEXT COOK-OFF")
-		$EggSlot/TextureRedt.texture = egg_sprites[round - 1]
+		$EggSlot/TextureRedt.texture = egg_sprites[round-1]
 		if heat_points >= 101:
 			heat_points = 0
 			$HeatSprites.texture = heat_sprites[11]
@@ -105,7 +105,6 @@ func _start_level():
 			turns = 0
 			max_turns += 1
 			egg = 0
-			egg
 			if round == 2:
 				CompleteDeck.unlock_card("Soft Boiled Eggs")
 			if round == 3:
@@ -247,7 +246,7 @@ func _play_cards() -> void:
 		turns += 1
 		form_hand()
 		_start_level()
-		is_playing == false
+		is_playing = false
 	else:
 		print("YUCKY!")
 		$Bell.frame = 0
@@ -271,7 +270,7 @@ func _play_cards() -> void:
 		turn_heat_points = 0
 		turns += 1
 		form_hand()
-		is_playing == false
+		is_playing = false
 	if turns > max_turns:
 		round = 0
 		print("You died")
@@ -535,10 +534,10 @@ func apply_round_rules():
 	if(round == 4 or egg == 4)and main_card_data != null:
 		if main_card_data.Card_SubType != "Savoury":
 			main_base = 2
-	if (round == 4 or egg == 4) and misc_card_data != null:
+	if(round == 4 or egg == 4)and misc_card_data != null:
 		if misc_card_data.Card_SubType != "Savoury":
 			misc_base = 2
-	if (round == 4 or egg == 4) and main_card_data != null:
+	if(round == 4 or egg == 4) and main_card_data != null:
 		if main_card_data.Card_SubType == "Savoury":
 			main_base += 4
 	if(round == 4 or egg == 4)and misc_card_data != null:
@@ -548,7 +547,7 @@ func apply_round_rules():
 
 func _on_replay_pressed() -> void:
 	get_tree().change_scene_to_file("res://node_2d.tscn")
-
+	CompleteDeck.unlock_card("Croissant")
 
 func _on_egg_slot_player_pressed() -> void:
 	var selected = current_card

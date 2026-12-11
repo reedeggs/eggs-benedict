@@ -4,7 +4,7 @@ const SAVE_PATH = "user://unlocked_cards.save"
 # Shared deck passed from Deckbuilder to Gameplay
 var saved_array = []
 # Persistent unlocked cards
-var unlocked_cards: Array[String] = ["Bread", "Sausages", "Jam", "Pancakes", "Cereal", "Milk", "Fruit", "Ketchup", "Smoothie"]
+var unlocked_cards: Array[String] = ["Bread", "Sausage", "Jam", "Pancakes", "Cereal", "Milk", "Fruit", "Ketchup", "Smoothie"]
 func _ready():
 	load_unlocks()
 func is_card_unlocked(card_name: String) -> bool:
@@ -38,4 +38,4 @@ func _input(event: InputEvent) -> void:
 func reset_unlocks():
 	if FileAccess.file_exists(SAVE_PATH):
 		DirAccess.remove_absolute(SAVE_PATH)
-	unlocked_cards =  ["Bread", "Sausages", "Jam", "Pancakes", "Cereal", "Milk", "Fruit", "Ketchup", "Smoothie"]
+	unlocked_cards =  ["Bread", "Sausage", "Jam", "Pancakes", "Cereal", "Milk", "Fruit", "Ketchup", "Smoothie"]
