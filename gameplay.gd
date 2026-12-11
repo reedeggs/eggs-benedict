@@ -27,7 +27,7 @@ var comp_slot_filled = false
 var misc_slot_filled = false
 var this_main = false
 var turns = 0
-var max_turns = 4
+var max_turns = 5
 var turn_heat_points = 0
 var main_bonus = 1.0
 var comp_bonus = 1.0
@@ -37,6 +37,8 @@ var amount_of_played_cards = 6
 var round = -1 
 var egg = 0
 var is_playing = false
+var devil_disabled = false
+var tried = 0
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
 func update_heat():
@@ -241,15 +243,27 @@ func _play_cards() -> void:
 			deck.append(comp_card_data)
 		if misc_card_data != null:
 			deck.append(misc_card_data)
+		if misc_card_data != null and comp_card_data != null and main_card_data != null:
+			if main_card_data.Card_Name == "Bread" and comp_card_data.Card_Name == "Ketchup" and misc_card_data.Card_Name == "Sausage":
+				CompleteDeck.unlock_card("Bacon")
+			elif main_card_data.Card_Name == "Sausage" and comp_card_data.Card_Name == "Ketchup" and misc_card_data.Card_Name == "Bread":
+				CompleteDeck.unlock_card("Bacon")
 		main_clear()
 		comp_clear()
 		misc_clear()
 		update_heat()
 		turn_heat_points = 0
 		turns += 1
+		if round == 5 or egg == 5:
+			for card in dup_hand:
+				if is_instance_valid(card):
+					card.queue_free()
+			hand.clear()
+			dup_hand.clear()
 		form_hand()
 		_start_level()
 		is_playing = false
+		devil_disabled == false
 	else:
 		print("YUCKY!")
 		$Bell.frame = 0
@@ -274,6 +288,7 @@ func _play_cards() -> void:
 		turns += 1
 		form_hand()
 		is_playing = false
+		devil_disabled == false
 	if turns > max_turns:
 		round = 0
 		print("You died")
@@ -298,6 +313,12 @@ func lower_card():
 
 
 func _on_empty_space_main_pressed() -> void:
+	if devil_disabled == false and (round == 6 or egg == 6):
+		var check = randi_range(1, 3)
+		if check == 3 or tried == 2:
+			tried += 1
+			return
+		
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMain/TextureRect.texture == null:
 		if selected.data.Card_Type == "Main":
@@ -331,38 +352,50 @@ func _on_empty_space_main_pressed() -> void:
 				remove_card(selected)
 
 func _on_empty_space_comp_pressed() -> void:
-		var selected = current_card
-		if $EmptySpaceComp/TextureRent.texture == null:
-			if selected == null or not is_instance_valid(selected):
-				return
-			if selected.data == null:
-				print("Selected card has no data!")
-				return
+	if devil_disabled == false and (round == 6 or egg == 6):
+		var check = randi_range(1, 3)
+		if check == 3 or tried == 2:
+			tried += 1
+			return
+	var selected = current_card
+	if $EmptySpaceComp/TextureRent.texture == null:
+		if selected == null or not is_instance_valid(selected):
+			return
+		if selected.data == null:
+			print("Selected card has no data!")
+			return
+		if selected.data.Card_Type == "Comp":
+			comp_card_data = selected.data
+			comp_base = comp_card_data.Card_Base
+			comp_val = selected.value
+			comp_bonus = comp_card_data.Card_Bonus
+			amount_of_played_cards += 1
+			print(typeof(comp_bonus), "ooo")
+			print("Cval =", main_val)
+			$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
+			remove_card(selected)
+	else:
+		redo_card()
+		comp_clear()
+		if selected != null and is_instance_valid(selected) and selected.data != null:
 			if selected.data.Card_Type == "Comp":
 				comp_card_data = selected.data
 				comp_base = comp_card_data.Card_Base
 				comp_val = selected.value
 				comp_bonus = comp_card_data.Card_Bonus
 				amount_of_played_cards += 1
-				print(typeof(comp_bonus), "ooo")
-				print("Cval =", main_val)
+				print("Cval =", comp_val)
 				$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
 				remove_card(selected)
-		else:
-			redo_card()
-			comp_clear()
-			if selected != null and is_instance_valid(selected) and selected.data != null:
-				if selected.data.Card_Type == "Comp":
-					comp_card_data = selected.data
-					comp_base = comp_card_data.Card_Base
-					comp_val = selected.value
-					comp_bonus = comp_card_data.Card_Bonus
-					amount_of_played_cards += 1
-					print("Cval =", comp_val)
-					$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
-					remove_card(selected)
 
 func _on_empty_space_misc_pressed() -> void:
+	if devil_disabled == false and (round == 6 or egg == 6):
+		var check = randi_range(1, 3)
+		if check == 3 or tried == 2:
+			tried += 1
+			return
+		else:
+			pass
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMisc/TextureRext.texture == null:
 		if selected.data.Card_Type != "Egg":
@@ -452,6 +485,8 @@ func check_for_cslot():
 		if misc_card_data != null:
 			if misc_base > 0 and misc_base % 2 == 0:
 				comp_bonus = 1.5
+	if comp_card_data.Card_Name == "Bacon":
+			comp_base += floori(heat_points/10)
 	if round == 3 or egg == 3:
 		if comp_card_data.Card_SubType == "Spread":
 			comp_base += 6
@@ -487,6 +522,8 @@ func check_for_mslot():
 		if comp_card_data != null:
 			if comp_card_data.Card_SubType == "Spread":
 				misc_base = 12
+	if misc_card_data.Card_Name == "Bacon":
+		misc_base += floori(heat_points/10)
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 2
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points < 50:
@@ -546,12 +583,19 @@ func apply_round_rules():
 	if(round == 4 or egg == 4)and misc_card_data != null:
 		if  misc_card_data.Card_SubType == "Savoury":
 			misc_base += 4
+	if (round == 6 or egg == 6):
+		if misc_card_data == null:
+			misc_base = 6
+		if main_card_data == null:
+			main_base = 6
+		if comp_card_data == null:
+			main_base = 6
 
 
 func _on_replay_pressed() -> void:
 	get_tree().change_scene_to_file("res://node_2d.tscn")
 	CompleteDeck.unlock_card("Croissant")
-
+	
 func _on_egg_slot_player_pressed() -> void:
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EggSlotPlayer/TextureRemt.texture == null:

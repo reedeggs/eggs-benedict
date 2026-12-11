@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bewsq1mmsuhfn" path="res://cards/Bell3.png" id="16_yr68n"]
 [ext_resource type="Texture2D" uid="uid://cpukkrr57n04n" path="res://cards/Scrambled Eggs (1).png" id="17_dsr22"]
 [ext_resource type="Texture2D" uid="uid://bpv22r7mh155k" path="res://Bell4.png" id="17_eyn1h"]
+[ext_resource type="Texture2D" uid="uid://h2xyfjyrjtey" path="res://cards/Devilled Eggs.png" id="18_5a717"]
 [ext_resource type="Texture2D" uid="uid://chxp0hfflpjf4" path="res://cards/Bell6.png" id="18_ip4p6"]
 [ext_resource type="Texture2D" uid="uid://c8ygudsj4f848" path="res://cards/Bell5.png" id="19_xfxku"]
 [ext_resource type="Texture2D" uid="uid://xspbq4qd0sjy" path="res://Egg.png" id="24_eyn1h"]
@@ -36,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://b1eomm4dlbwcr" path="res://Heat Bar6 (1).png" id="32_dsr22"]
 [ext_resource type="Texture2D" uid="uid://cp1pyt6olljm5" path="res://Heat Bar7 (1).png" id="33_d8yap"]
 [ext_resource type="Texture2D" uid="uid://djfg0yltac6qq" path="res://Heat Bar8 (1).png" id="34_nm2fk"]
+[ext_resource type="Texture2D" uid="uid://cmj47oyamgvhh" path="res://Replay.png" id="37_s35uu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wrh5r"]
 animations = [{
@@ -108,7 +110,7 @@ animations = [{
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
 heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), ExtResource("11_eyn1h"), ExtResource("12_ip4p6"), null])
-egg_sprites = Array[Texture2D]([ExtResource("13_j6kuv"), ExtResource("14_j6kuv"), ExtResource("15_s35uu"), ExtResource("16_5a717"), ExtResource("17_dsr22")])
+egg_sprites = Array[Texture2D]([ExtResource("13_j6kuv"), ExtResource("14_j6kuv"), ExtResource("15_s35uu"), ExtResource("16_5a717"), ExtResource("17_dsr22"), ExtResource("18_5a717")])
 card_scene = ExtResource("2_ej4tk")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
@@ -269,11 +271,19 @@ texture = SubResource("Texture2DRD_n2mjt")
 
 [node name="Replay" type="Button" parent="." unique_id=1796979202]
 visible = false
-modulate = Color(0, 10.581538, 18.892157, 1)
+self_modulate = Color(1, 1, 1, 0)
 offset_left = 824.0
-offset_top = 745.0
+offset_top = 756.0
 offset_right = 1029.0
 offset_bottom = 848.0
+
+[node name="TextureRect" type="TextureRect" parent="Replay" unique_id=1277495313]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -6.0
+offset_right = 208.0
+offset_bottom = 90.0
+texture = ExtResource("37_s35uu")
 
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]

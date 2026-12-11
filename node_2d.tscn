@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cqfoerw0oxglc" path="res://cards/Milk.png" id="8_d2bti"]
 [ext_resource type="Texture2D" uid="uid://312f57ingueq" path="res://Locked.png" id="9_ir8iy"]
 [ext_resource type="Texture2D" uid="uid://dq1wyeuoqp7m1" path="res://cards/Pancakes.png" id="9_x0ka3"]
+[ext_resource type="Texture2D" uid="uid://bhx33mtt2hhq0" path="res://cards/Bacon.png" id="10_fs4d3"]
 [ext_resource type="Texture2D" uid="uid://pxur1eiemure" path="res://cards/Jam.png" id="11_0h7mo"]
 [ext_resource type="Texture2D" uid="uid://cn4jhdt87gxsc" path="res://Arrow.png" id="11_hqns4"]
 [ext_resource type="Texture2D" uid="uid://b1r7h564sdtcm" path="res://cards/Croissant.png" id="11_rjqkl"]
@@ -150,7 +151,7 @@ offset_top = 137.0
 offset_right = 1842.0
 offset_bottom = 1070.0
 
-[node name="x" type="Button" parent="ButtonHolders2" unique_id=1880164090]
+[node name="Bacon" type="Button" parent="ButtonHolders2" unique_id=1880164090]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = -1
@@ -162,11 +163,11 @@ offset_right = 584.0
 offset_bottom = 809.0
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect2" type="TextureRect" parent="ButtonHolders2/x" unique_id=274493224]
+[node name="TextureRect" type="TextureRect" parent="ButtonHolders2/Bacon" unique_id=274493224]
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("9_ir8iy")
+texture = ExtResource("10_fs4d3")
 
 [node name="Pancakes" type="Button" parent="ButtonHolders2" unique_id=424376864]
 self_modulate = Color(1, 1, 1, 0)
