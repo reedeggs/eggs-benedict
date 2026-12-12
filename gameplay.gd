@@ -25,6 +25,9 @@ var misc_card_data = null
 var main_slot_filled = false
 var comp_slot_filled = false
 var misc_slot_filled = false
+var main_locked = false
+var comp_locked = false
+var misc_locked = false
 var this_main = false
 var turns = 0
 var max_turns = 5
@@ -109,7 +112,9 @@ func _start_level():
 		update_heat()
 		turns = 0
 		max_turns += 1
+		deck.append(egg_card_data)
 		egg = 0
+		$EggSlotPlayer/TextureRemt.texture = null
 		if round == 2:
 			CompleteDeck.unlock_card("Soft Boiled Eggs")
 		if round == 3:
@@ -282,6 +287,9 @@ func _play_cards() -> void:
 		_start_level()
 		is_playing = false
 		devil_disabled = false
+		main_locked = false
+		comp_locked = false
+		misc_locked = false
 	else:
 		print("YUCKY!")
 		$Bell.frame = 0
@@ -332,10 +340,13 @@ func lower_card():
 
 
 func _on_empty_space_main_pressed() -> void:
+	if main_locked == true:
+		return
 	if devil_disabled == false and (round == 6 or egg == 6):
 		var check = randi_range(1, 3)
 		if check == 3 or tried == 2:
 			tried += 1
+			main_locked = true
 			return
 		
 	var selected = current_card
@@ -371,10 +382,13 @@ func _on_empty_space_main_pressed() -> void:
 				remove_card(selected)
 
 func _on_empty_space_comp_pressed() -> void:
+	if comp_locked == true:
+		return
 	if devil_disabled == false and (round == 6 or egg == 6):
 		var check = randi_range(1, 3)
 		if check == 3 or tried == 2:
 			tried += 1
+			comp_locked = true
 			return
 	var selected = current_card
 	if $EmptySpaceComp/TextureRent.texture == null:
@@ -408,10 +422,13 @@ func _on_empty_space_comp_pressed() -> void:
 				remove_card(selected)
 
 func _on_empty_space_misc_pressed() -> void:
+	if misc_locked == true:
+		return
 	if devil_disabled == false and (round == 6 or egg == 6):
 		var check = randi_range(1, 3)
 		if check == 3 or tried == 2:
 			tried += 1
+			misc_locked = true
 			return
 		else:
 			pass
@@ -557,7 +574,7 @@ func check_for_mslot():
 				comp_bonus += 0.5
 	if misc_card_data.Card_Name == "Oats":
 			if comp_card_data != null:
-				if comp_card_data.Card_Name == "Syrup" or comp_card_data == "Milk":
+				if comp_card_data.Card_Name == "Syrup" or comp_card_data.Card_Name == "Milk":
 					misc_base = 12
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 2
@@ -605,10 +622,10 @@ func check_for_mainslot():
 					main_base = 16
 		if main_card_data.Card_Name == "Oats":
 			if comp_card_data != null:
-				if comp_card_data.Card_Name == "Syrup" or comp_card_data == "Milk":
+				if comp_card_data.Card_Name == "Syrup" or comp_card_data.Card_Name == "Milk":
 					main_base = 12
 			if misc_card_data != null:
-				if misc_card_data.Card_Name == "Syrup" or misc_card_data == "Milk":
+				if misc_card_data.Card_Name == "Syrup" or misc_card_data.Card_Name == "Milk":
 					main_base = 12
 	if(round == 1  or egg == 1)and main_card_data != null and heat_points < 50:
 		main_bonus = main_bonus * 0.5
@@ -618,7 +635,6 @@ func check_for_mainslot():
 		main_bonus = main_bonus * 2
 	if(round == 2 or egg==2) and main_card_data != null and heat_points > 60:
 		main_bonus = main_bonus * 0.5
-		
 func apply_round_rules():
 	if(round == 4 or egg == 4)and main_card_data != null:
 		if main_card_data.Card_SubType != "Savoury":
@@ -633,12 +649,13 @@ func apply_round_rules():
 		if  misc_card_data.Card_SubType == "Savoury":
 			misc_base += 4
 	if (round == 6 or egg == 6):
-		if misc_card_data == null:
-			misc_base = 6
-		if main_card_data == null:
-			main_base = 6
-		if comp_card_data == null:
-			main_base = 6
+		if min_one_main >= 1:
+			if misc_card_data == null:
+				misc_base = 6
+			if main_card_data == null:
+				main_base = 6
+			if comp_card_data == null:
+				main_base = 6
 
 
 func _on_replay_pressed() -> void:

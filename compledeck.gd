@@ -39,7 +39,7 @@ func _add_to_deck(button_name):
 		if card_resource == null:
 			print("couldnt find card ", button_name)
 			return
-		if deck.count(card_resource) < 5:
+		if deck.count(card_resource) < 3:
 			var plus_slot = str(deck_size)
 			var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
 			card_node.texture = card_resource.Card_Sprite
