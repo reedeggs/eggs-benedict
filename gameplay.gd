@@ -87,10 +87,16 @@ func _ready() -> void:
 	form_hand()
 	
 func form_hand():
-	for i in range(6 - hand.size()):
-		hand.append(deck.pop_front())
-		print(hand)
-		print(hand_container)    
+	if egg == 7 or round == 7:
+		for i in range(6 - (hand.size() +2)):
+			hand.append(deck.pop_front())
+			print(hand)
+			print(hand_container)
+	else:
+		for i in range(6 - hand.size()):
+			hand.append(deck.pop_front())
+			print(hand)
+			print(hand_container)    
 	saved_hand = hand.duplicate()
 	display_your_hand()
 	amount_of_played_cards = 0
@@ -128,6 +134,8 @@ func _start_level():
 			CompleteDeck.unlock_card("Omelette")
 		if round == 6:
 			CompleteDeck.unlock_card("Scrambled Eggs")
+		if round == 7:
+			CompleteDeck.unlock_card("Deviled Eggs")
 	elif round == 1:
 		if egg_sprites.size() > 0:
 			$EggSlot/TextureRedt.texture = egg_sprites[0]
@@ -284,6 +292,16 @@ func _play_cards() -> void:
 		if main_card_data != null and misc_card_data != null:
 			if (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Bread") or (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Bread" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Bread" and misc_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Bread"):
 					CompleteDeck.unlock_card("Butter")
+		if comp_card_data != null:
+			if comp_card_data.Card_Name == "Jam":
+				if misc_card_data != null:
+					if misc_card_data.Card_Type == "Spread" or misc_card_data.Card_Name == "Ketchup":
+						CompleteDeck.unlock_card("Syrup")
+		if misc_card_data != null:
+			if misc_card_data.Card_Name == "Jam":
+				if comp_card_data != null:
+					if comp_card_data.Card_Type == "Spread" or comp_card_data.Card_Name == "Ketchup":
+						CompleteDeck.unlock_card("Syrup")
 		main_clear()
 		comp_clear()
 		misc_clear()
@@ -569,11 +587,18 @@ func check_for_cslot():
 			if misc_base > 0 and misc_base % 2 == 0:
 				comp_bonus = 1.5
 	if comp_card_data.Card_Name == "Bacon":
-			comp_base += floori(heat_points/10)
+			comp_base += floori(heat_points/5)
 	if comp_card_data.Card_Name == "Butter":
 			if misc_card_data != null:
 				if misc_card_data.Card_SubType == "Spread":
 					misc_bonus += 0.5
+	if comp_card_data.Card_Name == "Syrup":
+		if misc_card_data != null:
+			if misc_card_data.Card_Name == "Oats" or misc_card_data == "Pancakes" or misc_card_data == "Waffles":
+				comp_base = 10
+		if main_card_data != null:
+			if main_card_data.Card_Name == "Oats" or main_card_data == "Pancakes" or main_card_data == "Waffles":
+				comp_base = 10
 	if round == 3 or egg == 3:
 		if comp_card_data.Card_SubType == "Spread":
 			comp_base += 6
@@ -610,7 +635,7 @@ func check_for_mslot():
 			if comp_card_data.Card_SubType == "Spread":
 				misc_base = 12
 	if misc_card_data.Card_Name == "Bacon":
-		misc_base += floori(heat_points/10)
+		misc_base += floori(heat_points/5)
 	if misc_card_data.Card_Name == "Waffles":
 			if comp_card_data != null:
 				if comp_card_data.Card_SubType == "Spread":
@@ -623,6 +648,12 @@ func check_for_mslot():
 			if comp_card_data != null:
 				if comp_card_data.Card_Name == "Syrup" or comp_card_data.Card_Name == "Milk":
 					misc_base = 12
+	if misc_card_data.Card_Name == "Syrup":
+		if main_card_data != null:
+			if main_card_data.Card_Name == "Oats" or main_card_data == "Pancakes" or main_card_data == "Waffles":
+				misc_base = 10
+	if misc_card_data.Card_Name == "Fruit":
+			misc_base -= floori(heat_points/5)
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 2
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points < 50:
@@ -674,6 +705,8 @@ func check_for_mainslot():
 			if misc_card_data != null:
 				if misc_card_data.Card_Name == "Syrup" or misc_card_data.Card_Name == "Milk":
 					main_base = 12
+		if main_card_data.Card_Name == "Fruit":
+			main_base -= floori(heat_points/5)
 	if(round == 1  or egg == 1)and main_card_data != null and heat_points < 50:
 		main_bonus = main_bonus * 0.5
 	if(round == 1 or egg == 1)and main_card_data != null and heat_points > 60:

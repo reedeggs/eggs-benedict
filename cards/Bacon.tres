@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://xu6qpgqm3kh"]
 
-[ext_resource type="Texture2D" uid="uid://bhx33mtt2hhq0" path="res://cards/Bacon.png" id="1_fmcg7"]
+[ext_resource type="Texture2D" uid="uid://dsgn5m76crrar" path="res://cards/Bacon (1).png" id="1_fmcg7"]
 [ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_t5gpa"]
 
 [resource]

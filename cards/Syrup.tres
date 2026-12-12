@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://bqoxyyarnptme"]
+
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_qv5ib"]
+[ext_resource type="Texture2D" uid="uid://mewjqpsvg624" path="res://cards/Syrup.png" id="1_v5tap"]
+
+[resource]
+script = ExtResource("1_qv5ib")
+Card_Name = "Syrup"
+Card_Type = "Comp"
+Card_SubType = "Spread"
+Card_Sprite = ExtResource("1_v5tap")
+Card_Bonus = 1
+Card_Desc = "maple"
+metadata/_custom_type_script = "uid://bws16pa54n12r"
