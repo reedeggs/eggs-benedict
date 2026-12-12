@@ -38,6 +38,7 @@ var misc_bonus = 1.0
 var cooling_rate = 1
 var amount_of_played_cards = 6
 var round = -1 
+var zoom: Tween
 var egg = 0
 var is_playing = false
 var devil_disabled = false
@@ -80,6 +81,7 @@ func _ready() -> void:
 	for card in deck:
 		print(card, " Type: ", typeof(card))
 	print(deck)
+	_enter_tree()
 	deck.shuffle()
 	round += 1
 	form_hand()
@@ -98,6 +100,7 @@ func form_hand():
 func _start_level():
 	if heat_points >= 101:
 		print ("NEXT COOK-OFF")
+		$HEATSFX.play()
 		if turns <= 3:
 			CompleteDeck.unlock_card("Oats")
 		round += 1
@@ -128,6 +131,15 @@ func _start_level():
 	elif round == 1:
 		if egg_sprites.size() > 0:
 			$EggSlot/TextureRedt.texture = egg_sprites[0]
+
+func _enter_tree() -> void:
+	var music = find_child("MusicPlayer", true, false)
+	if music != null:
+		music.volume_db = -40.0
+		music.play()
+		var fade_in = create_tween()
+		fade_in.tween_property(music, "volume_db", -5.0, 1.0)
+
 
 
 func _process(delta):
@@ -235,6 +247,7 @@ func _play_cards() -> void:
 		print("gg " , misc_base)
 		$Bell.stop()
 		$Bell.frame = 0
+		$BellSFX.play()
 		$Bell.play()
 		await get_tree().create_timer(0.75).timeout
 		$Bell.stop()
@@ -269,7 +282,7 @@ func _play_cards() -> void:
 		if pancakes_played >= 10:
 			CompleteDeck.unlock_card("Waffles")
 		if main_card_data != null and misc_card_data != null:
-			if (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Bread") or (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Bread" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Bread" and main_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Bread"):
+			if (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Bread") or (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Bread" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Bread" and misc_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Bread"):
 					CompleteDeck.unlock_card("Butter")
 		main_clear()
 		comp_clear()
@@ -287,6 +300,7 @@ func _play_cards() -> void:
 		_start_level()
 		is_playing = false
 		devil_disabled = false
+		tried = 0
 		main_locked = false
 		comp_locked = false
 		misc_locked = false
@@ -294,6 +308,7 @@ func _play_cards() -> void:
 		print("YUCKY!")
 		$Bell.frame = 0
 		$Bell.play()
+		$BellBadSFX.play()
 		await get_tree().create_timer(0.75).timeout
 		$Bell.stop()
 		turn_heat_points = -10
@@ -346,11 +361,15 @@ func _on_empty_space_main_pressed() -> void:
 		var check = randi_range(1, 3)
 		if check == 3 or tried == 2:
 			tried += 1
+			$SlotNotWorkSFX.play()
 			main_locked = true
 			return
 		
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMain/TextureRect.texture == null:
+		if selected.data.Card_Type != "Main":
+			$SlotNotWorkSFX.play()
+			return
 		if selected.data.Card_Type == "Main":
 			main_card_data = selected.data
 			main_val = selected.value
@@ -363,31 +382,41 @@ func _on_empty_space_main_pressed() -> void:
 			min_one_main += 1
 			$EmptySpaceMain/TextureRect.texture = main_card_data.Card_Sprite
 			remove_card(selected)
-		else:
-			return #ADD SOUND EFFECT ERROR HERE
-	elif $EmptySpaceMain/TextureRect.texture != null:
-		readd_card()
-		main_clear()
-		if selected != null and is_instance_valid(selected):
-			if selected.data.Card_Type == "Main":
-				main_card_data = selected.data
-				main_base = main_card_data.Card_Base
-				main_val = selected.value
-				amount_of_played_cards += 1
-				main_bonus = main_card_data.Card_Bonus
-				print("Main val =", main_val)
-				print(main_card_data.Card_Name)
-				min_one_main += 1
-				$EmptySpaceMain/TextureRect.texture = main_card_data.Card_Sprite
-				remove_card(selected)
+			zoom_in()
+			$CardPlaceSFX.play()
 
+	else:
+		if selected != null and is_instance_valid(selected) and selected.data != null:
+			if selected.data.Card_Type != "Main":
+				$SlotNotWorkSFX.play()
+				return
+		if $EmptySpaceMain/TextureRect.texture != null:
+			readd_card()
+			main_clear()
+			if selected != null and is_instance_valid(selected):
+				if selected.data.Card_Type == "Main":
+					main_card_data = selected.data
+					main_base = main_card_data.Card_Base
+					main_val = selected.value
+					amount_of_played_cards += 1
+					main_bonus = main_card_data.Card_Bonus
+					print("Main val =", main_val)
+					print(main_card_data.Card_Name)
+					min_one_main += 1
+					$EmptySpaceMain/TextureRect.texture = main_card_data.Card_Sprite
+					remove_card(selected)
+					zoom_in()
+					$CardPlaceSFX.play()
+				
 func _on_empty_space_comp_pressed() -> void:
+	print("comcurrent_card = ", current_card)
 	if comp_locked == true:
 		return
-	if devil_disabled == false and (round == 6 or egg == 6):
+	if devil_disabled == false and (round == 6 or egg == 6) and current_card != null:
 		var check = randi_range(1, 3)
 		if check == 3 or tried == 2:
 			tried += 1
+			$SlotNotWorkSFX.play()
 			comp_locked = true
 			return
 	var selected = current_card
@@ -396,7 +425,7 @@ func _on_empty_space_comp_pressed() -> void:
 			return
 		if selected.data == null:
 			print("Selected card has no data!")
-			return
+			return	
 		if selected.data.Card_Type == "Comp":
 			comp_card_data = selected.data
 			comp_base = comp_card_data.Card_Base
@@ -404,10 +433,19 @@ func _on_empty_space_comp_pressed() -> void:
 			comp_bonus = comp_card_data.Card_Bonus
 			amount_of_played_cards += 1
 			print(typeof(comp_bonus), "ooo")
-			print("Cval =", main_val)
+			print("Cval =", comp_val)
 			$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
 			remove_card(selected)
+			zoom_in()
+			$CardPlaceSFX.play()
+		else:
+			$SlotNotWorkSFX.play()
+
 	else:
+		if selected != null and is_instance_valid(selected) and selected.data != null:
+			if selected.data.Card_Type != "Comp":
+				$SlotNotWorkSFX.play()
+				return
 		redo_card()
 		comp_clear()
 		if selected != null and is_instance_valid(selected) and selected.data != null:
@@ -420,6 +458,8 @@ func _on_empty_space_comp_pressed() -> void:
 				print("Cval =", comp_val)
 				$EmptySpaceComp/TextureRent.texture = comp_card_data.Card_Sprite
 				remove_card(selected)
+				zoom_in()
+				$CardPlaceSFX.play()
 
 func _on_empty_space_misc_pressed() -> void:
 	if misc_locked == true:
@@ -429,6 +469,7 @@ func _on_empty_space_misc_pressed() -> void:
 		if check == 3 or tried == 2:
 			tried += 1
 			misc_locked = true
+			$SlotNotWorkSFX.play()
 			return
 		else:
 			pass
@@ -449,6 +490,9 @@ func _on_empty_space_misc_pressed() -> void:
 			else:
 				this_main = false
 			remove_card(selected)
+			zoom_in()
+			$CardPlaceSFX.play()
+
 	elif $EmptySpaceMisc/TextureRext.texture != null:
 		misc_clear(true)
 		if selected != null and is_instance_valid(selected):
@@ -464,6 +508,9 @@ func _on_empty_space_misc_pressed() -> void:
 					min_one_main += 1
 					this_main = true
 				remove_card(selected)
+				zoom_in()
+				$CardPlaceSFX.play()
+
 func main_clear():
 	if main_card_data != null:
 		min_one_main -= 1
@@ -659,6 +706,12 @@ func apply_round_rules():
 
 
 func _on_replay_pressed() -> void:
+	$Replay/AnimR.stop()
+	$Replay/AnimR.frame = 0
+	$ReplaySFX.play()
+	$Replay/AnimR.play()
+	await get_tree().create_timer(0.25).timeout
+	$Replay/AnimR.stop()
 	get_tree().change_scene_to_file("res://node_2d.tscn")
 	CompleteDeck.unlock_card("Croissant")
 	
@@ -670,4 +723,16 @@ func _on_egg_slot_player_pressed() -> void:
 			egg_card_data = selected.data
 			$EggSlotPlayer/TextureRemt.texture = egg_card_data.Card_Sprite
 			remove_card(selected)
+			zoom_in()
+			$CardPlaceSFX.play()
+		else:
+			$SlotNotWorkSFX.play()
+
 		
+func zoom_in(depth: float = 1.03, duration: float = 0.15):
+	if zoom != null and zoom.is_valid():
+		zoom.kill()
+	zoom = create_tween()
+	zoom.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	zoom.tween_property($Camera2D, "zoom", Vector2(depth, depth), duration * 0.4)
+	zoom.tween_property($Camera2D, "zoom", Vector2.ONE, duration * 0.6)

@@ -37,7 +37,17 @@
 [ext_resource type="Texture2D" uid="uid://b1eomm4dlbwcr" path="res://Heat Bar6 (1).png" id="32_dsr22"]
 [ext_resource type="Texture2D" uid="uid://cp1pyt6olljm5" path="res://Heat Bar7 (1).png" id="33_d8yap"]
 [ext_resource type="Texture2D" uid="uid://djfg0yltac6qq" path="res://Heat Bar8 (1).png" id="34_nm2fk"]
-[ext_resource type="Texture2D" uid="uid://cmj47oyamgvhh" path="res://Replay.png" id="37_s35uu"]
+[ext_resource type="Texture2D" uid="uid://b2uarqvl0ugp4" path="res://cards/Replay.png" id="38_d8yap"]
+[ext_resource type="Texture2D" uid="uid://cqyapgbwy3ive" path="res://cards/Replay2.png" id="39_nm2fk"]
+[ext_resource type="Texture2D" uid="uid://d33cno5isgpgg" path="res://cards/Replay3.png" id="40_xmqtf"]
+[ext_resource type="AudioStream" uid="uid://cd0y8i4pexagt" path="res://slot.wav" id="41_nm2fk"]
+[ext_resource type="Texture2D" uid="uid://b4akl1vj24yo7" path="res://Background7.png" id="42_xmqtf"]
+[ext_resource type="AudioStream" uid="uid://cvx554544c5nq" path="res://bell.wav" id="43_yyn0e"]
+[ext_resource type="AudioStream" uid="uid://b2x1h5mggf2s3" path="res://bellbad.wav" id="44_btttg"]
+[ext_resource type="AudioStream" uid="uid://c1asalnnscgig" path="res://actual_restart.wav" id="45_qosk1"]
+[ext_resource type="AudioStream" uid="uid://ce05w81qfd7fw" path="res://slotbad.wav" id="46_qd3xc"]
+[ext_resource type="AudioStream" uid="uid://r6c6y76axo2h" path="res://HEAT_opt1.wav" id="47_rpuk1"]
+[ext_resource type="AudioStream" uid="uid://c1sua4n4q4nyr" path="res://Big fire game music FINAL.wav" id="48_rj5u3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wrh5r"]
 animations = [{
@@ -107,11 +117,34 @@ animations = [{
 
 [sub_resource type="Texture2DRD" id="Texture2DRD_n2mjt"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_yc7ip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_d8yap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_nm2fk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_xmqtf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
 heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), ExtResource("11_eyn1h"), ExtResource("12_ip4p6"), null])
 egg_sprites = Array[Texture2D]([ExtResource("13_j6kuv"), ExtResource("14_j6kuv"), ExtResource("15_s35uu"), ExtResource("16_5a717"), ExtResource("17_dsr22"), ExtResource("18_5a717")])
 card_scene = ExtResource("2_ej4tk")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=538081284]
+z_index = -1000
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("42_xmqtf")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
 offset_left = 31.0
@@ -272,18 +305,40 @@ texture = SubResource("Texture2DRD_n2mjt")
 [node name="Replay" type="Button" parent="." unique_id=1796979202]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
-offset_left = 824.0
+offset_left = 779.0
 offset_top = 756.0
-offset_right = 1029.0
-offset_bottom = 848.0
+offset_right = 1177.0
+offset_bottom = 871.0
 
-[node name="TextureRect" type="TextureRect" parent="Replay" unique_id=1277495313]
-layout_mode = 0
-offset_left = -8.0
-offset_top = -6.0
-offset_right = 208.0
-offset_bottom = 90.0
-texture = ExtResource("37_s35uu")
+[node name="AnimR" type="AnimatedSprite2D" parent="Replay" unique_id=1027179181]
+position = Vector2(200, 59)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_yc7ip")
+frame_progress = 0.6824264
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1848688851]
+position = Vector2(960, 540)
+
+[node name="CardPlaceSFX" type="AudioStreamPlayer" parent="." unique_id=1830100604]
+stream = ExtResource("41_nm2fk")
+
+[node name="BellSFX" type="AudioStreamPlayer" parent="." unique_id=1313795167]
+stream = ExtResource("43_yyn0e")
+
+[node name="BellBadSFX" type="AudioStreamPlayer" parent="." unique_id=1362634517]
+stream = ExtResource("44_btttg")
+
+[node name="ReplaySFX" type="AudioStreamPlayer" parent="." unique_id=1417878953]
+stream = ExtResource("45_qosk1")
+
+[node name="SlotNotWorkSFX" type="AudioStreamPlayer" parent="." unique_id=1974696581]
+stream = ExtResource("46_qd3xc")
+
+[node name="HEATSFX" type="AudioStreamPlayer" parent="." unique_id=817977430]
+stream = ExtResource("47_rpuk1")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1701150089]
+stream = ExtResource("48_rj5u3")
 
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]
