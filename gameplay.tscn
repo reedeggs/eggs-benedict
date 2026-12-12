@@ -82,7 +82,6 @@ animations = [{
 }]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s35uu"]
-load_path = "res://.godot/imported/Soft Boiled Egg.png-8412da7e084a4d1cc88be03d0cbf08b8.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_n2mjt"]
 animations = [{
@@ -144,6 +143,22 @@ card_scene = ExtResource("2_ej4tk")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=538081284]
 z_index = -1000
 offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("42_xmqtf")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1917563104]
+z_index = -1000
+layout_mode = 0
+offset_left = 1920.0
+offset_right = 3840.0
+offset_bottom = 1080.0
+texture = ExtResource("42_xmqtf")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/TextureRect" unique_id=1660771195]
+z_index = -1000
+layout_mode = 0
+offset_left = -3813.0
+offset_right = -1919.0
 offset_bottom = 1080.0
 texture = ExtResource("42_xmqtf")
 
@@ -315,7 +330,7 @@ offset_bottom = 871.0
 position = Vector2(200, 59)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_yc7ip")
-frame_progress = 0.28419846
+frame_progress = 0.9692688
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1848688851]
 position = Vector2(960, 540)

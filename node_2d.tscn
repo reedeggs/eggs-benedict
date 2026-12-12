@@ -39,6 +39,21 @@ offset_right = 1920.0
 offset_bottom = 1083.0
 texture = ExtResource("3_2nhjh")
 
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1728984310]
+layout_mode = 0
+offset_left = -1920.0
+offset_top = -1.0
+offset_bottom = 1082.0
+texture = ExtResource("3_2nhjh")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/TextureRect" unique_id=672291526]
+layout_mode = 0
+offset_left = 3840.0
+offset_top = 1.0
+offset_right = 5760.0
+offset_bottom = 1084.0
+texture = ExtResource("3_2nhjh")
+
 [node name="ButtonHolders1" type="Control" parent="." unique_id=229526865]
 layout_mode = 3
 anchors_preset = 0
