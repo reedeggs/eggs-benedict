@@ -315,7 +315,7 @@ offset_bottom = 871.0
 position = Vector2(200, 59)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_yc7ip")
-frame_progress = 0.0065333415
+frame_progress = 0.28419846
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1848688851]
 position = Vector2(960, 540)

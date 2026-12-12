@@ -295,12 +295,12 @@ func _play_cards() -> void:
 		if comp_card_data != null:
 			if comp_card_data.Card_Name == "Jam":
 				if misc_card_data != null:
-					if misc_card_data.Card_Type == "Spread" or misc_card_data.Card_Name == "Ketchup":
+					if misc_card_data.Card_SubType == "Spread" or misc_card_data.Card_Name == "Ketchup":
 						CompleteDeck.unlock_card("Syrup")
 		if misc_card_data != null:
 			if misc_card_data.Card_Name == "Jam":
 				if comp_card_data != null:
-					if comp_card_data.Card_Type == "Spread" or comp_card_data.Card_Name == "Ketchup":
+					if comp_card_data.Card_SubType == "Spread" or comp_card_data.Card_Name == "Ketchup":
 						CompleteDeck.unlock_card("Syrup")
 		main_clear()
 		comp_clear()
@@ -348,7 +348,7 @@ func _play_cards() -> void:
 		form_hand()
 		is_playing = false
 		devil_disabled = false
-	if turns > max_turns:
+	if turns >= max_turns:
 		round = 0
 		print("You died")
 		pancakes_played = 0
@@ -591,13 +591,13 @@ func check_for_cslot():
 	if comp_card_data.Card_Name == "Butter":
 			if misc_card_data != null:
 				if misc_card_data.Card_SubType == "Spread":
-					misc_bonus += 0.5
+					misc_bonus += 1
 	if comp_card_data.Card_Name == "Syrup":
 		if misc_card_data != null:
-			if misc_card_data.Card_Name == "Oats" or misc_card_data == "Pancakes" or misc_card_data == "Waffles":
+			if misc_card_data.Card_Name == "Oats" or misc_card_data.Card_Name == "Pancakes" or misc_card_data.Card_Name == "Waffles":
 				comp_base = 10
 		if main_card_data != null:
-			if main_card_data.Card_Name == "Oats" or main_card_data == "Pancakes" or main_card_data == "Waffles":
+			if main_card_data.Card_Name == "Oats" or main_card_data.Card_Name == "Pancakes" or main_card_data.Card_Name == "Waffles":
 				comp_base = 10
 	if round == 3 or egg == 3:
 		if comp_card_data.Card_SubType == "Spread":
@@ -643,14 +643,14 @@ func check_for_mslot():
 	if misc_card_data.Card_Name == "Butter":
 		if comp_card_data != null:
 			if comp_card_data.Card_SubType == "Spread":
-				comp_bonus += 0.5
+				comp_bonus += 1
 	if misc_card_data.Card_Name == "Oats":
 			if comp_card_data != null:
 				if comp_card_data.Card_Name == "Syrup" or comp_card_data.Card_Name == "Milk":
 					misc_base = 12
 	if misc_card_data.Card_Name == "Syrup":
 		if main_card_data != null:
-			if main_card_data.Card_Name == "Oats" or main_card_data == "Pancakes" or main_card_data == "Waffles":
+			if main_card_data.Card_Name == "Oats" or main_card_data.Card_Name == "Pancakes" or main_card_data.Card_Name == "Waffles":
 				misc_base = 10
 	if misc_card_data.Card_Name == "Fruit":
 			misc_base -= floori(heat_points/5)

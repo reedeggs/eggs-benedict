@@ -16,16 +16,19 @@
 [ext_resource type="Texture2D" uid="uid://dsgn5m76crrar" path="res://cards/Bacon (1).png" id="11_gt76g"]
 [ext_resource type="Texture2D" uid="uid://cn4jhdt87gxsc" path="res://Arrow.png" id="11_hqns4"]
 [ext_resource type="Texture2D" uid="uid://b1r7h564sdtcm" path="res://cards/Croissant.png" id="11_rjqkl"]
-[ext_resource type="Texture2D" uid="uid://dud067okwhwf1" path="res://cards/Butter.png" id="12_e8dv2"]
 [ext_resource type="Texture2D" uid="uid://bd8t0v6oa36bs" path="res://cards/Sunny Side Up (1).png" id="12_k73cj"]
 [ext_resource type="Texture2D" uid="uid://digkqaakugyej" path="res://Soft Boiled Egg (1).png" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://cobnh0d7ha30s" path="res://cards/Waffles.png" id="13_2nhjh"]
+[ext_resource type="Texture2D" uid="uid://d2hp3rbm8bt17" path="res://cards/Butter (1).png" id="13_gt76g"]
 [ext_resource type="Texture2D" uid="uid://cpukkrr57n04n" path="res://cards/Scrambled Eggs (1).png" id="13_rjqkl"]
 [ext_resource type="Texture2D" uid="uid://buvhml5pevlfb" path="res://cards/Hard Boiled Egg (3).png" id="15_7vxoj"]
 [ext_resource type="Texture2D" uid="uid://pvx1kwgqlo32" path="res://cards/Oats.png" id="15_bjha6"]
 [ext_resource type="Texture2D" uid="uid://mewjqpsvg624" path="res://cards/Syrup.png" id="18_1fr6y"]
 [ext_resource type="Texture2D" uid="uid://bhj7n45lf0d2y" path="res://cards/Omelette (3).png" id="21_2hxjc"]
 [ext_resource type="Texture2D" uid="uid://h2xyfjyrjtey" path="res://cards/Devilled Eggs.png" id="23_gt76g"]
+[ext_resource type="AudioStream" uid="uid://cd0y8i4pexagt" path="res://slot.wav" id="27_2hxjc"]
+[ext_resource type="AudioStream" uid="uid://ce05w81qfd7fw" path="res://slotbad.wav" id="28_ebxd8"]
+[ext_resource type="AudioStream" uid="uid://cntqvjihwb70u" path="res://Song2demo.wav" id="29_ebxd8"]
 
 [node name="Node2D" type="Node2D" unique_id=808181733]
 script = ExtResource("1_wtcfe")
@@ -210,7 +213,7 @@ custom_minimum_size = Vector2(104, 144)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("12_e8dv2")
+texture = ExtResource("13_gt76g")
 
 [node name="Waffles" type="Button" parent="ButtonHolders2" unique_id=1054067659]
 self_modulate = Color(1, 1, 1, 0)
@@ -1464,8 +1467,17 @@ offset_top = 901.0
 offset_right = 1862.0
 offset_bottom = 1018.0
 
+[node name="SlotSFX" type="AudioStreamPlayer" parent="." unique_id=417925225]
+stream = ExtResource("27_2hxjc")
+
+[node name="SlotFailSFX" type="AudioStreamPlayer" parent="." unique_id=534693085]
+stream = ExtResource("28_ebxd8")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=217389727]
+stream = ExtResource("29_ebxd8")
+autoplay = true
+
 [connection signal="pressed" from="ButtonHolders1/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
-[connection signal="pressed" from="ButtonHolders1/Bread" to="." method="_add_to_deck" binds= ["Bread"]]
 [connection signal="pressed" from="ButtonHolders1/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]
 [connection signal="pressed" from="ButtonHolders1/Sausage" to="." method="_add_to_deck" binds= ["Sausage"]]
 [connection signal="pressed" from="ButtonHolders1/Fruit" to="." method="_add_to_deck" binds= ["Fruit"]]
@@ -1474,7 +1486,6 @@ offset_bottom = 1018.0
 [connection signal="pressed" from="ButtonHolders2/Pancakes" to="." method="_add_to_deck" binds= ["Pancakes"]]
 [connection signal="pressed" from="ButtonHolders2/Jam" to="." method="_add_to_deck" binds= ["Jam"]]
 [connection signal="pressed" from="ButtonHolders3/x" to="." method="_add_to_deck" binds= ["Smoothie"]]
-[connection signal="pressed" from="ButtonHolders3/Syrup" to="." method="_add_to_deck" binds= ["Bread"]]
 [connection signal="pressed" from="ButtonHolders3/x3" to="." method="_add_to_deck" binds= ["Ketchup"]]
 [connection signal="pressed" from="ButtonHolders3/x4" to="." method="_add_to_deck" binds= ["Sausage"]]
 [connection signal="pressed" from="ButtonHolders3/x5" to="." method="_add_to_deck" binds= ["Fruit"]]
@@ -1482,7 +1493,7 @@ offset_bottom = 1018.0
 [connection signal="pressed" from="ButtonHolders3/x7" to="." method="_add_to_deck" binds= ["Milk"]]
 [connection signal="pressed" from="ButtonHolders4/x" to="." method="_add_to_deck" binds= ["Bread"]]
 [connection signal="pressed" from="ButtonHolders4/Omelette" to="." method="_add_to_deck" binds= ["Omelette"]]
-[connection signal="pressed" from="ButtonHolders4/Deviled Eggs" to="." method="_add_to_deck" binds= ["Cereal"]]
+[connection signal="pressed" from="ButtonHolders4/Deviled Eggs" to="." method="_add_to_deck" binds= ["Deviled Eggs"]]
 [connection signal="pressed" from="ButtonHolders4/Soft Boiled Eggs" to="." method="_add_to_deck" binds= ["Soft Boiled Eggs"]]
 [connection signal="pressed" from="ButtonHolders5/x" to="." method="_add_to_deck" binds= ["Smoothie"]]
 [connection signal="pressed" from="ButtonHolders5/x2" to="." method="_add_to_deck" binds= ["Bread"]]

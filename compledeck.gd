@@ -39,13 +39,15 @@ func _add_to_deck(button_name):
 		if card_resource == null:
 			print("couldnt find card ", button_name)
 			return
-		if deck.count(card_resource) < 5:
+		if deck.count(card_resource) < 4:
 			var plus_slot = str(deck_size)
 			var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
 			card_node.texture = card_resource.Card_Sprite
 			deck_size += 1
 			deck.append(card_resource)
+			$SlotSFX.play()
 		else:
+			$SlotFailSFX.play()
 			print("Too many instances of one card")
 	else:
 		print("Your kitchen is too big!")
@@ -70,6 +72,9 @@ func _deck_verification():
 	else:
 		print("Your deck is the perfect size, please continue!")
 		CompleteDeck.saved_array = deck.duplicate()
+		var fade_out = create_tween()
+		fade_out.tween_property($MusicPlayer, "volume_db", -40.0, 0.6)
+		await fade_out.finished
 		get_tree().change_scene_to_file("res://gameplay.tscn")
 
 func shift_cards_right():
