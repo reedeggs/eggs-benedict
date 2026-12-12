@@ -39,6 +39,7 @@ var egg = 0
 var is_playing = false
 var devil_disabled = false
 var tried = 0
+var pancakes_played = 0
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
 func update_heat():
@@ -94,6 +95,8 @@ func form_hand():
 func _start_level():
 	if heat_points >= 101:
 		print ("NEXT COOK-OFF")
+		if turns <= 3:
+			CompleteDeck.unlock_card("Oats")
 		round += 1
 		if egg_sprites.size() >= round:
 			$EggSlot/TextureRedt.texture = egg_sprites[round-1]
@@ -115,6 +118,8 @@ func _start_level():
 			CompleteDeck.unlock_card("Sunny Side Up")
 		if round == 5:
 			CompleteDeck.unlock_card("Omelette")
+		if round == 6:
+			CompleteDeck.unlock_card("Scrambled Eggs")
 	elif round == 1:
 		if egg_sprites.size() > 0:
 			$EggSlot/TextureRedt.texture = egg_sprites[0]
@@ -248,6 +253,19 @@ func _play_cards() -> void:
 				CompleteDeck.unlock_card("Bacon")
 			elif main_card_data.Card_Name == "Sausage" and comp_card_data.Card_Name == "Ketchup" and misc_card_data.Card_Name == "Bread":
 				CompleteDeck.unlock_card("Bacon")
+		if main_card_data != null:
+			if main_card_data.Card_Name == "Pancakes":
+				pancakes_played += 1
+				print("ONE UP: ", pancakes_played)
+		if misc_card_data != null:
+			if misc_card_data.Card_Name == "Pancakes":
+				pancakes_played += 1
+				print("ONE UP: ", pancakes_played)
+		if pancakes_played >= 10:
+			CompleteDeck.unlock_card("Waffles")
+		if main_card_data != null and misc_card_data != null:
+			if (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Bread") or (main_card_data.Card_Name == "Pancakes" and misc_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Bread" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Bread" and main_card_data.Card_Name == "Waffles") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Pancakes") or (main_card_data.Card_Name == "Waffles" and misc_card_data.Card_Name == "Bread"):
+					CompleteDeck.unlock_card("Butter")
 		main_clear()
 		comp_clear()
 		misc_clear()
@@ -263,14 +281,14 @@ func _play_cards() -> void:
 		form_hand()
 		_start_level()
 		is_playing = false
-		devil_disabled == false
+		devil_disabled = false
 	else:
 		print("YUCKY!")
 		$Bell.frame = 0
 		$Bell.play()
 		await get_tree().create_timer(0.75).timeout
 		$Bell.stop()
-		turn_heat_points = -20
+		turn_heat_points = -10
 		heat_points += turn_heat_points
 		if heat_points < 0:
 			heat_points = 0
@@ -288,10 +306,11 @@ func _play_cards() -> void:
 		turns += 1
 		form_hand()
 		is_playing = false
-		devil_disabled == false
+		devil_disabled = false
 	if turns > max_turns:
 		round = 0
 		print("You died")
+		pancakes_played = 0
 		deck.clear()
 		hand.clear()
 		$Blur.show()
@@ -487,6 +506,10 @@ func check_for_cslot():
 				comp_bonus = 1.5
 	if comp_card_data.Card_Name == "Bacon":
 			comp_base += floori(heat_points/10)
+	if comp_card_data.Card_Name == "Butter":
+			if misc_card_data != null:
+				if misc_card_data.Card_SubType == "Spread":
+					misc_bonus += 0.5
 	if round == 3 or egg == 3:
 		if comp_card_data.Card_SubType == "Spread":
 			comp_base += 6
@@ -524,6 +547,18 @@ func check_for_mslot():
 				misc_base = 12
 	if misc_card_data.Card_Name == "Bacon":
 		misc_base += floori(heat_points/10)
+	if misc_card_data.Card_Name == "Waffles":
+			if comp_card_data != null:
+				if comp_card_data.Card_SubType == "Spread":
+					misc_base = 16
+	if misc_card_data.Card_Name == "Butter":
+		if comp_card_data != null:
+			if comp_card_data.Card_SubType == "Spread":
+				comp_bonus += 0.5
+	if misc_card_data.Card_Name == "Oats":
+			if comp_card_data != null:
+				if comp_card_data.Card_Name == "Syrup" or comp_card_data == "Milk":
+					misc_base = 12
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points > 60:
 		misc_bonus = misc_bonus * 2
 	if(round == 1 or egg == 1)and main_card_data == null and heat_points < 50:
@@ -560,6 +595,20 @@ func check_for_mainslot():
 					main_base = 12
 			elif misc_card_data != null:
 				if misc_card_data.Card_SubType == "Spread":
+					main_base = 12
+		if main_card_data.Card_Name == "Waffles":
+			if comp_card_data != null:
+				if comp_card_data.Card_SubType == "Spread":
+					main_base = 16
+			elif misc_card_data != null:
+				if misc_card_data.Card_SubType == "Spread":
+					main_base = 16
+		if main_card_data.Card_Name == "Oats":
+			if comp_card_data != null:
+				if comp_card_data.Card_Name == "Syrup" or comp_card_data == "Milk":
+					main_base = 12
+			if misc_card_data != null:
+				if misc_card_data.Card_Name == "Syrup" or misc_card_data == "Milk":
 					main_base = 12
 	if(round == 1  or egg == 1)and main_card_data != null and heat_points < 50:
 		main_bonus = main_bonus * 0.5

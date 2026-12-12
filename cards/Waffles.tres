@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://d6h8xef0t5fc"]
+
+[ext_resource type="Texture2D" uid="uid://cobnh0d7ha30s" path="res://cards/Waffles.png" id="1_5faot"]
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_ajloi"]
+
+[resource]
+script = ExtResource("1_ajloi")
+Card_Name = "Waffles"
+Card_Type = "Main"
+Card_SubType = "Sweet"
+Card_Sprite = ExtResource("1_5faot")
+Card_Base = 4
+Card_Bonus = 1
+Card_Desc = "pancakes"
+metadata/_custom_type_script = "uid://bws16pa54n12r"
