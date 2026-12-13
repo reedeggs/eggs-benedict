@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://btevoin6ej8b2"]
+
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_aoiki"]
+[ext_resource type="Texture2D" uid="uid://ga2g2lsicf5m" path="res://Eggs Benedict2.png" id="1_sopmy"]
+
+[resource]
+script = ExtResource("1_aoiki")
+Card_Name = "Eggs Benedict"
+Card_Type = "Egg"
+Card_Sprite = ExtResource("1_sopmy")
+Card_Base = 8
+Card_Desc = "god"
+metadata/_custom_type_script = "uid://bws16pa54n12r"

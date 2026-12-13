@@ -4,6 +4,8 @@ extends Node2D
 var deck_size = 0
 var current_page = 0
 var deck = []
+var salt_on = false
+var pepper_on = false
 
 func _ready():
 	var pantry = find_child("Pantry", true, false)
@@ -39,16 +41,13 @@ func _add_to_deck(button_name):
 		if card_resource == null:
 			print("couldnt find card ", button_name)
 			return
-		if deck.count(card_resource) < 27:
+		if deck.count(card_resource) < 4:
 			var plus_slot = str(deck_size)
 			var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
 			card_node.texture = card_resource.Card_Sprite
 			deck_size += 1
 			deck.append(card_resource)
 			$SlotSFX.play()
-		else:
-			$SlotFailSFX.play()
-			print("Too many instances of one card")
 	else:
 		print("Your kitchen is too big!")
 
@@ -98,3 +97,36 @@ func _input(event: InputEvent):
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE:
 			_deck_verification()
+
+func _on_salt_pressed():
+	var salt = $Salt/Salt
+	var pepper = $Pepper/AnimatedSprite2D
+	if CompleteDeck.salt_on == false:
+		salt.self_modulate = Color.WHITE
+		pepper.self_modulate = Color.BLACK
+		salt.play()
+		await get_tree().create_timer(1).timeout
+		salt.stop()
+		CompleteDeck.salt_on = true
+		print("Salt turned on: ", CompleteDeck.salt_on)
+		CompleteDeck.pepper_on = false
+	elif CompleteDeck.salt_on == true:
+		salt.self_modulate = Color.BLACK
+		CompleteDeck.salt_on = false
+		
+		
+func _on_pepper_pressed():
+	var salt = $Salt/Salt
+	var pepper = $Pepper/AnimatedSprite2D
+	if CompleteDeck.pepper_on == false:
+		pepper.self_modulate = Color.WHITE
+		salt.self_modulate = Color.BLACK
+		pepper.play()
+		await get_tree().create_timer(1).timeout
+		pepper.stop()
+		CompleteDeck.pepper_on = true
+		CompleteDeck.salt_on = false
+		print("cheese")
+	elif CompleteDeck.pepper_on == true:
+		pepper.self_modulate = Color.BLACK
+		CompleteDeck.pepper_on = false

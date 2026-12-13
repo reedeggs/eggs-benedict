@@ -1,5 +1,6 @@
 extends Node
-
+var salt_on = false
+var pepper_on = false
 const SAVE_PATH = "user://unlocked_cards.save"
 # Shared deck passed from Deckbuilder to Gameplay
 var saved_array = []

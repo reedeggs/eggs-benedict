@@ -12,6 +12,7 @@ var deck = []
 var saved_hand = []
 var min_one_main = 0
 var new_card = null
+var deaths = 5
 var original_position = Vector2.ZERO
 var main_val = ""
 var comp_val = ""
@@ -49,48 +50,110 @@ var pancakes_played = 0
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
 func update_heat():
-	print("Heat sprites size: ", heat_sprites.size())
-	if heat_points < 2:
-		$HeatSprites.texture = heat_sprites[10]
-	elif heat_points < 10:
-		$HeatSprites.texture = heat_sprites[0]
-	elif heat_points < 20:
-		$HeatSprites.texture = heat_sprites[1]
-	elif heat_points < 30:
-		$HeatSprites.texture = heat_sprites[2]
-	elif heat_points < 40:
-		$HeatSprites.texture = heat_sprites[3]
-	elif heat_points < 50:
-		$HeatSprites.texture = heat_sprites[4]
-	elif heat_points < 60:
-		$HeatSprites.texture = heat_sprites[5]
-	elif heat_points < 70:
-		$HeatSprites.texture = heat_sprites[6]
-	elif heat_points < 80:
-		$HeatSprites.texture = heat_sprites[7]
-	elif heat_points < 90:
-		$HeatSprites.texture = heat_sprites[8]
+	if round != 8:
+		print("Heat sprites size: ", heat_sprites.size())
+		if heat_points < 2:
+			$HeatSprites.texture = heat_sprites[10]
+		elif heat_points < 10:
+			$HeatSprites.texture = heat_sprites[0]
+		elif heat_points < 20:
+			$HeatSprites.texture = heat_sprites[1]
+		elif heat_points < 30:
+			$HeatSprites.texture = heat_sprites[2]
+		elif heat_points < 40:
+			$HeatSprites.texture = heat_sprites[3]
+		elif heat_points < 50:
+			$HeatSprites.texture = heat_sprites[4]
+		elif heat_points < 60:
+			$HeatSprites.texture = heat_sprites[5]
+		elif heat_points < 70:
+			$HeatSprites.texture = heat_sprites[6]
+		elif heat_points < 80:
+			$HeatSprites.texture = heat_sprites[7]
+		elif heat_points < 90:
+			$HeatSprites.texture = heat_sprites[8]
+		else:
+			$HeatSprites.texture = heat_sprites[9]
 	else:
-		$HeatSprites.texture = heat_sprites[9]
+		print("Heat sprites size: ", heat_sprites.size())
+		if heat_points < 8:
+			$HeatSprites.texture = heat_sprites[10]
+		elif heat_points < 40:
+			$HeatSprites.texture = heat_sprites[0]
+		elif heat_points < 80:
+			$HeatSprites.texture = heat_sprites[1]
+		elif heat_points < 120:
+			$HeatSprites.texture = heat_sprites[2]
+		elif heat_points < 160:
+			$HeatSprites.texture = heat_sprites[3]
+		elif heat_points < 200:
+			$HeatSprites.texture = heat_sprites[4]
+		elif heat_points < 240:
+			$HeatSprites.texture = heat_sprites[5]
+		elif heat_points < 280:
+			$HeatSprites.texture = heat_sprites[6]
+		elif heat_points < 320:
+			$HeatSprites.texture = heat_sprites[7]
+		elif heat_points < 360:
+			$HeatSprites.texture = heat_sprites[8]
+		else:
+			$HeatSprites.texture = heat_sprites[9]
 		
 		
 func decide_max_turns():
-	if round == 0:
-		max_turns = 6
-	if round == 1:
-		max_turns = 7
-	if round == 2:
-		max_turns = 7
-	if round == 3:
-		max_turns = 7
-	if round == 4:
-		max_turns = 7
-	if round == 5:
-		max_turns = 5
-	if round == 6:
-		max_turns = 7
-	if round == 7:
-		max_turns = 6
+	if CompleteDeck.salt_on == true:
+		print("this")
+		if round == 0:
+			max_turns = 8
+		if round == 1:
+			max_turns = 9
+		if round == 2:
+			max_turns = 9
+		if round == 3:
+			max_turns = 9
+		if round == 4:
+			max_turns = 9
+		if round == 5:
+			max_turns = 7
+		if round == 6:
+			max_turns = 9
+		if round == 7:
+			max_turns = 5
+	elif CompleteDeck.pepper_on == true:
+		print("that")
+		if round == 0:
+			max_turns = 5
+		if round == 1:
+			max_turns = 6
+		if round == 2:
+			max_turns = 6
+		if round == 3:
+			max_turns = 6
+		if round == 4:
+			max_turns = 6
+		if round == 5:
+			max_turns = 4
+		if round == 6:
+			max_turns = 6
+		if round == 7:
+			max_turns = 5
+	else:
+		if round == 0:
+			max_turns = 6
+		if round == 1:
+			max_turns = 7
+		if round == 2:
+			max_turns = 7
+		if round == 3:
+			max_turns = 7
+		if round == 4:
+			max_turns = 7
+		if round == 5:
+			max_turns = 5
+		if round == 6:
+			max_turns = 7
+		if round == 7:
+			max_turns = 6
 func _ready() -> void:
 	print("Gameplay loaded")
 	print("Heat sprites size: ", heat_sprites.size())
@@ -118,8 +181,12 @@ func form_hand():
 	pass
 
 func _start_level():
+	cooling_rate = 1
+	if round == 8:
+		cooling_rate = 4
+		$Points2.text = str(404)
 	print(round, "max")
-	if heat_points >= 101:
+	if heat_points >= 101 and round != 8:
 		print ("NEXT COOK-OFF")
 		$HEATSFX.play()
 		if turns <= 3:
@@ -133,6 +200,7 @@ func _start_level():
 		$HeatBarAnimated.play()
 		await get_tree().create_timer(2).timeout
 		$HeatBarAnimated.visible = false
+		$Points.text = str(0)
 		update_heat()
 		turns = 0
 		decide_max_turns()
@@ -151,10 +219,32 @@ func _start_level():
 			CompleteDeck.unlock_card("Scrambled Eggs")
 		if round == 7:
 			CompleteDeck.unlock_card("Deviled Eggs")
+		if round == 8:
+			CompleteDeck.unlock_card("Poached Eggs")
 	elif round == 1:
 		if egg_sprites.size() > 0:
 			$EggSlot/TextureRedt.texture = egg_sprites[0]
-
+	elif round == 8 and heat_points == 404:
+		print ("NEXT COOK-OFF")
+		$HEATSFX.play()
+		if turns <= 3:
+			CompleteDeck.unlock_card("Oats")
+		$HeatSprites.texture = heat_sprites[11]
+		$HeatBarAnimated.visible = true
+		$HeatBarAnimated.play()
+		await get_tree().create_timer(2).timeout
+		$HeatBarAnimated.visible = false
+		CompleteDeck.unlock_card("Eggs Benedict")
+		round = 0
+		print("You died")
+		pancakes_played = 0
+		deck.clear()
+		hand.clear()
+		$Messages.show()
+		$Blur.show()
+		$Blur.move_to_front()
+		$Replay.show()
+		$Replay.move_to_front()
 func _enter_tree() -> void:
 	var music = find_child("MusicPlayer", true, false)
 	if music != null:
@@ -172,6 +262,11 @@ func _process(delta):
 	var music = find_child("MusicPlayer", true, false)
 	var heat_factor = clampf(heat_points / 100.0, 0.0, 1.0)
 	var target_pitch = lerpf(1.0, 1.12, heat_factor)
+	var scene = get_tree().current_scene
+	if scene != null:
+		var points_label = scene.find_child("Points", true, false)
+		if points_label != null:
+			points_label.text = str(int(floor(heat_points)))
 	create_tween().tween_property(music, "pitch_scale", target_pitch, 0.25)
 func display_your_hand():
 	if card_scene == null:
@@ -331,6 +426,7 @@ func _play_cards() -> void:
 		misc_clear()
 		update_heat()
 		turn_heat_points = 0
+		deck.shuffle()
 		turns += 1
 		if round == 5 or egg == 5:
 			for card_data in hand:
@@ -356,7 +452,7 @@ func _play_cards() -> void:
 			bell_anim.play()
 			await get_tree().create_timer(0.75).timeout
 			$Bell.stop()
-		turn_heat_points = -10
+		turn_heat_points = 0
 		heat_points += turn_heat_points
 		$Points.text = str(int(floor(heat_points)))
 		if heat_points < 0:
@@ -373,6 +469,7 @@ func _play_cards() -> void:
 		misc_clear()
 		turn_heat_points = 0
 		turns += 1
+		deck.shuffle()
 		form_hand()
 		is_playing = false
 		devil_disabled = false
@@ -587,6 +684,13 @@ func check_for_cslot():
 			if misc_card_data.Card_Name == "Sausage" or misc_card_data.Card_Name == "Bread":
 				comp_base = 0
 				comp_bonus = 2
+	if comp_card_data.Card_Name == "Cheese":
+		if main_card_data != null:
+			if main_card_data.Card_SubType == "Savoury":
+				comp_bonus = 1.5
+		elif misc_card_data != null:
+			if misc_card_data.Card_SubType == "Savoury":
+				comp_bonus = 1.5
 	if comp_card_data.Card_Name == "Smoothie":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
@@ -630,6 +734,10 @@ func check_for_mslot():
 				misc_base = 8
 		if heat_points > 70:
 				misc_base = -4
+	if misc_card_data.Card_Name == "Cheese":
+		if main_card_data != null:
+			if main_card_data.Card_SubType == "Savoury":
+				misc_bonus = 1.5
 	if misc_card_data.Card_Name == "Ketchup":
 		if main_card_data != null:
 			if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
@@ -773,6 +881,9 @@ func _on_replay_pressed() -> void:
 	$Messages.show()
 	get_tree().change_scene_to_file("res://node_2d.tscn")
 	CompleteDeck.unlock_card("Croissant")
+	deaths += 1
+	if deaths == 5:
+		CompleteDeck.unlock_card("Cheese")
 	
 func _on_egg_slot_player_pressed() -> void:
 	var selected = current_card
