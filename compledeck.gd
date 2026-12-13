@@ -94,3 +94,7 @@ func shift_cards_left():
 		get_node("ButtonHolders" + str(current_page + 1)).hide()
 		get_node("ButtonHolders" + str(current_page)).show()
 		current_page -= 1
+func _input(event: InputEvent):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_SPACE:
+			_deck_verification()

@@ -56,6 +56,7 @@
 [ext_resource type="AudioStream" uid="uid://bml3ed2eo18xm" path="res://Sizzle_1.wav" id="50_p4h56"]
 [ext_resource type="AudioStream" uid="uid://c0ogc7py32yoh" path="res://LoudSizzle_2.wav" id="51_87mwl"]
 [ext_resource type="AudioStream" uid="uid://dixjvprjju2oq" path="res://Omega_Sizzle.wav" id="52_iubtp"]
+[ext_resource type="FontFile" uid="uid://d4k64lxjbxk5h" path="res://cards/MegamaxJonathanToo-YqOq2.ttf" id="57_7v788"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5oeyi"]
 load_path = "res://.godot/imported/Heat Bar11.png-4fdb9c0d88dfaa6c21599bdac06b2628.ctex"
@@ -156,10 +157,10 @@ card_scene = ExtResource("2_ej4tk")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=538081284]
 z_index = -1000
-offset_left = 39.0
-offset_top = 4.0
-offset_right = 1959.0
-offset_bottom = 1084.0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1921.0
+offset_bottom = 1079.0
 texture = ExtResource("42_xmqtf")
 
 [node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1917563104]
@@ -173,9 +174,10 @@ texture = ExtResource("42_xmqtf")
 [node name="TextureRect" type="TextureRect" parent="TextureRect/TextureRect" unique_id=1660771195]
 z_index = -1000
 layout_mode = 0
-offset_left = -3813.0
-offset_right = -1919.0
-offset_bottom = 1080.0
+offset_left = -3814.0
+offset_top = 5.0
+offset_right = -1920.0
+offset_bottom = 1085.0
 texture = ExtResource("42_xmqtf")
 
 [node name="BoxContainer" type="BoxContainer" parent="." unique_id=1902098710]
@@ -403,6 +405,34 @@ offset_top = 7.0
 offset_right = 1455.0
 offset_bottom = 346.0
 texture = ExtResource("19_gyere")
+
+[node name="Points" type="Label" parent="." unique_id=668858544]
+offset_left = 21.0
+offset_top = 928.0
+offset_right = 170.0
+offset_bottom = 992.0
+theme_override_fonts/font = ExtResource("57_7v788")
+theme_override_font_sizes/font_size = 41
+text = "0"
+
+[node name="Points2" type="Label" parent="." unique_id=2111932838]
+visible = false
+offset_left = 834.0
+offset_top = 326.0
+offset_right = 1270.0
+offset_bottom = 627.0
+theme_override_fonts/font = ExtResource("57_7v788")
+theme_override_font_sizes/font_size = 300
+text = "5!"
+
+[node name="Label" type="Label" parent="." unique_id=1808810732]
+offset_left = 96.0
+offset_top = 927.0
+offset_right = 245.0
+offset_bottom = 991.0
+theme_override_fonts/font = ExtResource("57_7v788")
+theme_override_font_sizes/font_size = 41
+text = ":101"
 
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]

@@ -284,6 +284,7 @@ func _play_cards() -> void:
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
 		heat_points += turn_heat_points
+		$Points.text = str(int(floor(heat_points)))
 		if turn_heat_points >= 40:
 			camera_shake(18.0, 0.35)
 			zoom_in(1.07, 0.25)
@@ -357,6 +358,7 @@ func _play_cards() -> void:
 			$Bell.stop()
 		turn_heat_points = -10
 		heat_points += turn_heat_points
+		$Points.text = str(int(floor(heat_points)))
 		if heat_points < 0:
 			heat_points = 0
 		if main_card_data != null:
@@ -796,6 +798,8 @@ func zoom_in(depth: float = 1.03, duration: float = 0.15):
 
 func _input(event: InputEvent):
 	if event is InputEventKey and event.pressed and not event.echo:
+		if get_tree().current_scene.name != "Gameplay":
+			return
 		if event.keycode == KEY_SPACE:
 			get_viewport().set_input_as_handled()	
 			_play_cards()
