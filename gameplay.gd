@@ -37,7 +37,7 @@ var comp_bonus = 1.0
 var misc_bonus = 1.0
 var cooling_rate = 1
 var amount_of_played_cards = 6
-var round = -1 
+var round = -1
 var zoom: Tween
 var egg = 0
 var is_playing = false
@@ -71,6 +71,24 @@ func update_heat():
 	else:
 		$HeatSprites.texture = heat_sprites[9]
 		
+		
+func decide_max_turns():
+	if round == 0:
+		max_turns = 6
+	if round == 1:
+		max_turns = 7
+	if round == 2:
+		max_turns = 7
+	if round == 3:
+		max_turns = 7
+	if round == 4:
+		max_turns = 7
+	if round == 5:
+		max_turns = 5
+	if round == 6:
+		max_turns = 7
+	if round == 7:
+		max_turns = 6
 func _ready() -> void:
 	print("Gameplay loaded")
 	print("Heat sprites size: ", heat_sprites.size())
@@ -87,23 +105,18 @@ func _ready() -> void:
 	form_hand()
 	
 func form_hand():
-	if egg == 7 or round == 7:
-		for i in range(6 - (hand.size() +2)):
-			hand.append(deck.pop_front())
-			print(hand)
-			print(hand_container)
-	else:
-		for i in range(6 - hand.size()):
-			hand.append(deck.pop_front())
-			print(hand)
-			print(hand_container)    
+	var max_hand = 4 if egg == 7 or round == 7 else 6
+	while hand.size() < max_hand and deck.size() > 0:
+		var drawn = deck.pop_front()
+		if drawn != null:
+			hand.append(drawn)  
 	saved_hand = hand.duplicate()
 	display_your_hand()
 	amount_of_played_cards = 0
 	pass
-	 # Replace with function body.
 
 func _start_level():
+	print(round, "max")
 	if heat_points >= 101:
 		print ("NEXT COOK-OFF")
 		$HEATSFX.play()
@@ -120,7 +133,7 @@ func _start_level():
 		$HeatBarAnimated.visible = false
 		update_heat()
 		turns = 0
-		max_turns += 1
+		decide_max_turns()
 		deck.append(egg_card_data)
 		egg = 0
 		$EggSlotPlayer/TextureRemt.texture = null
@@ -267,6 +280,12 @@ func _play_cards() -> void:
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
 		heat_points += turn_heat_points
+		if turn_heat_points > 25:
+			$OSzlSFX.play()
+		elif turn_heat_points < 10:
+			$LSzlSFX.play()
+		else:
+			$OSzlSFX.play()
 		print("HEEEEEEAAAAT:", turn_heat_points, " ", round)
 		if main_card_data != null:
 			deck.append(main_card_data)
@@ -309,19 +328,20 @@ func _play_cards() -> void:
 		turn_heat_points = 0
 		turns += 1
 		if round == 5 or egg == 5:
+			for card_data in hand:
+				if card_data != null:
+					deck.append(card_data)
+			deck.shuffle()
 			for card in dup_hand:
 				if is_instance_valid(card):
 					card.queue_free()
 			hand.clear()
 			dup_hand.clear()
 		form_hand()
-		_start_level()
+		await _start_level()
 		is_playing = false
 		devil_disabled = false
-		tried = 0
-		main_locked = false
-		comp_locked = false
-		misc_locked = false
+		tried = randi_range(1, 3)
 	else:
 		print("YUCKY!")
 		$Bell.frame = 0
@@ -348,6 +368,10 @@ func _play_cards() -> void:
 		form_hand()
 		is_playing = false
 		devil_disabled = false
+		tried = 0
+		main_locked = false
+		comp_locked = false
+		misc_locked = false
 	if turns >= max_turns:
 		round = 0
 		print("You died")
@@ -373,16 +397,10 @@ func lower_card():
 
 
 func _on_empty_space_main_pressed() -> void:
-	if main_locked == true:
-		return
-	if devil_disabled == false and (round == 6 or egg == 6):
-		var check = randi_range(1, 3)
-		if check == 3 or tried == 2:
-			tried += 1
+	if round == 6 or egg == 6:
+		if tried == 2:
 			$SlotNotWorkSFX.play()
-			main_locked = true
 			return
-		
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMain/TextureRect.texture == null:
 		if selected.data.Card_Type != "Main":
@@ -428,14 +446,9 @@ func _on_empty_space_main_pressed() -> void:
 				
 func _on_empty_space_comp_pressed() -> void:
 	print("comcurrent_card = ", current_card)
-	if comp_locked == true:
-		return
-	if devil_disabled == false and (round == 6 or egg == 6) and current_card != null:
-		var check = randi_range(1, 3)
-		if check == 3 or tried == 2:
-			tried += 1
+	if round == 6 or egg == 6:
+		if tried == 3:
 			$SlotNotWorkSFX.play()
-			comp_locked = true
 			return
 	var selected = current_card
 	if $EmptySpaceComp/TextureRent.texture == null:
@@ -480,17 +493,10 @@ func _on_empty_space_comp_pressed() -> void:
 				$CardPlaceSFX.play()
 
 func _on_empty_space_misc_pressed() -> void:
-	if misc_locked == true:
-		return
-	if devil_disabled == false and (round == 6 or egg == 6):
-		var check = randi_range(1, 3)
-		if check == 3 or tried == 2:
-			tried += 1
-			misc_locked = true
+	if round == 6 or egg == 6:
+		if tried == 1:
 			$SlotNotWorkSFX.play()
 			return
-		else:
-			pass
 	var selected = current_card
 	if selected != null and is_instance_valid(selected) and $EmptySpaceMisc/TextureRext.texture == null:
 		if selected.data.Card_Type != "Egg":

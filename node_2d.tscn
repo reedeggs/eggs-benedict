@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://dsgn5m76crrar" path="res://cards/Bacon (1).png" id="11_gt76g"]
 [ext_resource type="Texture2D" uid="uid://cn4jhdt87gxsc" path="res://Arrow.png" id="11_hqns4"]
 [ext_resource type="Texture2D" uid="uid://b1r7h564sdtcm" path="res://cards/Croissant.png" id="11_rjqkl"]
-[ext_resource type="Texture2D" uid="uid://bd8t0v6oa36bs" path="res://cards/Sunny Side Up (1).png" id="12_k73cj"]
 [ext_resource type="Texture2D" uid="uid://digkqaakugyej" path="res://Soft Boiled Egg (1).png" id="12_nr8wp"]
 [ext_resource type="Texture2D" uid="uid://cobnh0d7ha30s" path="res://cards/Waffles.png" id="13_2nhjh"]
 [ext_resource type="Texture2D" uid="uid://d2hp3rbm8bt17" path="res://cards/Butter (1).png" id="13_gt76g"]
@@ -24,11 +23,42 @@
 [ext_resource type="Texture2D" uid="uid://buvhml5pevlfb" path="res://cards/Hard Boiled Egg (3).png" id="15_7vxoj"]
 [ext_resource type="Texture2D" uid="uid://pvx1kwgqlo32" path="res://cards/Oats.png" id="15_bjha6"]
 [ext_resource type="Texture2D" uid="uid://mewjqpsvg624" path="res://cards/Syrup.png" id="18_1fr6y"]
+[ext_resource type="Texture2D" uid="uid://didlfi4r7duaj" path="res://cards/Sunny Side Up (2).png" id="19_ebxd8"]
 [ext_resource type="Texture2D" uid="uid://bhj7n45lf0d2y" path="res://cards/Omelette (3).png" id="21_2hxjc"]
 [ext_resource type="Texture2D" uid="uid://h2xyfjyrjtey" path="res://cards/Devilled Eggs.png" id="23_gt76g"]
 [ext_resource type="AudioStream" uid="uid://cd0y8i4pexagt" path="res://slot.wav" id="27_2hxjc"]
+[ext_resource type="Texture2D" uid="uid://cbgv5hu7xcm4t" path="res://Continue1.png" id="27_540hr"]
+[ext_resource type="Texture2D" uid="uid://dbv5kt6yu7e8f" path="res://Continue2.png" id="28_6ip5v"]
 [ext_resource type="AudioStream" uid="uid://ce05w81qfd7fw" path="res://slotbad.wav" id="28_ebxd8"]
 [ext_resource type="AudioStream" uid="uid://cntqvjihwb70u" path="res://Song2demo.wav" id="29_ebxd8"]
+[ext_resource type="Texture2D" uid="uid://5utoy6hqotya" path="res://Continue3.png" id="29_q5dlx"]
+[ext_resource type="Texture2D" uid="uid://bgra2srjksney" path="res://Main2.png" id="30_2u7jv"]
+[ext_resource type="Texture2D" uid="uid://b8emx3p8yi2qw" path="res://Continue4.png" id="30_c4wnb"]
+[ext_resource type="Texture2D" uid="uid://dsbhyoii55e5c" path="res://Continue5.png" id="31_7plk7"]
+[ext_resource type="Texture2D" uid="uid://dv4chnhl1uxlf" path="res://Comping4.png" id="31_24dk6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n2mjt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_540hr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_6ip5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_q5dlx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_c4wnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_7plk7")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 12.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=808181733]
 script = ExtResource("1_wtcfe")
@@ -41,8 +71,9 @@ texture = ExtResource("3_2nhjh")
 
 [node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1728984310]
 layout_mode = 0
-offset_left = -1920.0
+offset_left = -1919.0
 offset_top = -1.0
+offset_right = 1.0
 offset_bottom = 1082.0
 texture = ExtResource("3_2nhjh")
 
@@ -433,7 +464,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("12_k73cj")
+texture = ExtResource("19_ebxd8")
 
 [node name="x" type="Button" parent="ButtonHolders4" unique_id=75373299]
 self_modulate = Color(1, 1, 1, 0)
@@ -1476,11 +1507,19 @@ rotation = 3.1415927
 texture = ExtResource("11_hqns4")
 
 [node name="Confirmation Button" type="Button" parent="." unique_id=584469527]
+self_modulate = Color(1, 1, 1, 0)
 anchors_preset = -1
-offset_left = 1738.0
-offset_top = 901.0
-offset_right = 1862.0
+offset_left = 1684.0
+offset_top = 881.0
+offset_right = 1903.0
 offset_bottom = 1018.0
+
+[node name="Pan" type="AnimatedSprite2D" parent="Confirmation Button" unique_id=2071524479]
+position = Vector2(109.000015, 48.000004)
+scale = Vector2(3, 3.016)
+sprite_frames = SubResource("SpriteFrames_n2mjt")
+animation = &"new_animation"
+frame_progress = 0.24096383
 
 [node name="SlotSFX" type="AudioStreamPlayer" parent="." unique_id=417925225]
 stream = ExtResource("27_2hxjc")
@@ -1491,6 +1530,20 @@ stream = ExtResource("28_ebxd8")
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=217389727]
 stream = ExtResource("29_ebxd8")
 autoplay = true
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=838788217]
+offset_left = 79.0
+offset_top = 754.0
+offset_right = 207.0
+offset_bottom = 882.0
+texture = ExtResource("30_2u7jv")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=605207848]
+offset_left = 74.0
+offset_top = 804.0
+offset_right = 202.0
+offset_bottom = 932.0
+texture = ExtResource("31_24dk6")
 
 [connection signal="pressed" from="ButtonHolders1/Smoothie" to="." method="_add_to_deck" binds= ["Smoothie"]]
 [connection signal="pressed" from="ButtonHolders1/Ketchup" to="." method="_add_to_deck" binds= ["Ketchup"]]

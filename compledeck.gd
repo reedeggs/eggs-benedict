@@ -1,6 +1,7 @@
 extends Node2D
 @export var heat_sprites: Array[Texture2D]
 @export var locked_texture: Texture2D
+@export var messages: Array[Texture2D]
 var deck_size = 0
 var current_page = 0
 var deck = []
@@ -72,6 +73,11 @@ func _deck_verification():
 	else:
 		print("Your deck is the perfect size, please continue!")
 		CompleteDeck.saved_array = deck.duplicate()
+		$"Confirmation Button/Pan".stop()
+		$"Confirmation Button/Pan".frame = 0
+		$"Confirmation Button/Pan".play()
+		await get_tree().create_timer(0.5).timeout
+		$"Confirmation Button/Pan".stop()
 		var fade_out = create_tween()
 		fade_out.tween_property($MusicPlayer, "volume_db", -40.0, 0.6)
 		await fade_out.finished
