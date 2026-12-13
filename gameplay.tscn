@@ -25,8 +25,12 @@
 [ext_resource type="Texture2D" uid="uid://bpv22r7mh155k" path="res://Bell4.png" id="17_eyn1h"]
 [ext_resource type="Texture2D" uid="uid://h2xyfjyrjtey" path="res://cards/Devilled Eggs.png" id="18_5a717"]
 [ext_resource type="Texture2D" uid="uid://chxp0hfflpjf4" path="res://cards/Bell6.png" id="18_ip4p6"]
+[ext_resource type="Texture2D" uid="uid://dbbx5cquhow4m" path="res://Messages3.png" id="19_gyere"]
 [ext_resource type="Texture2D" uid="uid://c8ygudsj4f848" path="res://cards/Bell5.png" id="19_xfxku"]
 [ext_resource type="Texture2D" uid="uid://ceh4bvoxs8a30" path="res://cards/Poached Egg.png" id="19_xtfhd"]
+[ext_resource type="Texture2D" uid="uid://wtrdvhy3j4nh" path="res://Messages6.png" id="20_mg1hl"]
+[ext_resource type="Texture2D" uid="uid://qaml0sivet81" path="res://Messages7.png" id="21_7v788"]
+[ext_resource type="Texture2D" uid="uid://de30sxc3xbcpp" path="res://Messages9.png" id="22_oxrgg"]
 [ext_resource type="Texture2D" uid="uid://bucu6mfmkt4ur" path="res://Complements (1).png" id="23_p4h56"]
 [ext_resource type="Texture2D" uid="uid://xspbq4qd0sjy" path="res://Egg.png" id="24_eyn1h"]
 [ext_resource type="Texture2D" uid="uid://dlpb1756wve73" path="res://Heat Bar1 (1).png" id="27_xvjhw"]
@@ -36,6 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://dxg7ij0wws4a5" path="res://Heat Bar5 (1).png" id="31_5a717"]
 [ext_resource type="Texture2D" uid="uid://b1eomm4dlbwcr" path="res://Heat Bar6 (1).png" id="32_dsr22"]
 [ext_resource type="Texture2D" uid="uid://cp1pyt6olljm5" path="res://Heat Bar7 (1).png" id="33_d8yap"]
+[ext_resource type="Texture2D" uid="uid://t1bn1njo5nan" path="res://SPACE2.png" id="34_mg1hl"]
 [ext_resource type="Texture2D" uid="uid://djfg0yltac6qq" path="res://Heat Bar8 (1).png" id="34_nm2fk"]
 [ext_resource type="Texture2D" uid="uid://b2uarqvl0ugp4" path="res://cards/Replay.png" id="38_d8yap"]
 [ext_resource type="Texture2D" uid="uid://cqyapgbwy3ive" path="res://cards/Replay2.png" id="39_nm2fk"]
@@ -54,6 +59,9 @@
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5oeyi"]
 load_path = "res://.godot/imported/Heat Bar11.png-4fdb9c0d88dfaa6c21599bdac06b2628.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mg1hl"]
+load_path = "res://.godot/imported/Heat Bar1.png-bdc0c42db132837d1aefba10de63b489.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wrh5r"]
 animations = [{
@@ -141,15 +149,10 @@ animations = [{
 
 [node name="Gameplay" type="Node2D" unique_id=1303035945]
 script = ExtResource("1_n4psk")
-heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), SubResource("CompressedTexture2D_5oeyi"), ExtResource("12_ip4p6"), null])
+heat_sprites = Array[Texture2D]([ExtResource("2_x2ust"), ExtResource("3_7y1a3"), ExtResource("4_eglai"), ExtResource("5_m1ld8"), ExtResource("6_2em84"), ExtResource("7_0kugc"), ExtResource("8_hwi80"), ExtResource("9_td3eq"), ExtResource("10_yr68n"), SubResource("CompressedTexture2D_5oeyi"), SubResource("CompressedTexture2D_mg1hl"), null])
 egg_sprites = Array[Texture2D]([ExtResource("13_j6kuv"), ExtResource("14_j6kuv"), ExtResource("15_s35uu"), ExtResource("16_5a717"), ExtResource("17_dsr22"), ExtResource("18_5a717"), ExtResource("19_xtfhd")])
+messages = Array[Texture2D]([ExtResource("19_gyere"), ExtResource("20_mg1hl"), ExtResource("21_7v788"), ExtResource("22_oxrgg")])
 card_scene = ExtResource("2_ej4tk")
-
-[node name="Messages" type="TextureRect" parent="." unique_id=237214935]
-offset_left = -2261.0
-offset_top = -62.0
-offset_right = -2221.0
-offset_bottom = -22.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=538081284]
 z_index = -1000
@@ -196,6 +199,7 @@ offset_left = 306.0
 offset_top = 242.0
 offset_right = 643.0
 offset_bottom = 704.0
+focus_mode = 0
 
 [node name="MainSlot" type="TextureRect" parent="EmptySpaceMain" unique_id=1981272083]
 self_modulate = Color(0.95483583, 0.7103476, 0.6786609, 1)
@@ -218,6 +222,7 @@ offset_left = 705.0
 offset_top = 245.0
 offset_right = 1033.0
 offset_bottom = 704.0
+focus_mode = 0
 
 [node name="CompSlot" type="TextureRect" parent="EmptySpaceComp" unique_id=2130147886]
 layout_mode = 0
@@ -240,6 +245,7 @@ offset_left = 1119.0
 offset_top = 253.0
 offset_right = 1428.0
 offset_bottom = 697.0
+focus_mode = 0
 
 [node name="CompSlot2" type="TextureRect" parent="EmptySpaceMisc" unique_id=514628179]
 layout_mode = 0
@@ -266,7 +272,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Bell" type="AnimatedSprite2D" parent="." unique_id=54804408]
-position = Vector2(1741, 953)
+position = Vector2(1741, 900)
 scale = Vector2(5.249999, 4.3750005)
 sprite_frames = SubResource("SpriteFrames_wrh5r")
 frame_progress = 0.88004994
@@ -278,6 +284,14 @@ offset_top = -16.685713
 offset_right = 18.666674
 offset_bottom = 19.314287
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+
+[node name="TextureRect" type="TextureRect" parent="Bell" unique_id=966785581]
+modulate = Color(1, 1, 1, 0.5568628)
+offset_left = -15.809527
+offset_top = 6.6285734
+offset_right = 16.190472
+offset_bottom = 38.628574
+texture = ExtResource("34_mg1hl")
 
 [node name="EggSlot" type="TextureRect" parent="." unique_id=1458134124]
 self_modulate = Color(0.7985876, 1, 0.6324426, 1)
@@ -301,6 +315,7 @@ offset_left = 1671.0
 offset_top = 395.0
 offset_right = 1892.0
 offset_bottom = 701.0
+focus_mode = 0
 
 [node name="EggPlayerSlot" type="TextureRect" parent="EggSlotPlayer" unique_id=1687286786]
 self_modulate = Color(0.8352941, 1, 0.5921569, 1)
@@ -373,15 +388,21 @@ stream = ExtResource("48_rj5u3")
 
 [node name="SzlSFX" type="AudioStreamPlayer" parent="." unique_id=1859913913]
 stream = ExtResource("50_p4h56")
-volume_db = -40.607
 
 [node name="LSzlSFX" type="AudioStreamPlayer" parent="." unique_id=1148528352]
 stream = ExtResource("51_87mwl")
-volume_db = -40.73
+volume_db = -25.746
 
 [node name="OSzlSFX" type="AudioStreamPlayer" parent="." unique_id=1575590103]
 stream = ExtResource("52_iubtp")
-volume_db = -43.257
+
+[node name="Messages" type="TextureRect" parent="." unique_id=237214935]
+visible = false
+offset_left = 441.0
+offset_top = 7.0
+offset_right = 1455.0
+offset_bottom = 346.0
+texture = ExtResource("19_gyere")
 
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]

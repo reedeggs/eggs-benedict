@@ -1,7 +1,6 @@
 extends Node2D
 @export var heat_sprites: Array[Texture2D]
 @export var locked_texture: Texture2D
-@export var messages: Array[Texture2D]
 var deck_size = 0
 var current_page = 0
 var deck = []
@@ -40,7 +39,7 @@ func _add_to_deck(button_name):
 		if card_resource == null:
 			print("couldnt find card ", button_name)
 			return
-		if deck.count(card_resource) < 4:
+		if deck.count(card_resource) < 27:
 			var plus_slot = str(deck_size)
 			var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
 			card_node.texture = card_resource.Card_Sprite

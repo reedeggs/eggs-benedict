@@ -1,8 +1,10 @@
 extends Node2D
 @export var heat_sprites: Array[Texture2D]
 @export var egg_sprites: Array[Texture2D]
+@export var messages: Array[Texture2D]
 var hand_container: Node
 var heat_points = 0
+var rng = RandomNumberGenerator.new()
 var deck_size = 20
 var hand = []
 var dup_hand = []
@@ -167,8 +169,10 @@ func _process(delta):
 	if heat_points  > 0:
 		heat_points = max(heat_points - cooling_rate * delta, 0)
 		update_heat()
-	pass
-
+	var music = find_child("MusicPlayer", true, false)
+	var heat_factor = clampf(heat_points / 100.0, 0.0, 1.0)
+	var target_pitch = lerpf(1.0, 1.12, heat_factor)
+	create_tween().tween_property(music, "pitch_scale", target_pitch, 0.25)
 func display_your_hand():
 	if card_scene == null:
 		print("no scene")
@@ -280,12 +284,12 @@ func _play_cards() -> void:
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
 		heat_points += turn_heat_points
-		if turn_heat_points > 25:
-			$OSzlSFX.play()
-		elif turn_heat_points < 10:
-			$LSzlSFX.play()
-		else:
-			$OSzlSFX.play()
+		if turn_heat_points >= 40:
+			camera_shake(18.0, 0.35)
+			zoom_in(1.07, 0.25)
+		elif turn_heat_points >= 20:
+			camera_shake(8.0, 0.2)
+			zoom_in(1.04, 0.18)
 		print("HEEEEEEAAAAT:", turn_heat_points, " ", round)
 		if main_card_data != null:
 			deck.append(main_card_data)
@@ -344,11 +348,13 @@ func _play_cards() -> void:
 		tried = randi_range(1, 3)
 	else:
 		print("YUCKY!")
-		$Bell.frame = 0
-		$Bell.play()
-		$BellBadSFX.play()
-		await get_tree().create_timer(0.75).timeout
-		$Bell.stop()
+		var bell_anim = find_child("Bell", true, false)
+		if bell_anim != null:
+			bell_anim.stop()
+			bell_anim.frame = 0
+			bell_anim.play()
+			await get_tree().create_timer(0.75).timeout
+			$Bell.stop()
 		turn_heat_points = -10
 		heat_points += turn_heat_points
 		if heat_points < 0:
@@ -378,6 +384,7 @@ func _play_cards() -> void:
 		pancakes_played = 0
 		deck.clear()
 		hand.clear()
+		$Messages.show()
 		$Blur.show()
 		$Blur.move_to_front()
 		$Replay.show()
@@ -616,6 +623,11 @@ func check_for_cslot():
 func check_for_mslot():
 	if misc_card_data == null:
 		return
+	if misc_card_data.Card_Name == "Bread":
+		if heat_points > 40:
+				misc_base = 8
+		if heat_points > 70:
+				misc_base = -4
 	if misc_card_data.Card_Name == "Ketchup":
 		if main_card_data != null:
 			if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
@@ -677,6 +689,11 @@ func check_for_mslot():
 		misc_base -= 2
 func check_for_mainslot():
 	if main_card_data != null:
+		if main_card_data.Card_Name == "Bread":
+			if heat_points > 40:
+				main_base = 8
+			if heat_points > 70:
+				main_base = -4
 		if main_card_data.Card_Name == "Fruit":
 			if comp_card_data != null:
 				main_base = 0
@@ -751,6 +768,7 @@ func _on_replay_pressed() -> void:
 	$Replay/AnimR.play()
 	await get_tree().create_timer(0.25).timeout
 	$Replay/AnimR.stop()
+	$Messages.show()
 	get_tree().change_scene_to_file("res://node_2d.tscn")
 	CompleteDeck.unlock_card("Croissant")
 	
@@ -775,3 +793,24 @@ func zoom_in(depth: float = 1.03, duration: float = 0.15):
 	zoom.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	zoom.tween_property($Camera2D, "zoom", Vector2(depth, depth), duration * 0.4)
 	zoom.tween_property($Camera2D, "zoom", Vector2.ONE, duration * 0.6)
+
+func _input(event: InputEvent):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_SPACE:
+			get_viewport().set_input_as_handled()	
+			_play_cards()
+			
+func camera_shake(intensity: float = 12.0, duration: float = 0.25):
+	if not has_node("Camera2D"):
+		return
+	var shake_tween = create_tween()
+	var steps = turn_heat_points/7.5
+	var cam = $Camera2D
+	var base = cam.offset
+	var step_time = duration / float(steps)
+	for i in range(steps):
+		var current_power = intensity * (1.0 - (float(i) / float(steps)))
+		var offset = base + Vector2(rng.randf_range(-current_power, current_power), rng.randf_range(-current_power, current_power))
+		shake_tween.tween_property(cam, "offset", offset, step_time)
+		shake_tween.tween_property(cam, "offset", base, step_time)
+	
