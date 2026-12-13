@@ -21,8 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://cpukkrr57n04n" path="res://cards/Scrambled Eggs (1).png" id="13_rjqkl"]
 [ext_resource type="Texture2D" uid="uid://buvhml5pevlfb" path="res://cards/Hard Boiled Egg (3).png" id="15_7vxoj"]
 [ext_resource type="Texture2D" uid="uid://pvx1kwgqlo32" path="res://cards/Oats.png" id="15_bjha6"]
-[ext_resource type="Texture2D" uid="uid://mewjqpsvg624" path="res://cards/Syrup.png" id="18_1fr6y"]
 [ext_resource type="Texture2D" uid="uid://cgtyqvsb6mpbq" path="res://cards/Cheese (3).png" id="19_0xo8l"]
+[ext_resource type="Texture2D" uid="uid://dkl74s473oggs" path="res://cards/Syrup (2).png" id="19_3ngjr"]
 [ext_resource type="Texture2D" uid="uid://didlfi4r7duaj" path="res://cards/Sunny Side Up (2).png" id="19_ebxd8"]
 [ext_resource type="Texture2D" uid="uid://pjh7g2vfb8l5" path="res://Muffin.png" id="20_xfyss"]
 [ext_resource type="Texture2D" uid="uid://bhj7n45lf0d2y" path="res://cards/Omelette (3).png" id="21_2hxjc"]
@@ -389,9 +389,9 @@ anchors_preset = -1
 anchor_top = -0.003215434
 anchor_bottom = -0.003215434
 offset_left = 481.0
-offset_top = 659.0
+offset_top = 662.0
 offset_right = 584.0
-offset_bottom = 809.0
+offset_bottom = 812.0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Soft Boiled Eggs" unique_id=431832141]
@@ -413,15 +413,15 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 144.0
-texture = ExtResource("18_1fr6y")
+texture = ExtResource("19_3ngjr")
 
 [node name="Sunny Side Up" type="Button" parent="ButtonHolders3" unique_id=1661077094]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 758.0
-offset_top = 656.0
+offset_top = 659.0
 offset_right = 861.0
-offset_bottom = 806.0
+offset_bottom = 809.0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Sunny Side Up" unique_id=461429785]
@@ -435,9 +435,9 @@ texture = ExtResource("19_ebxd8")
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 621.0
-offset_top = 655.0
+offset_top = 659.0
 offset_right = 724.0
-offset_bottom = 805.0
+offset_bottom = 809.0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Hard Boiled Eggs" unique_id=575751090]
@@ -450,9 +450,9 @@ texture = ExtResource("15_7vxoj")
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 342.0
-offset_top = 658.0
+offset_top = 659.0
 offset_right = 445.0
-offset_bottom = 808.0
+offset_bottom = 809.0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Cereal" unique_id=2117333854]
@@ -480,9 +480,9 @@ texture = ExtResource("21_2hxjc")
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 208.0
-offset_top = 658.0
+offset_top = 659.0
 offset_right = 311.0
-offset_bottom = 808.0
+offset_bottom = 809.0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="ButtonHolders3/Muffin" unique_id=530141270]
@@ -1407,7 +1407,7 @@ position = Vector2(109.000015, 48.000004)
 scale = Vector2(3, 3.016)
 sprite_frames = SubResource("SpriteFrames_n2mjt")
 animation = &"new_animation"
-frame_progress = 0.028053928
+frame_progress = 0.8560816
 
 [node name="SlotSFX" type="AudioStreamPlayer" parent="." unique_id=417925225]
 stream = ExtResource("27_2hxjc")

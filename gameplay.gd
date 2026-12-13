@@ -108,19 +108,19 @@ func decide_max_turns():
 		print("this")
 		if round == 0:
 			max_turns = 8
-		if round == 1:
+		elif round == 1:
 			max_turns = 9
-		if round == 2:
+		elif round == 2:
 			max_turns = 9
-		if round == 3:
+		elif round == 3:
 			max_turns = 9
-		if round == 4:
+		elif round == 4:
 			max_turns = 9
-		if round == 5:
+		elif round == 5:
 			max_turns = 7
-		if round == 6:
+		elif round == 6:
 			max_turns = 9
-		if round == 7:
+		elif round == 7:
 			max_turns = 5
 		else:
 			max_turns = 25
@@ -128,45 +128,44 @@ func decide_max_turns():
 		print("that")
 		if round == 0:
 			max_turns = 5
-		if round == 1:
+		elif round == 1:
 			max_turns = 6
-		if round == 2:
+		elif round == 2:
 			max_turns = 6
-		if round == 3:
+		elif round == 3:
 			max_turns = 6
-		if round == 4:
+		elif round == 4:
 			max_turns = 6
-		if round == 5:
+		elif round == 5:
 			max_turns = 4
-		if round == 6:
+		elif round == 6:
 			max_turns = 6
-		if round == 7:
+		elif round == 7:
 			max_turns = 5
 		else:
 			max_turns = 17
 	else:
 		if round == 0:
 			max_turns = 6
-		if round == 1:
+		elif round == 1:
 			max_turns = 7
-		if round == 2:
+		elif round == 2:
 			max_turns = 7
-		if round == 3:
+		elif round == 3:
 			max_turns = 7
-		if round == 4:
+		elif round == 4:
 			max_turns = 7
-		if round == 5:
+		elif round == 5:
 			max_turns = 5
-		if round == 6:
+		elif round == 6:
 			max_turns = 7
-		if round == 7:
+		elif round == 7:
 			max_turns = 6
 		else:
 			max_turns = 20
 func _ready() -> void:
 	print("Gameplay loaded")
 	print("Heat sprites size: ", heat_sprites.size())
-	
 	heat_points = 0
 	hand_container = find_child("HandContainer", true, false)
 	print(hand_container)
@@ -250,7 +249,7 @@ func _start_level():
 	elif round == 8 and heat_points >= 404:
 		cooling_rate = 0
 		print ("NEXT COOK-OFF")
-		$HEATSFX.play()
+		$OHEATSFX.play()
 		if turns <= 3:
 			CompleteDeck.unlock_card("Oats")
 		$HeatSprites.texture = heat_sprites[11]
@@ -264,9 +263,10 @@ func _start_level():
 		pancakes_played = 0
 		deck.clear()
 		hand.clear()
-		$Messages.show()
 		$Blur.show()
 		$Blur.move_to_front()
+		$Messages2.show()
+		$Messages2.move_to_front()
 		$Replay.show()
 		$Replay.move_to_front()
 func _enter_tree() -> void:
@@ -520,9 +520,10 @@ func _play_cards() -> void:
 		pancakes_played = 0
 		deck.clear()
 		hand.clear()
-		$Messages.show()
 		$Blur.show()
 		$Blur.move_to_front()
+		$Messages.show()
+		$Messages.move_to_front()
 		$Replay.show()
 		$Replay.move_to_front()
 var raised_card = null
@@ -729,7 +730,7 @@ func check_for_cslot():
 	if comp_card_data.Card_Name == "Cheese":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
-				comp_bonus += 1.5
+				comp_bonus += 0.5
 		elif misc_card_data != null:
 			if misc_card_data.Card_SubType == "Savoury":
 				comp_bonus += 1.5
@@ -764,7 +765,7 @@ func check_for_cslot():
 			if main_card_data.Card_Name == "Oats" or main_card_data.Card_Name == "Pancakes" or main_card_data.Card_Name == "Waffles":
 				comp_base = 10
 	if round == 3 or egg == 3:
-		if comp_card_data.Card_SubType == "Spread":
+		if comp_card_data.Card_SubType == "Side":
 			comp_base += 6
 		elif comp_card_data.Card_Name == "Ketchup":
 			comp_base -= 2
@@ -792,7 +793,7 @@ func check_for_mslot():
 	if misc_card_data.Card_Name == "Cheese":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
-				misc_bonus += 1.5
+				misc_bonus += 0.5
 	if misc_card_data.Card_Name == "Ketchup":
 		if main_card_data != null:
 			if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
@@ -848,7 +849,7 @@ func check_for_mslot():
 	if(round == 2 or egg==2)and main_card_data == null and heat_points > 50:
 		misc_bonus = misc_bonus * 0.5
 		comp_bonus = 2
-	if(round == 3 or egg == 3)and misc_card_data.Card_SubType == "Spread":
+	if(round == 3 or egg == 3)and misc_card_data.Card_SubType == "Side":
 		misc_base += 6
 	elif round == 3  or egg == 3:
 		misc_base -= 8
@@ -958,7 +959,8 @@ func _on_replay_pressed() -> void:
 	$Replay/AnimR.play()
 	await get_tree().create_timer(0.25).timeout
 	$Replay/AnimR.stop()
-	$Messages.show()
+	$Messages.hide()
+	$Messages2.hide()
 	get_tree().change_scene_to_file("res://node_2d.tscn")
 	CompleteDeck.unlock_card("Croissant")
 	deaths += 1

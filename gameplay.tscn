@@ -43,21 +43,24 @@
 [ext_resource type="Texture2D" uid="uid://cp1pyt6olljm5" path="res://Heat Bar7 (1).png" id="33_d8yap"]
 [ext_resource type="Texture2D" uid="uid://t1bn1njo5nan" path="res://SPACE2.png" id="34_mg1hl"]
 [ext_resource type="Texture2D" uid="uid://djfg0yltac6qq" path="res://Heat Bar8 (1).png" id="34_nm2fk"]
-[ext_resource type="Texture2D" uid="uid://b2uarqvl0ugp4" path="res://cards/Replay.png" id="38_d8yap"]
-[ext_resource type="Texture2D" uid="uid://cqyapgbwy3ive" path="res://cards/Replay2.png" id="39_nm2fk"]
-[ext_resource type="Texture2D" uid="uid://d33cno5isgpgg" path="res://cards/Replay3.png" id="40_xmqtf"]
 [ext_resource type="AudioStream" uid="uid://cd0y8i4pexagt" path="res://slot.wav" id="41_nm2fk"]
 [ext_resource type="Texture2D" uid="uid://b4akl1vj24yo7" path="res://Background7.png" id="42_xmqtf"]
 [ext_resource type="AudioStream" uid="uid://cvx554544c5nq" path="res://bell.wav" id="43_yyn0e"]
 [ext_resource type="AudioStream" uid="uid://b2x1h5mggf2s3" path="res://bellbad.wav" id="44_btttg"]
+[ext_resource type="Texture2D" uid="uid://dyuphc6ojwqyq" path="res://Refry1.png" id="45_16b2x"]
 [ext_resource type="AudioStream" uid="uid://c1asalnnscgig" path="res://actual_restart.wav" id="45_qosk1"]
+[ext_resource type="Texture2D" uid="uid://c622dhuevao50" path="res://Refry2.png" id="46_leiro"]
+[ext_resource type="Texture2D" uid="uid://bkjr0h32xxo67" path="res://Victory.png" id="46_mgrx5"]
 [ext_resource type="AudioStream" uid="uid://ce05w81qfd7fw" path="res://slotbad.wav" id="46_qd3xc"]
+[ext_resource type="Texture2D" uid="uid://dcd6dhc838ll4" path="res://Refry3.png" id="47_mgrx5"]
 [ext_resource type="AudioStream" uid="uid://r6c6y76axo2h" path="res://HEAT_opt1.wav" id="47_rpuk1"]
 [ext_resource type="AudioStream" uid="uid://c1sua4n4q4nyr" path="res://Big fire game music FINAL.wav" id="48_rj5u3"]
 [ext_resource type="AudioStream" uid="uid://bml3ed2eo18xm" path="res://Sizzle_1.wav" id="50_p4h56"]
 [ext_resource type="AudioStream" uid="uid://c0ogc7py32yoh" path="res://LoudSizzle_2.wav" id="51_87mwl"]
 [ext_resource type="AudioStream" uid="uid://dixjvprjju2oq" path="res://Omega_Sizzle.wav" id="52_iubtp"]
+[ext_resource type="AudioStream" uid="uid://qq5wdgtvg6pi" path="res://OMEGAHEAT.wav" id="54_t5n6l"]
 [ext_resource type="FontFile" uid="uid://d4k64lxjbxk5h" path="res://cards/MegamaxJonathanToo-YqOq2.ttf" id="57_7v788"]
+[ext_resource type="Texture2D" uid="uid://b7o5vxv53rr5l" path="res://Lose.png" id="59_leiro"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5oeyi"]
 load_path = "res://.godot/imported/Heat Bar11.png-4fdb9c0d88dfaa6c21599bdac06b2628.ctex"
@@ -136,16 +139,16 @@ animations = [{
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("38_d8yap")
+"texture": ExtResource("45_16b2x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("39_nm2fk")
+"texture": ExtResource("46_leiro")
 }, {
 "duration": 1.0,
-"texture": ExtResource("40_xmqtf")
+"texture": ExtResource("47_mgrx5")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"new_animation",
 "speed": 12.0
 }]
 
@@ -352,6 +355,22 @@ offset_right = 6444.0
 offset_bottom = 4913.0
 texture = SubResource("Texture2DRD_n2mjt")
 
+[node name="Messages" type="TextureRect" parent="." unique_id=237214935]
+visible = false
+offset_left = 727.0
+offset_top = 65.0
+offset_right = 1239.0
+offset_bottom = 577.0
+texture = ExtResource("59_leiro")
+
+[node name="Messages2" type="TextureRect" parent="." unique_id=1336629860]
+visible = false
+offset_left = 727.0
+offset_top = 65.0
+offset_right = 1239.0
+offset_bottom = 577.0
+texture = ExtResource("46_mgrx5")
+
 [node name="Replay" type="Button" parent="." unique_id=1796979202]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
@@ -364,6 +383,7 @@ offset_bottom = 871.0
 position = Vector2(200, 59)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_yc7ip")
+animation = &"new_animation"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1848688851]
 position = Vector2(960, 540)
@@ -386,6 +406,9 @@ stream = ExtResource("46_qd3xc")
 [node name="HEATSFX" type="AudioStreamPlayer" parent="." unique_id=817977430]
 stream = ExtResource("47_rpuk1")
 
+[node name="OHEATSFX" type="AudioStreamPlayer" parent="." unique_id=429409152]
+stream = ExtResource("54_t5n6l")
+
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1701150089]
 stream = ExtResource("48_rj5u3")
 
@@ -398,14 +421,6 @@ volume_db = -25.746
 
 [node name="OSzlSFX" type="AudioStreamPlayer" parent="." unique_id=1575590103]
 stream = ExtResource("52_iubtp")
-
-[node name="Messages" type="TextureRect" parent="." unique_id=237214935]
-visible = false
-offset_left = 441.0
-offset_top = 7.0
-offset_right = 1455.0
-offset_bottom = 346.0
-texture = ExtResource("19_gyere")
 
 [node name="Points" type="Label" parent="." unique_id=668858544]
 offset_left = 21.0

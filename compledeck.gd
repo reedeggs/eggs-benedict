@@ -4,6 +4,7 @@ extends Node2D
 var deck_size = 0
 var current_page = 0
 var deck = []
+var dup_deck = []
 var salt_on = false
 var pepper_on = false
 
@@ -41,7 +42,7 @@ func _add_to_deck(button_name):
 		if card_resource == null:
 			print("couldnt find card ", button_name)
 			return
-		if deck.count(card_resource) < 27:
+		if deck.count(card_resource) < 4:
 			var plus_slot = str(deck_size)
 			var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
 			card_node.texture = card_resource.Card_Sprite
