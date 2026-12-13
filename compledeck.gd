@@ -41,7 +41,7 @@ func _add_to_deck(button_name):
 		if card_resource == null:
 			print("couldnt find card ", button_name)
 			return
-		if deck.count(card_resource) < 4:
+		if deck.count(card_resource) < 27:
 			var plus_slot = str(deck_size)
 			var card_node = get_node("Pantry/Button" + plus_slot + "/Card")
 			card_node.texture = card_resource.Card_Sprite
@@ -82,7 +82,7 @@ func _deck_verification():
 		get_tree().change_scene_to_file("res://gameplay.tscn")
 
 func shift_cards_right():
-	if current_page < 4:
+	if current_page < 3:
 		current_page += 1
 		get_node("ButtonHolders" + str(current_page)).hide()
 		get_node("ButtonHolders" + str(current_page + 1)).show()

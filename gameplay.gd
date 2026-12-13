@@ -12,7 +12,7 @@ var deck = []
 var saved_hand = []
 var min_one_main = 0
 var new_card = null
-var deaths = 5
+var deaths = 0
 var original_position = Vector2.ZERO
 var main_val = ""
 var comp_val = ""
@@ -47,6 +47,9 @@ var is_playing = false
 var devil_disabled = false
 var tried = 0
 var pancakes_played = 0
+var score_anim
+var is_scoring = false
+var turn_label
 @export var card_scene: PackedScene
 # Called when the node enters the scene tree for the first time.
 func update_heat():
@@ -119,6 +122,8 @@ func decide_max_turns():
 			max_turns = 9
 		if round == 7:
 			max_turns = 5
+		else:
+			max_turns = 25
 	elif CompleteDeck.pepper_on == true:
 		print("that")
 		if round == 0:
@@ -137,6 +142,8 @@ func decide_max_turns():
 			max_turns = 6
 		if round == 7:
 			max_turns = 5
+		else:
+			max_turns = 17
 	else:
 		if round == 0:
 			max_turns = 6
@@ -154,9 +161,12 @@ func decide_max_turns():
 			max_turns = 7
 		if round == 7:
 			max_turns = 6
+		else:
+			max_turns = 20
 func _ready() -> void:
 	print("Gameplay loaded")
 	print("Heat sprites size: ", heat_sprites.size())
+	
 	heat_points = 0
 	hand_container = find_child("HandContainer", true, false)
 	print(hand_container)
@@ -168,7 +178,18 @@ func _ready() -> void:
 	deck.shuffle()
 	round += 1
 	form_hand()
-	
+	score_anim = preload("res://score_animation.gd").new()
+	add_child(score_anim)
+	turn_label = Label.new()
+	turn_label.position = Vector2(500, 500)
+	turn_label.add_theme_font_override("font", preload("res://cards/MegamaxJonathanToo-YqOq2.ttf"))
+	turn_label.add_theme_font_size_override("font_size", 18)
+	turn_label.add_theme_constant_override("outline_size", 3)
+	turn_label.add_theme_color_override("font_outline_color", Color.WHITE)
+	var layer = CanvasLayer.new()
+	layer.layer = 10
+	add_child(layer)
+	layer.add_child(turn_label)
 func form_hand():
 	var max_hand = 4 if egg == 7 or round == 7 else 6
 	while hand.size() < max_hand and deck.size() > 0:
@@ -181,17 +202,16 @@ func form_hand():
 	pass
 
 func _start_level():
-	cooling_rate = 1
-	if round == 8:
-		cooling_rate = 4
-		$Points2.text = str(404)
-	print(round, "max")
 	if heat_points >= 101 and round != 8:
 		print ("NEXT COOK-OFF")
 		$HEATSFX.play()
 		if turns <= 3:
 			CompleteDeck.unlock_card("Oats")
 		round += 1
+		cooling_rate = 1
+		if round == 8:
+			cooling_rate = 4
+			$Points2.text = str(404)
 		if egg_sprites.size() >= round:
 			$EggSlot/TextureRedt.texture = egg_sprites[round-1]
 		heat_points = 0
@@ -204,7 +224,9 @@ func _start_level():
 		update_heat()
 		turns = 0
 		decide_max_turns()
-		deck.append(egg_card_data)
+		if egg_card_data != null:
+			deck.append(egg_card_data)
+			egg_card_data = null
 		egg = 0
 		$EggSlotPlayer/TextureRemt.texture = null
 		if round == 2:
@@ -215,6 +237,7 @@ func _start_level():
 			CompleteDeck.unlock_card("Sunny Side Up")
 		if round == 5:
 			CompleteDeck.unlock_card("Omelette")
+			CompleteDeck.unlock_card("Muffin")
 		if round == 6:
 			CompleteDeck.unlock_card("Scrambled Eggs")
 		if round == 7:
@@ -224,7 +247,8 @@ func _start_level():
 	elif round == 1:
 		if egg_sprites.size() > 0:
 			$EggSlot/TextureRedt.texture = egg_sprites[0]
-	elif round == 8 and heat_points == 404:
+	elif round == 8 and heat_points >= 404:
+		cooling_rate = 0
 		print ("NEXT COOK-OFF")
 		$HEATSFX.play()
 		if turns <= 3:
@@ -256,18 +280,22 @@ func _enter_tree() -> void:
 
 
 func _process(delta):
-	if heat_points  > 0:
+	if heat_points  > 0 and not is_scoring:
 		heat_points = max(heat_points - cooling_rate * delta, 0)
 		update_heat()
+		print(heat_points, "x")
 	var music = find_child("MusicPlayer", true, false)
-	var heat_factor = clampf(heat_points / 100.0, 0.0, 1.0)
-	var target_pitch = lerpf(1.0, 1.12, heat_factor)
+	if music != null:
+		var heat_factor = clampf(heat_points / 100.0, 0.0, 1.0)
+		var target_pitch = lerpf(1.0, 1.12, heat_factor)
+		create_tween().tween_property(music, "pitch_scale", target_pitch, 0.25)
 	var scene = get_tree().current_scene
 	if scene != null:
 		var points_label = scene.find_child("Points", true, false)
 		if points_label != null:
 			points_label.text = str(int(floor(heat_points)))
-	create_tween().tween_property(music, "pitch_scale", target_pitch, 0.25)
+	if $poopoo!= null and max_turns != null and turns != null:
+		$poopoo.text = str("Turns Left: " + str(max_turns - turns))
 func display_your_hand():
 	if card_scene == null:
 		print("no scene")
@@ -378,11 +406,19 @@ func _play_cards() -> void:
 		turn_heat_points = main_base + comp_base + misc_base
 		print("EAAAAT:", turn_heat_points)
 		turn_heat_points = turn_heat_points * main_bonus * misc_bonus * comp_bonus
+		is_scoring = true
+		await score_anim.play([
+			{"node": $EmptySpaceMain/TextureRect, "active": main_card_data != null or main_base != 0, "base": main_base, "bonus": main_bonus},
+			{"node": $EmptySpaceComp/TextureRent, "active": comp_card_data != null or comp_base != 0, "base": comp_base, "bonus": comp_bonus},
+			{"node": $EmptySpaceMisc/TextureRext, "active": misc_card_data != null or misc_base != 0, "base": misc_base, "bonus": misc_bonus},
+		], turn_heat_points, $Points.get_global_rect().get_center(), $CardPlaceSFX)
+		is_scoring = false
 		heat_points += turn_heat_points
 		$Points.text = str(int(floor(heat_points)))
 		if turn_heat_points >= 40:
 			camera_shake(18.0, 0.35)
 			zoom_in(1.07, 0.25)
+			CompleteDeck.unlock_card("Cheese")
 		elif turn_heat_points >= 20:
 			camera_shake(8.0, 0.2)
 			zoom_in(1.04, 0.18)
@@ -448,6 +484,7 @@ func _play_cards() -> void:
 		var bell_anim = find_child("Bell", true, false)
 		if bell_anim != null:
 			bell_anim.stop()
+			$BellBadSFX.play()
 			bell_anim.frame = 0
 			bell_anim.play()
 			await get_tree().create_timer(0.75).timeout
@@ -503,6 +540,8 @@ func lower_card():
 
 
 func _on_empty_space_main_pressed() -> void:
+	if is_playing:
+		return
 	if round == 6 or egg == 6:
 		if tried == 2:
 			$SlotNotWorkSFX.play()
@@ -551,6 +590,8 @@ func _on_empty_space_main_pressed() -> void:
 					$CardPlaceSFX.play()
 				
 func _on_empty_space_comp_pressed() -> void:
+	if is_playing:
+		return
 	print("comcurrent_card = ", current_card)
 	if round == 6 or egg == 6:
 		if tried == 3:
@@ -599,6 +640,8 @@ func _on_empty_space_comp_pressed() -> void:
 				$CardPlaceSFX.play()
 
 func _on_empty_space_misc_pressed() -> void:
+	if is_playing:
+		return
 	if round == 6 or egg == 6:
 		if tried == 1:
 			$SlotNotWorkSFX.play()
@@ -622,7 +665,6 @@ func _on_empty_space_misc_pressed() -> void:
 			remove_card(selected)
 			zoom_in()
 			$CardPlaceSFX.play()
-
 	elif $EmptySpaceMisc/TextureRext.texture != null:
 		misc_clear(true)
 		if selected != null and is_instance_valid(selected):
@@ -687,10 +729,10 @@ func check_for_cslot():
 	if comp_card_data.Card_Name == "Cheese":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
-				comp_bonus = 1.5
+				comp_bonus += 1.5
 		elif misc_card_data != null:
 			if misc_card_data.Card_SubType == "Savoury":
-				comp_bonus = 1.5
+				comp_bonus += 1.5
 	if comp_card_data.Card_Name == "Smoothie":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
@@ -706,7 +748,10 @@ func check_for_cslot():
 			if misc_base > 0 and misc_base % 2 == 0:
 				comp_bonus = 1.5
 	if comp_card_data.Card_Name == "Bacon":
+		if round != 8:
 			comp_base += floori(heat_points/5)
+		elif round == 8:
+			comp_base += floori(heat_points/20)
 	if comp_card_data.Card_Name == "Butter":
 			if misc_card_data != null:
 				if misc_card_data.Card_SubType == "Spread":
@@ -729,15 +774,25 @@ func check_for_cslot():
 func check_for_mslot():
 	if misc_card_data == null:
 		return
+	if misc_card_data.Card_Name == "Muffin":
+		if egg_card_data != null:
+			if main_card_data != null:
+				misc_bonus = 1.5
 	if misc_card_data.Card_Name == "Bread":
-		if heat_points > 40:
-				misc_base = 8
-		if heat_points > 70:
-				misc_base = -4
+		if round != 8:
+			if heat_points > 40:
+					misc_base = 8
+			if heat_points > 70:
+					misc_base = -4
+		else:
+			if heat_points > 160:
+					misc_base = 8
+			if heat_points > 280:
+					misc_base = -4
 	if misc_card_data.Card_Name == "Cheese":
 		if main_card_data != null:
 			if main_card_data.Card_SubType == "Savoury":
-				misc_bonus = 1.5
+				misc_bonus += 1.5
 	if misc_card_data.Card_Name == "Ketchup":
 		if main_card_data != null:
 			if main_card_data.Card_Name == "Sausage" or main_card_data.Card_Name == "Bread":
@@ -764,6 +819,8 @@ func check_for_mslot():
 				misc_base = 12
 	if misc_card_data.Card_Name == "Bacon":
 		misc_base += floori(heat_points/5)
+	elif round == 8:
+			misc_base += floori(heat_points/20)
 	if misc_card_data.Card_Name == "Waffles":
 			if comp_card_data != null:
 				if comp_card_data.Card_SubType == "Spread":
@@ -799,11 +856,21 @@ func check_for_mslot():
 		misc_base -= 2
 func check_for_mainslot():
 	if main_card_data != null:
+		if main_card_data.Card_Name == "Muffin":
+			if egg_card_data != null:
+				if misc_card_data != null:
+					main_bonus = 1.5
 		if main_card_data.Card_Name == "Bread":
-			if heat_points > 40:
-				main_base = 8
-			if heat_points > 70:
-				main_base = -4
+			if round != 8:
+				if heat_points > 40:
+					main_base = 8
+				if heat_points > 70:
+					main_base = -4
+			else:
+				if heat_points > 160:
+						main_base = 8
+				if heat_points > 280:
+						main_base = -4
 		if main_card_data.Card_Name == "Fruit":
 			if comp_card_data != null:
 				main_base = 0
@@ -839,14 +906,25 @@ func check_for_mainslot():
 				if misc_card_data.Card_Name == "Syrup" or misc_card_data.Card_Name == "Milk":
 					main_base = 12
 		if main_card_data.Card_Name == "Fruit":
-			main_base -= floori(heat_points/5)
-	if(round == 1  or egg == 1)and main_card_data != null and heat_points < 50:
+			if round != 8:
+				main_base -= floori(heat_points/5)
+			else:
+				main_base -= floori(heat_points/20)
+	if(round == 1  or egg == 1)and main_card_data != null and heat_points < 50 and round != 8:
 		main_bonus = main_bonus * 0.5
-	if(round == 1 or egg == 1)and main_card_data != null and heat_points > 60:
+	elif round == 8 and (round == 1  or egg == 1)and main_card_data != null and heat_points < 200:
+		main_bonus = main_bonus * 0.5
+	if(round == 1 or egg == 1)and main_card_data != null and heat_points > 60 and round != 8:
 		main_bonus = main_bonus * 2
-	if(round == 2 or egg == 2)and main_card_data != null and heat_points < 50:
+	elif round == 8 and (round == 1  or egg == 1)and main_card_data != null and heat_points > 240:
 		main_bonus = main_bonus * 2
-	if(round == 2 or egg==2) and main_card_data != null and heat_points > 60:
+	if(round == 2 or egg == 2)and main_card_data != null and heat_points < 50 and round != 8:
+		main_bonus = main_bonus * 2
+	elif round == 8 and (round == 2  or egg == 2)and main_card_data != null and heat_points < 200:
+		main_bonus = main_bonus * 2
+	if(round == 2 or egg==2) and main_card_data != null and heat_points > 60 and round != 8:
+		main_bonus = main_bonus * 0.5
+	elif round == 8 and (round == 2  or egg == 2)and main_card_data != null and heat_points > 240:
 		main_bonus = main_bonus * 0.5
 func apply_round_rules():
 	if(round == 4 or egg == 4)and main_card_data != null:
@@ -872,6 +950,8 @@ func apply_round_rules():
 
 
 func _on_replay_pressed() -> void:
+	if is_playing:
+		return
 	$Replay/AnimR.stop()
 	$Replay/AnimR.frame = 0
 	$ReplaySFX.play()
@@ -882,8 +962,7 @@ func _on_replay_pressed() -> void:
 	get_tree().change_scene_to_file("res://node_2d.tscn")
 	CompleteDeck.unlock_card("Croissant")
 	deaths += 1
-	if deaths == 5:
-		CompleteDeck.unlock_card("Cheese")
+
 	
 func _on_egg_slot_player_pressed() -> void:
 	var selected = current_card

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardVal" format=3 uid="uid://5mg2qj1hocer"]
+
+[ext_resource type="Script" uid="uid://bws16pa54n12r" path="res://cardval.gd" id="1_jt0f1"]
+[ext_resource type="Texture2D" uid="uid://pjh7g2vfb8l5" path="res://Muffin.png" id="1_mvtui"]
+
+[resource]
+script = ExtResource("1_jt0f1")
+Card_Name = "Muffin"
+Card_Type = "Main"
+Card_SubType = "Savoury"
+Card_Sprite = ExtResource("1_mvtui")
+Card_Base = 8
+Card_Bonus = 1
+metadata/_custom_type_script = "uid://bws16pa54n12r"

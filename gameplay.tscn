@@ -435,6 +435,14 @@ theme_override_fonts/font = ExtResource("57_7v788")
 theme_override_font_sizes/font_size = 41
 text = ":101"
 
+[node name="poopoo" type="Label" parent="." unique_id=1062886695]
+offset_left = 16.0
+offset_top = 981.0
+offset_right = 210.0
+offset_bottom = 1069.0
+theme_override_fonts/font = ExtResource("57_7v788")
+theme_override_font_sizes/font_size = 28
+
 [connection signal="pressed" from="EmptySpaceMain" to="." method="_on_empty_space_main_pressed"]
 [connection signal="pressed" from="EmptySpaceComp" to="." method="_on_empty_space_comp_pressed"]
 [connection signal="pressed" from="EmptySpaceMisc" to="." method="_on_empty_space_misc_pressed"]
